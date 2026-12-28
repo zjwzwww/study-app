@@ -16,11 +16,11 @@
   body {
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
     background-color: #f4f6f9;
     color: #0f172a;
     -webkit-tap-highlight-color: transparent;
-    overscroll-behavior-y: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: manipulation;
     transition: background-color 0.22s ease, color 0.22s ease;
   }
 

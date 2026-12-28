@@ -39,7 +39,7 @@ const LearningShell: React.FC = () => {
   const avatarInitial = (state.profile.nickname.trim()[0] || '学').toUpperCase();
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F4F6F9] text-slate-900">
+    <div className="min-h-screen overflow-x-clip bg-[#F4F6F9] text-slate-900">
       <TopBar
         onOpenReview={() => setReviewOpen(true)}
         onOpenGrowth={() => setGrowthOpen(true)}
