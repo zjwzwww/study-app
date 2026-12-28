@@ -1,0 +1,1843 @@
+[
+  {
+    "id": "fr-s3-builder",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "builder",
+    "title": "货代英文异常通报与核单邮件积木拼装器",
+    "badge": "OP 邮件积木",
+    "summary": "自由拼装单号索引、异常核心事实、D&D 预警与书面确认条款，一键输出无漏洞的英文 OP 邮件。",
+    "pitfall": "OP 发邮件漏写 B/L 号或柜号在标题里，海外代理和客户在几百封邮件里根本搜不到！标题务必标准化：`[STATUS] B/L No. / CNTR No. / ETD`。",
+    "outputHint": "拼装完成后点击一键复制，即可计入 Stage 3 实操完成度。",
+    "sections": [
+      {
+        "id": "fr-b-head",
+        "label": "1. 标题与单号索引（Subject & Ref）",
+        "options": [
+          {
+            "id": "fr-head-1",
+            "title": "异常预警通报",
+            "content": "Subject: [URGENT UPDATE] Schedule / Status Notice – B/L: [B/L No.] / CNTR: [CNTR No.]\n\nDear [Client / Agent Name],\n\nPlease be informed of the latest operational update for the captioned shipment:",
+            "note": "标题带 B/L 和柜号，方便欧美收件人检索"
+          },
+          {
+            "id": "fr-head-2",
+            "title": "提单草本核单",
+            "content": "Subject: Draft B/L Confirmation & SI Check – Booking: [SO No.] / ETD: [Date]\n\nDear [Shipper Name],\n\nAttached please find the Draft B/L for your careful verification prior to cut-off:",
+            "note": "开船前核单留痕专用"
+          }
+        ]
+      },
+      {
+        "id": "fr-b-body",
+        "label": "2. 核心事实陈述（Core Update）",
+        "options": [
+          {
+            "id": "fr-body-1",
+            "title": "甩柜 / 船期顺延",
+            "content": "- Status: Rolled over by carrier due to vessel space overbooking.\n- Updated Vessel/Voyage: [New Vessel / Voy]\n- Revised ETD / ETA: [New ETD] / [New ETA]",
+            "note": "列点汇报，船期节点一目了然"
+          },
+          {
+            "id": "fr-body-2",
+            "title": "海关布控查验",
+            "content": "- Status: Selected by Customs for physical inspection at [Port].\n- Impact: Coordinating priority exam; aiming for original vessel [Vessel], or will advise revised ETD if missed.\n- Cost Notice: Official inspection & shifting charges billed at cost with receipts.",
+            "note": "透明说明船期影响与实报实销原则"
+          },
+          {
+            "id": "fr-body-3",
+            "title": "核单重点自查清单",
+            "content": "Kindly double-check and confirm before [Cut-off Time]:\n1. Shipper / Consignee / Notify Party full name & address\n2. Container No., Seal No., Package count, Gross Weight & CBM\n3. Freight term (Prepaid / Collect) & Release type (Original / Telex Release)",
+            "note": "堵死开船后高额 B/L Amendment Fee"
+          }
+        ]
+      },
+      {
+        "id": "fr-b-action",
+        "label": "3. 风险控制与书面确认（Action）",
+        "options": [
+          {
+            "id": "fr-act-1",
+            "title": "免箱期 / D&D 提醒",
+            "content": "Please note destination free time is [X] calendar days combined D&D. We recommend preparing customs documents in advance to avoid demurrage/detention charges.",
+            "note": "前置风控，减少目的港超期费争议"
+          },
+          {
+            "id": "fr-act-2",
+            "title": "催促书面回复确认",
+            "content": "Please reply with your written confirmation by [Deadline] so we can proceed without incurring late amendment or storage fees.",
+            "note": "邮件书面留痕，OP 自我保护关键"
+          }
+        ]
+      },
+      {
+        "id": "fr-b-close",
+        "label": "4. 专业落款（Sign-off）",
+        "options": [
+          {
+            "id": "fr-close-1",
+            "title": "OP 标准落款",
+            "content": "We apologize for any inconvenience caused and will keep you closely posted.\n\nBest regards,\n[Your Name] | Ocean Export Operations (OP)",
+            "note": "专业稳重，显资深操作风范"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fr-s3-01",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "爆舱甩柜与船期延误",
+    "title": "旺季船司爆舱发来甩柜通知（Roll-over），如何第一时间稳控局面？",
+    "difficulty": "实战",
+    "background": "周五下午 16:00，船司突然群发邮件通知：因舱位超卖（Overbooking），你名下已进港报关放行的一票发往汉堡的 40'HQ 被甩柜（Rolled Over），原定周日开船无法上船。",
+    "promptQuote": "Carrier Notice: Due to vessel overbooking, CNTR #MSCU7482910 under BKG #6382910 has been rolled over from MV Aurora V.024W.",
+    "question": "作为资深出口 OP，收到甩柜通知后最专业、最能稳住客户的应急动作顺序是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "先压住消息不告诉客户，等下周一船司自动给新船期再慢慢发邮件。",
+        "subtext": "周日客户自己去船司官网一查没装船直接炸锅，彻底失去信任！"
+      },
+      {
+        "id": "B",
+        "label": "只给客户甩一句 “Sorry, carrier rolled over your container.” 不附任何新船期和解决方案。",
+        "subtext": "毫无解决思路的坏消息只会让客户瞬间暴怒追责"
+      },
+      {
+        "id": "C",
+        "label": "「30 分钟极速三步法」：①立刻电联船司客服锁死**下班最快直航船名航次 + 新 ETD/ETA**，并强力争取船司因自身爆舱甩柜承担/免除港区超期堆存费且打上 **Priority Loading（优先装船防二次甩柜）**标签；②同步通知报关行准备海关改配（改船名航次）；③带着「新船名 + 新 ETD/ETA + 争取免除堆存费进展」第一时间书面通报客户！",
+        "subtext": "先锁下班船与免堆存再通报，坏消息带着解决方案出场，客户立刻安心！"
+      },
+      {
+        "id": "D",
+        "label": "没问客户意见直接自掏腰包赔给客户 USD 500 延误赔偿费了事。",
+        "subtext": "船司爆舱属承运人免责范畴，货代盲目口头赔钱既没依据又砸穿公司底线"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "货代界铁律：**「坏消息绝不能空手报！」** 收到甩柜通知先花 20 分钟向船司抢下水船位、要 Priority Loading 标记、谈免除因船司责任产生的堆存费，再把完整方案邮件发给客户——同样是甩柜，专业 OP 反而能赢得客户点赞！",
+    "pitfall": "被船司甩柜后如果**忘了让报关行同步做“海关改配（改船名航次）”**，就算船司给你排上了下班船，海关放行信息仍挂在旧船名下，结果连着被二次甩柜！",
+    "modelResponse": "We regret to advise that due to carrier vessel overbooking, CNTR #MSCU7482910 has been rolled over from MV Aurora V.024W. To minimize delay, we have already secured priority loading on the very next sailing: MV Borealis V.025W (revised ETD [Date] / ETA [Date]), pushed the carrier to waive rollover port storage, and instructed our broker to handle the customs vessel amendment. We'll monitor closely until actual loading!"
+  },
+  {
+    "id": "fr-s3-02",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "爆舱甩柜与船期延误",
+    "title": "月底甩柜正好跨月触发下月 1 号 GRI 涨价 USD 800/柜，如何抢救老运价？",
+    "difficulty": "高压",
+    "background": "你的美线/欧线 2×40HQ 已于 5 月 28 日按时进港放行，原船 ETD 5 月 30 日（运价 USD 2,600/柜）。结果船司自身爆舱把柜子甩到 6 月 3 日开船，而船司 6 月 1 日刚执行 GRI 每柜暴涨 USD 800（总涨 USD 1,600）！",
+    "promptQuote": "Carrier billing system automatically repriced your rolled-over 2x40'HQ to June GRI tariff (+USD 800/cntr = +USD 1,600)!",
+    "question": "面对船司甩柜引发的跨月天价涨价，老 OP 保住原运价的正确交涉路径是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "看船司系统涨了 USD 1,600 就默默照付，直接自己公司吞下亏损。",
+        "subtext": "白白冤枉亏掉一万多人民币，其实船司甩柜完全有理据申请老价保护！"
+      },
+      {
+        "id": "B",
+        "label": "立刻把 USD 1,600 涨价账单原封不动转嫁给客户逼客户买单，也不去向船司抗争。",
+        "subtext": "客户明明 5 月 28 日就按时进港放行了，无故让客户多付 $1,600 必然流失大客"
+      },
+      {
+        "id": "C",
+        "label": "立刻调出**「5 月 28 日准时进港还重凭条（Gate-in Record）+ 海关准时放行回执 + 船司自身爆舱甩柜邮件」**三重铁证，火速向船司销售与定价部正式申请 **Rate Protection（老运价保护，沿用 5 月原价）**；美线同时援引 FMC 规则（以实际还重日 Gate-in Date 计费）；同步向客户透明汇报进展，待船司书面批复后稳妥结算！",
+        "subtext": "凭按时进港放行铁证向船司要 Rate Protection，既保客户利益又守公司利润！"
+      },
+      {
+        "id": "D",
+        "label": "未经客户同意直接取消订舱把重柜从码头拖出来。",
+        "subtext": "退关拖柜费加重新订舱成本更高且彻底耽误交期"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "只要是**非发货人过错（已准时进港、准时交 VGM、准时海关放行）纯属船司自身甩柜或晚开**导致的跨月 GRI 涨价，船司销售体系内是有正规 **Rate Protection（运价保护申请）**审批通道的！尤其是美线按还重柜进港日（Gate-in Date）定运价，5 月 28 日进港铁定适用 5 月运价！",
+    "pitfall": "申请 Rate Protection 必须在**开船前/出账单前第一时间提交书面邮件**给船司销售留痕；等船开完、发票锁死后再去要老运价保护，船司财务系统极难倒退调账！",
+    "modelResponse": "Dear [Carrier Sales], our 2x40'HQ under BKG #[No.] gated in on time on May 28 and cleared customs prior to cut-off, and was rolled to June 3 solely due to carrier space overbooking. Attached are our Gate-in and Customs Release records—kindly approve Rate Protection to honor our original May rate (USD 2,600/40'HQ) without the June 1 GRI increase!"
+  },
+  {
+    "id": "fr-s3-03",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "爆舱甩柜与船期延误",
+    "title": "原定船司提前 5 天突发停航（Blank Sailing），而客户赶着海外大促绝不能晚一周！",
+    "difficulty": "高压",
+    "background": "工厂货已打包完毕准备明天装柜，原定周四开船的船司突然发公告宣布本周航次停航（Blank Sailing），自动顺延整整 7 天到下周四——但客户这批货赶欧洲大促，晚 7 天要被商超重罚！",
+    "promptQuote": "Carrier Advisory: This week's sailing is canceled (Blank Sailing); all bookings auto-rolled by 7 days to next Thursday!",
+    "question": "趁重柜还没提空进港的宝贵窗口期，资深 OP 帮客户极限救火的最佳动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得停航是船司通病，让客户乖乖多等 7 天坐下周船。",
+        "subtext": "浪费了还没提空装柜的灵活切换窗口，客户大促开天窗直接换货代！"
+      },
+      {
+        "id": "B",
+        "label": "立刻启动「多船司切舱比选」：①火速查同航线本周仍正常开船的 2 家替代船司（确认真实舱位、最新运价差额、截关时间与航程）；②在 1 小时内向客户呈现清晰的「双选方案」：方案 A（维持原船顺延 7 天、运价不变） vs 方案 B（立刻退旧舱切到本周五开船的替代快船，仅差价 USD +250/柜、完美赶上大促！）——获客户书面确认后立刻发新 SO 派车！",
+        "subtext": "趁未提空柜迅速给出“零延误替代船司方案”，危机瞬间变成圈粉神操作！"
+      },
+      {
+        "id": "C",
+        "label": "没经客户同意自己悄悄加价 USD 400 换了另一家船司，开船后再把高价账单发给客户。",
+        "subtext": "未经书面确认擅自换船涨价，客户必定拒付差价！"
+      },
+      {
+        "id": "D",
+        "label": "把整柜 20 吨货直接改走国际空运飞去欧洲。",
+        "subtext": "20 吨全走空运运费近百万人民币，远超货值，毫无商业常识"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "船司宣布停航（Blank Sailing）时，**只要还没提空柜进码头，切换船司的成本几乎为零！** 考验 OP 反应速度的正是能否在 1 小时内翻遍其他船司底舱，给客户递上“多花小钱保住大促”的救命替代方案！",
+    "pitfall": "切换船司前务必确认好**原订舱取消无亏舱费（Blank Sailing 属船司违约停航，取消必免费！）**，且新船司的截单/截关时间工厂绝对赶得上，别切过去又赶不上新船截关！",
+    "modelResponse": "Urgent Update: Your original carrier just announced a Blank Sailing this week, pushing ETD back 7 days. Since we haven't pulled empty containers yet, we quickly located two options to protect your promo deadline: (A) stay on the original carrier (+7 days, same rate), or (B) switch immediately to [Alt Carrier] sailing this Friday (same transit time, +USD 250/40'HQ). Please confirm your preference within 3 hours so we can lock the Friday slot!"
+  },
+  {
+    "id": "fr-s3-04",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "爆舱甩柜与船期延误",
+    "title": "中转港（新加坡/巴生）大拥堵导致二程船晚接 9 天，如何专业预警并稳住收货人？",
+    "difficulty": "实战",
+    "background": "你盯箱追踪时发现一票中转船货柜在新加坡港卸船后，因中转码头极度拥堵，原定衔接的二程母船甩掉了一批中转柜，你的柜子被顺延到 9 天后的下一班母船，导致最终 ETA 鹿特丹推迟 9 天。",
+    "promptQuote": "Container tracking alert: Discharged at Singapore T/S port; connecting mother vessel pushed back 9 days due to severe terminal congestion.",
+    "question": "遇到在途二程船延误，资深 OP 主动服务的黄金话术与动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "假装没看到追踪状态，等原 ETA 到了客户发现船没来再说。",
+        "subtext": "海外买家早就排好了卡车和仓库人工，临时爽约暴跳如雷！"
+      },
+      {
+        "id": "B",
+        "label": "立刻向船司核实**确切的二程船名航次（Connecting Vessel/Voyage）、新离港日及更新后目的港 ETA**，第一时间书面预警发货人与目的港代理（方便海外仓提前重排预约入仓与清关计划），同时每天跟进确保柜子准时装上二程船并在装船后立刻发 `Loaded on Connecting Vessel` 确认！",
+        "subtext": "早于客户 10 天主动报备新二程船与新 ETA，帮海外仓避开空跑排班损失，显极高专业度！"
+      },
+      {
+        "id": "C",
+        "label": "要求船司把柜子从新加坡中转码头拉出来改走空运飞鹿特丹。",
+        "subtext": "中转港中途提柜拆箱办转口清关手续极繁且费用天价，除极高货值急件外极少操作"
+      },
+      {
+        "id": "D",
+        "label": "向客户承诺“肯定能按原日期到，网站追踪信息是假的”。",
+        "subtext": "撒谎一旦穿帮彻底毁掉信誉"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "海运在途中转延误货代虽然无法替船司开船，但**「比客户早 10 天发现并带着确切二程船名与新 ETA 主动通报」**就是顶级客服与三流货代的分水岭！海外买家只要提前知道晚 9 天，就能顺畅调整仓库预约、促销排期和现金流，怒气瞬间消掉 80%！",
+    "pitfall": "中转柜最容易在拥堵枢纽港被连甩两班二程船！务必设好日历闹钟，盯到船司追踪出现 **`Loaded on Board [Mother Vessel]`** 才算真正过关！",
+    "modelResponse": "Proactive Schedule Update – B/L #[No.]: Due to heavy congestion at Singapore transshipment hub, your container has been reassigned to the connecting mother vessel MV [Name/Voy], scheduled to depart Singapore on [Date] with a revised ETA Rotterdam of [New Date] (+9 days). We are monitoring daily with the carrier to guarantee loading on this feeder-to-mother connection and will confirm the moment it loads on board."
+  },
+  {
+    "id": "fr-s3-05",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "爆舱甩柜与船期延误",
+    "title": "信用证禁止分批装运（43P: Not Allowed），但 3×40HQ 被船司拆成“2 柜上原船、1 柜被甩”！",
+    "difficulty": "高压",
+    "background": "你手里有一票信用证大单（1 票提单含 3×40HQ，L/C 43P 明确 `Partial Shipments: Not Allowed`）。装船当晚收到船司紧急通知：船舱只够装 2 个柜，第 3 个柜要被甩去下周船（Split Shipment）！",
+    "promptQuote": "Carrier Alert: Only 2 of your 3 containers can load on tonight's vessel; the 3rd 40'HQ will roll to next week's sailing!",
+    "question": "一旦 3 个柜分装两水船，立刻触发信用证「分批装运」致命拒付！此时 OP 唯一正确的铁腕处置是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让船司先把 2 个柜装走，第 3 个柜下周再发，分开出两张提单交给客户去银行交单。",
+        "subtext": "直接违反信用证 43P 禁止分批装运条款，开证行 100% 拒付全部货款！"
+      },
+      {
+        "id": "B",
+        "label": "火速向船司升级发最高级别指令（**`All-or-None / Ship Together L/C Requirement`**）：①首选全力向船司销售与配载部施压，以信用证整批装运死要求争取 **3 个柜全部一起装上今晚原船**；②若船司物理舱位彻底装不下第 3 柜，**立刻征得发货人紧急确认（核对 44C 最晚装运期是否来得及）——宁可把全部 3 个柜整体一起顺延至下周同一班船装走（出同一张整单），也绝不允许拆成两水船违反信用证禁止分批条款！**",
+        "subtext": "一秒识破 L/C 禁止分批死穴！要么 3 柜齐上原船，要么 3 柜齐滚下船（All-or-None）！"
+      },
+      {
+        "id": "C",
+        "label": "让 2 个柜先走，求船司把下周才装船的第 3 个柜倒签提单写在同一张今晚的提单上。",
+        "subtext": "严重预借/倒签提单欺诈，船司绝不会干且违法！"
+      },
+      {
+        "id": "D",
+        "label": "直接取消第 3 个柜的出口，少发 1/3 货物按 2 个柜交单。",
+        "subtext": "少装 33% 远超数量容差，信用证照样铁板拒付！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "处理信用证多柜订单的超级高阶 OP 意识：**一旦信用证禁止分批装运（43P: Not Allowed），多柜就必须绑死 `SHIP ALL TOGETHER / ALL OR NONE`！** 凡是被船司拆柜（Split Rollover），必须立刻叫停单甩 1 柜——要么硬保 3 柜齐上，要么在 44C 有效期内 3 柜同延下一船，否则客户整票十几万美金货款直接被银行拒付！",
+    "pitfall": "接信用证多柜订单时，订舱托书备注栏第一行就该写上大写加粗 **`L/C SHIPMENT — NO PARTIAL SHIPMENT ALLOWED — ALL 3 CONTAINERS MUST LOAD TOGETHER!`**，提前打通船司配载防拆柜预警！",
+    "modelResponse": "URGENT L/C CARGO ALERT (BKG #[No.]): This 3x40'HQ shipment is under an L/C strictly prohibiting partial shipments! Splitting 2+1 containers across two vessels will cause full L/C bank rejection. Please escalate to stowage planning to load all 3 containers together on tonight's vessel—or if physically impossible, hold and roll all 3 together to next week's sailing (subject to Shipper's immediate confirmation against L/C 44C deadline)."
+  },
+  {
+    "id": "fr-s3-06",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "爆舱甩柜与船期延误",
+    "title": "起运港强台风封港 72 小时致全港大延误，客户暴怒要求货代赔偿违约金",
+    "difficulty": "实战",
+    "background": "受强台风过境影响，上海/宁波港海事局下令全港封航暂停吊装 72 小时，你的客户原船推迟 4 天离港。国外收货人以此发火，要求你司赔偿 USD 2,000 延误损失。",
+    "promptQuote": "Your vessel is 4 days late and our retail launch is delayed! We are charging your forwarding company USD 2,000 in delay penalties!",
+    "question": "如何有理有据用海运不可抗力与官方公告体面免责，同时安抚好客户情绪？",
+    "options": [
+      {
+        "id": "A",
+        "label": "回怼客户 “Go sue the typhoon, not us! Read the back of the B/L!”。",
+        "subtext": "法理虽对但态度傲慢挑衅，直接永久失去客户"
+      },
+      {
+        "id": "B",
+        "label": "被客户一吓唬，赶紧提出减免全部海运费 USD 2,000 息事宁人。",
+        "subtext": "自然灾害封港绝非货代过错，瞎赔钱公司亏死且开极坏先例"
+      },
+      {
+        "id": "C",
+        "label": "「先共情 + 附官方铁证免责 + 给提速补救动作」：①先真诚共情延误对其零售上架造成的压力；②附上**海事局/码头官方台风封港公告 + 船司正式船期延误声明（Official Port Closure & Carrier Delay Notice）**，温和专业说明强台风封港属不可抗力（Force Majeure）且全港船舶均受波及，依国际海运通例及提单条款承运人与货代均免责，无法承担延误违约金；③立刻展现担当：承诺在目的港优先安排**预清关 + 靠泊次日头班拖车加急提柜派送（Hot-shot Delivery）**帮客户抢回 2–3 天时间！",
+        "subtext": "官方公告清晰免责不背锅 + 目的港预清关加急派送帮抢回时间，客情稳如泰山！"
+      },
+      {
+        "id": "D",
+        "label": "把责任推给工厂说全是工厂送货晚了才撞上台风。",
+        "subtext": "挑拨工厂与买家关系极不专业，一查进港时间就穿帮"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "海运不可抗力免责核心：**「绝不空口说“天气原因不怪我”，而是把码头/船司官方盖章延误通知（Official Carrier Delay Notice）发给客户**（客户拿这份官方证明也能去向他的零售商超免除违约罚金！），再用目的港预清关加急提柜替客户实打实抢回 2–3 天时效！」",
+    "pitfall": "发生台风、大雾、港口罢工等不可抗力时，OP 一定要养成习惯：**当天保存码头官网公告截图及船司英文 Official Delay Advisory PDF**——这份官方文件是客户向上游大买家免除延迟交货罚金的救命稻草！",
+    "modelResponse": "We completely understand how stressful a 4-day delay is ahead of your launch! Attached are the official Shanghai/Ningbo Port Authority typhoon closure notice and the carrier's delay advisory—as this is a port-wide Force Majeure weather event affecting all vessels, neither the carrier nor forwarder can absorb delay penalties under standard maritime terms. However, we are already setting up destination pre-clearance and priority day-one drayage to help recover 2–3 days upon arrival!"
+  },
+  {
+    "id": "fr-s3-07",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "爆舱甩柜与船期延误",
+    "title": "原船延误恐错过亚马逊黑五入仓死线，客户焦急追问怎么极限救货！",
+    "difficulty": "实战",
+    "background": "跨境电商客户 1×40HQ（其中有 120 箱核心爆款 SKU 占 70% 销售额）原订普通慢船（航程 28 天），因船司甩柜延误一周，按新船期肯定错过亚马逊黑五入仓截仓日。",
+    "promptQuote": "If this 40'HQ misses our Black Friday FBA cut-off by 7 days, our listing dies! What fast alternatives can you arrange right now?",
+    "question": "作为懂跨境供应链的资深货代，最能帮客户省大钱又保住黑五链接的组合救火方案是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "建议客户把整柜 68 CBM（14 吨）货全部改成国际空运飞美国。",
+        "subtext": "14 吨全走空运运费高达 40 万人民币，比整批货净利润还贵几倍"
+      },
+      {
+        "id": "B",
+        "label": "告诉客户“海运都一样慢，赶不上黑五只能认命”。",
+        "subtext": "不懂海空拆单与美森快船替代方案，错失展现高阶顾问价值的黄金机会"
+      },
+      {
+        "id": "C",
+        "label": "1 小时内给客户算清两套高性价比极速救火方案：①**方案 A（海快切换）**：若重柜尚未进港，火速切走**美森正班快船（Matson CLX，上海→长滩仅 11–12 天且专属码头卸船极快！）**，比普船足足追回 14 天且成本远低于空运；②**方案 B（海空二八拆分）**：把占 70% 销量的 **120 箱核心爆款 SKU（约 1.2 吨）抽出来走 4 天空派直飞**稳保黑五不断货，其余 85% 常规库存照旧走低价海运补仓！",
+        "subtext": "美森快船提速 vs 20% 爆款空运保不断货+80% 海运控成本，精准打中跨境卖家心坎！"
+      },
+      {
+        "id": "D",
+        "label": "让客户把外箱贴上假的黑五免预约标签硬闯亚马逊仓。",
+        "subtext": "亚马逊直接拒收退回，产生巨额卡车返程与仓租费"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "跨境物流顶级救火心法：**「不要非黑即白地二选一（全海运慢死 vs 全空运贵死），用“美森/以星快船”或“20% 核心爆款走空运不断货 + 80% 主力货走海运降本”的混合方案**，帮客户花最少钱保住最核心销售窗口！」",
+    "pitfall": "若已经进港放行，拆柜抽货走空运需先办退关拖出重柜（耗 2–3 天+退关费），务必先向客户确认这 120 箱货是在厂里备用库存还是已锁在重柜里，算清时间账再给建议！",
+    "modelResponse": "We won't let your Black Friday listing go out of stock! Here are two smart recovery options with exact numbers: (1) Switch the container to Matson CLX express service (11–12 days to Long Beach + dedicated fast-offload terminal, recovering ~14 days vs standard ocean); or (2) Air-Sea Split—pull out just the 120 core hero-SKU cartons (~1.2 MT) onto a 4-day air-freight flight to keep your listing live, while shipping the remaining 85% via economical ocean. Which mix fits your budget best?"
+  },
+  {
+    "id": "fr-s3-08",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "爆舱甩柜与船期延误",
+    "title": "大船因目的港罢工临时宣布跳港（Port Omission），把柜子改卸在邻近港口！",
+    "difficulty": "高压",
+    "background": "你的一票 2×40HQ 原定卸鹿特丹（Rotterdam），船快到欧洲前 4 天船司发紧急通知：因鹿特丹局部罢工严重积压，本航次临时**跳港（Port Omission）**，将所有鹿特丹柜改卸在比利时安特卫普港（Antwerp），待后续由船司安排驳船转回鹿特丹。",
+    "promptQuote": "Carrier Force Majeure Notice: MV [Vessel] will omit Rotterdam due to terminal strike and discharge cargo at Antwerp for onward feeder transfer.",
+    "question": "遇到船司临时跳港改卸邻港，资深 OP 帮客户把损失降到最低的正确操作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让客户立刻自己花 EUR 2,000 请卡车去安特卫普强行提柜，不管原提单条款。",
+        "subtext": "先不核实船司承担转运责任和提单改港手续就瞎派卡车，既白花冤枉钱又提不出柜！"
+      },
+      {
+        "id": "B",
+        "label": "立刻向船司核实两件核心大事：①按提单约定船司主动跳港（Carrier-induced Port Omission），**由安特卫普用驳船/铁路转运回原卸货港鹿特丹的费用通常由船司自行承担（Carrier's Account）**，立刻追问确切二程驳船班期与转回鹿特丹 ETA；②如果客户工厂其实离安特卫普更近或极其紧急等不了驳船 7 天，立刻向船司申请**免费改在安特卫普就地放货（Free COD / Delivery at Antwerp）**并通知清关行办理比利时进口清关！",
+        "subtext": "先锁死船司免费转运回原港责任 + 同步评估能否免费在替代港就地极速提货！"
+      },
+      {
+        "id": "C",
+        "label": "觉得柜子卸错国家了，直接拒收让船司把柜子运回中国。",
+        "subtext": "船司提单背面含跳港免责条款，盲目弃货退运损失全算货主头上"
+      },
+      {
+        "id": "D",
+        "label": "发邮件怒骂目的港代理办事不力。",
+        "subtext": "跳港是船公司总部调度决策，与目的港代理无关，纯属内耗"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "船司因罢工/塞港临时跳港（Port Omission）时，OP 脑子里必须立刻浮现两套标准选项：**①坚持原提单交货地：盯紧船司免费用驳船转回鹿特丹并跟踪新 ETA；②若客户急要货且在欧盟统一关税区内（如比利时安特卫普离荷兰极近！），趁船司理亏火速申请免改港费在安特卫普就地提货，反而比等驳船快整整 1 周！**",
+    "pitfall": "若选择在替代港（安特卫普）就地提货，务必先核实**收货人的欧盟 EORI/递延清关（Fiscal Representative）在比利时能否顺利清关**，切忌没问清关行就盲目改单！",
+    "modelResponse": "Urgent Update – Carrier Port Omission: Due to Rotterdam strike congestion, MV [Vessel] is omitting Rotterdam and discharging your 2x40'HQ at Antwerp. We've confirmed two paths with the carrier: (1) wait for the carrier's complimentary onward feeder transfer back to Rotterdam (est. +6–8 days), or (2) request a fee-waived delivery directly at Antwerp if your broker can clear customs in Belgium for faster trucking. Please advise which option works better for your receiving schedule!"
+  },
+  {
+    "id": "fr-s3-09",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "爆舱甩柜与船期延误",
+    "title": "旺季同一票柜连续两周被甩（Double Rollover），客户暴怒威胁全线撤单换货代！",
+    "difficulty": "高压",
+    "background": "旺季运力极度紧张，你帮大客户订的 1×40HQ 已经连着被船司甩了两次（累计延误 14 天），客户采购总监打来咆哮电话：“连甩两次你们到底有没有能力走货？再装不上船我们全年 200 个柜全换别家货代！”",
+    "promptQuote": "Rolled over TWICE in a row?! If this container isn't loaded this week, we're pulling all 200 annual containers from your company!",
+    "question": "面临失去全年 200 柜大客户的生死危机，资深 OP + 销售团队联手绝地翻盘的标准打法是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "继续只用普通邮箱给船司底层客服发一封不痛不痒的催促邮件听天由命。",
+        "subtext": "普通低价舱位在旺季永远排在甩柜名单最前面，极可能遭遇第三次连甩彻底丢客！"
+      },
+      {
+        "id": "B",
+        "label": "立刻拉通主管升级最高级保舱预案：①向船司大区经理正式书面升级抗议（Escalation），拿我司全年合约量施压要求把该柜打入 **No-Roll / VIP Priority Loading 锁舱白名单**（必要时内部补贴一小笔 Diamond/Priority 保舱费升级舱位等级确保 100% 装船！）；②主动向客户坦诚致歉不推诿，发出**书面保舱承诺函 + 实时进场吊装追踪照片**，并申请减免因两次甩柜产生的全部港区堆存费；③提前备好另一家高准点船司舱位作为兜底预案！",
+        "subtext": "向上升级船司大区锁 VIP 保舱位 + 宁可小额补贴保舱费绝不丢 200 柜年单 + 全程透明盯装船！"
+      },
+      {
+        "id": "C",
+        "label": "反过来埋怨客户当初选了最便宜的船司运价才活该被甩。",
+        "subtext": "把锅甩给客户，瞬间彻底引爆分手！"
+      },
+      {
+        "id": "D",
+        "label": "向客户谎称柜子其实已经装船开走了，等下周真装上再偷偷改 ATD 日期。",
+        "subtext": "船司官网箱号状态全球公开透明，一查即穿帮直接社死！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "旺季保大客的核心商业格局：**「算大账，不算小账！」** 普通低价舱位连甩两次，再靠普通流程求客服根本没用——立刻拉公司管理层找船司区域总锁 **Priority/No-Roll 舱位**，即便公司内部补贴 $150–$300 保舱费把这柜死死送上去，保住的是背后全年 **200 个柜**的几十万利润！",
+    "pitfall": "旺季接低价现货舱位（Spot Rate）前，OP 和销售一定要提前给客户打预防针：**“超低特价舱旺季甩柜率高，急货建议加 $150–$200 走带保舱（Priority/Contract）服务的优质船期”**——事前讲透，事后不背锅！",
+    "modelResponse": "I completely understand your frustration—a double rollover is unacceptable, and we take full ownership of fixing it this week. We've immediately escalated this container to the carrier's regional management and upgraded it to Priority / No-Roll loading status on MV [Vessel] (ETD [Date]) at our own effort, with all rollover storage charges waived. I will personally track terminal loading and send you live gate-on-board confirmation the moment it's lifted onto the vessel!"
+  },
+  {
+    "id": "fr-s3-10",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "海关查验与截关应急",
+    "title": "截关前一天重柜被布控开箱查验，明显赶不上明天上午原船截关",
+    "difficulty": "实战",
+    "background": "周四 15:00 报关行发来通知：你发往汉堡的 1×40HQ 被起运港海关布控人工开箱查验（Physical Exam），查验场地排班最快周五下午 15:00 放行，但原船截关时间是周五上午 10:00。",
+    "promptQuote": "Broker Alert: CNTR #COSU8129402 selected for physical customs exam; earliest release Friday 15:00—will miss Friday 10:00 cut-off.",
+    "question": "此刻最体现资深 OP 控盘能力的应急操作步骤是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "先瞒着客户等明天 10:00 真的赶不上船了再发邮件汇报。",
+        "subtext": "浪费 18 小时抢占下班船仓位与协调工厂准备验货说明的黄金窗口！"
+      },
+      {
+        "id": "B",
+        "label": "只给客户发一句 “Your container is under customs exam.” 其余啥也不写。",
+        "subtext": "既不说明船期影响也没界定实报实销查验费，后患无穷"
+      },
+      {
+        "id": "C",
+        "label": "「三线并行极速控盘」：①立刻联系报关行确认查验重点（单货核对/品名/重量）并安排现场跟单催排班争取最快放行；②同步向船司查明并预留**下班最快船期舱位（新船名 + 新 ETD）**；③1 小时内带着「海关查验通知截图 + 预留的下班船期方案 + 明确查验/吊移箱/堆存费凭官方票据实报实销」书面通知客户请其确认改配！",
+        "subtext": "查验跟进 + 预锁下船 + 晒通知透明锁费用三管齐下，零漏洞！"
+      },
+      {
+        "id": "D",
+        "label": "没等客户回复，私自直接向海关申请撤单退关并取消船司订舱。",
+        "subtext": "擅自退关不仅产生高额退关和亏舱费，还可能引起海关深度怀疑转缉私！"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "海关布控查验应急五要素：**①附官方查验通知单自证客观；②明确告知是否错过截关及已预锁的下班船名/ETD；③写死查验费、移箱费、改配堆存费按官方票据实报实销；④绝不擅自退关；⑤放行后火速同步办理海关改船名航次！**",
+    "pitfall": "通知海关查验最怕忘记写 **`All official customs exam, terminal shifting, and rollover storage charges will be billed at cost with official receipts`**——不提前讲明，查验完出一张 2,500 元账单客户常甩锅说“全包海运费里应该含了”！",
+    "modelResponse": "Update on BKG #[No.] (CNTR #COSU8129402): Customs has selected this container for physical inspection (official exam notice attached). Because release is estimated for Friday afternoon—past tomorrow's 10:00 cut-off—we have proactively held space on the next sailing MV [New Vessel] (ETD [Date]). Our broker is on-site expediting clearance; please note all official exam, shifting, and storage fees will be billed strictly at cost with receipts. Kindly confirm we may proceed with the vessel rollover."
+  },
+  {
+    "id": "fr-s3-11",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "海关查验与截关应急",
+    "title": "海关开箱查验发现外箱/产品印有国际大牌商标，但报关时未提供品牌授权书！",
+    "difficulty": "高压",
+    "background": "开箱查验现场反馈：柜子里有 80 箱产品印着知名卡通/运动品牌 Logo，报关单却申报为“无品牌（No Brand）”，现场海关官员立刻扣柜并质疑涉嫌侵犯知识产权（IPR）！",
+    "promptQuote": "Customs Officer on-site: Found 80 cartons bearing a registered international trademark declared as 'No Brand'—holding container for IPR review!",
+    "question": "遇到海关知识产权（侵权/牌子货）扣查红线，OP 最正确合规的应急动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让报关员偷偷拿马克笔把那 80 箱产品上的商标全部涂黑糊弄海关。",
+        "subtext": "在海关监管区毁灭篡改查验货物属严重违法犯罪行为，直接移送缉私科！"
+      },
+      {
+        "id": "B",
+        "label": "火速紧急通知发货人并核查两个核心事实：①**若是正规代工贴牌（OEM）**：立刻要求客户在海关规定时限内（通常 24–48 小时）紧急调取**品牌方官方正规授权书（Brand Authorization Letter）及海关总署知识产权备案授权链路**，向海关申请正规改单补报品牌放行；②**若客户心虚承认没有授权（仿牌/擦边球）**：立刻明确书面告知法律后果（侵权货将被海关依法没收罚款甚至影响报关行/货代信用），坚决配合海关依法处置，绝不参与任何违规“捞货”或伪造授权书！",
+        "subtext": "正规授权火速补链条保货，无授权守死法律红线绝不伪造单证背刑责！"
+      },
+      {
+        "id": "C",
+        "label": "帮客户用 PS 赶制一张假的品牌授权书盖个假公章交上去救急。",
+        "subtext": "伪造知识产权授权书欺骗海关构成刑事犯罪，货代和业务员直接面临牢狱之灾！"
+      },
+      {
+        "id": "D",
+        "label": "把责任全推给报关行，让报关行自己想办法摆平海关。",
+        "subtext": "发货人瞒报品牌是源头主责，甩锅报关行根本解决不了问题"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "出口接单及海关查验第一高压红线就是**知识产权保护（IPR）**！很多工厂以为“只是帮国外客户代工印了个小 Logo，报关写无品牌省事”，结果海关一查即中！其实只要提前在海关知识产权备案系统查询并把**合法授权书（LOA）**录入备案，正规牌子货完全可以大大方方顺畅放行！",
+    "pitfall": "OP 接单审报关资料时，务必多问一句：**「产品或外箱上有没有印任何英文品牌、卡通形象或认证标？」** 只要有牌子，第一时间上中国海关总署知识产权备案系统免费查一下有没有备案——花 30 秒查清楚能救回一整柜货！",
+    "modelResponse": "URGENT CUSTOMS IPR HOLD – CNTR #[No.]: During physical inspection, Customs found branded logos on 80 cartons that were declared as 'No Brand'. If this is authorized OEM production, please urgently provide the official Brand Authorization Letter and licensing chain within 24 hours so our broker can submit a formal declaration amendment for release. Kindly note all resulting customs storage/demurrage and legal compliance rest with the Shipper."
+  },
+  {
+    "id": "fr-s3-12",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "海关查验与截关应急",
+    "title": "开箱查验点数发现工厂悄悄多装了 25 箱赠品/尾货，未申报在报关单上！",
+    "difficulty": "高压",
+    "background": "报关单申报 400 箱，结果海关人工掏箱清点出 425 箱——原来工厂装柜临尾声顺手多塞了 25 箱免费备品和样机（FOC Spares），却完全没通知你改箱单和报关单！",
+    "promptQuote": "Exam discrepancy: Declared 400 cartons on customs entry, but Customs physically counted 425 cartons (+25 undeclared cartons)!",
+    "question": "遭遇“多装夹带未申报”触发海关移交处置科风险，OP 如何专业引导客户迅速补救把处罚降到最低？",
+    "options": [
+      {
+        "id": "A",
+        "label": "告诉海关“那 25 箱是白送不收钱的赠品，不算出口货物，不用报关！”。",
+        "subtext": "错！海关监管铁律：哪怕是免费赠品、样品、广告册，只要装进集装箱出境就必须如实申报件数与品名！"
+      },
+      {
+        "id": "B",
+        "label": "第一时间向客户通报查验发现的 25 箱单货不符事实，要求工厂立刻出具**盖公章的《情况说明》（如实解释系仓库错装/误将 FOC 免费备品漏报，绝非故意走私骗税）**及完整 425 箱修正版商业发票/装箱单，协同报关行第一时间向海关积极配合申请**改单补报（或按规定接受简易程序行政处罚后放行）**，并同步提前预警必然错过原船及改单提单费！",
+        "subtext": "诚实出具公章情况说明 + 补齐修正箱单发票配合改单，力争走简易从轻程序尽快放柜！"
+      },
+      {
+        "id": "C",
+        "label": "让报关行直接撒谎说是码头理货员数错了，死扛就是 400 箱。",
+        "subtext": "海关当场拍照录像清点铁证如山，撒谎抵赖直接加重处罚甚至升级缉私立案！"
+      },
+      {
+        "id": "D",
+        "label": "提单上照旧写 400 箱不改，以免收货人发现多装了货。",
+        "subtext": "报关单改成 425 箱而提单留 400 箱，到了目的港海关继续扣货罚款！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸工厂最常犯的“好心办坏事”惨案就是：**装柜最后顺手塞几箱免费备品、宣传册或螺丝配件进去，觉得不要钱就不用写进箱单和报关单！** 海关眼里没有“免费就免报”——**装进柜里的每一件东西必须 100% 如实申报！** 遇查验抓包唯有诚实说明+配合改单才能最快最小代价脱身！",
+    "pitfall": "装柜前 OP 务必反复叮嘱工厂仓库：**「哪怕多塞 1 箱免费备品、宣传册、电池小配件，也必须立刻更新装箱单件数和毛重通知我们报关，严禁私自夹带未申报物品！」**",
+    "modelResponse": "URGENT CUSTOMS DISCREPANCY – CNTR #[No.]: During physical exam, Customs counted 425 cartons versus 400 declared (25 undeclared FOC spare cartons loaded by the factory). Please immediately issue a company-stamped Explanation Letter plus revised CI/PL reflecting all 425 cartons so our broker can apply for formal customs amendment and expedite release. Note the container will roll to the next sailing and B/L + manifest must also be updated to 425 cartons."
+  },
+  {
+    "id": "fr-s3-13",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "海关查验与截关应急",
+    "title": "查验无数量问题，但海关质疑 HS Code 归类不准确（涉及退税率或法检差异）",
+    "difficulty": "实战",
+    "background": "报关行反馈：开箱后件数品名无异常，但现场查验关员认为这款带蓝牙温控功能的保温杯不应归入普通保温杯 HS 编码，而可能归入带电子功能小家电编码（归类质疑），暂扣待核实。",
+    "promptQuote": "Customs query: Disputing HS Code classification for smart heated tumbler—requesting technical spec sheet, function breakdown, and product photos.",
+    "question": "遇到海关 HS 归类质疑时，OP 高效帮客户 24 小时内打通放行的核心动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让报关行直接跟查验关员拍桌子吵架坚持不改归类。",
+        "subtext": "硬杠海关直接把柜子拖进漫长化验/预归类流程，压港半个月！"
+      },
+      {
+        "id": "B",
+        "label": "立刻通知客户在 4 小时内整理发送全套**「产品技术归类自证包」**（产品高清多角度实物图、中文说明书/原理结构图、主要材质与功能占比说明、过往同产品历史报关放行单底联），由报关行专业递交海关复核；若海关最终依法认定须按新 HS 编码归类（且不涉法检/禁限），立即配合改单申报确保快速放行，同时提醒客户核对新 HS 编码是否影响出口退税及目的港关税！",
+        "subtext": "4 小时极速提供技术资料自证 + 尊重海关终审快速改单放行 + 贴心提醒核查退税影响！"
+      },
+      {
+        "id": "C",
+        "label": "不通知客户，让报关行自己随便换一个不查验的 HS 编码改单放行。",
+        "subtext": "出口 HS 编码直接关系工厂能否拿到 13% 出口退税！乱改编码会导致工厂整票退税泡汤找你索赔！"
+      },
+      {
+        "id": "D",
+        "label": "拖着不管，等海关过两周自己忘了自动放行。",
+        "subtext": "海关归类质疑有严格回复时限，逾期不配合直接按违规处罚且堆存费爆表"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "处理 HS 归类质疑的黄金原则：**「技术证据说话 + 改编码前必须获发货人书面确认！」** 为什么改 HS 编码绝不能由货代擅自拍板？因为**出口退税率完全绑定 HS 编码**，而且某些编码涉及商检（法检）或反倾销税，必须让工厂财务与业务书面确认后再改单！",
+    "pitfall": "绝对禁止报关行未经发货人书面同意私自更改出口报关单的 HS 编码——哪怕顺利放行上了船，三个月后工厂办退税发现增票品名与报关 HS 不符退不了 10 万块税，回头一定找货代赔死！",
+    "modelResponse": "Customs Classification Query – CNTR #[No.]: Physical count is clean, but Customs is reviewing the HS Code classification for your smart temperature tumbler. Please send us within 4 hours: (1) product photos & technical spec sheet/manual, (2) material/function breakdown, and (3) any prior cleared customs entries for this SKU. If Customs formally requires re-classification, we will confirm the new HS code with you in writing before amending so your export VAT rebate stays protected."
+  },
+  {
+    "id": "fr-s3-14",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "海关查验与截关应急",
+    "title": "LCL 拼箱大柜因同柜别家货主夹带仿牌被海关扣查 10 天，自家无辜客户怒火中烧！",
+    "difficulty": "高压",
+    "background": "你客户的 3.5 CBM 拼箱货完全合规，但拼箱庄家同一个 40HQ 大柜里另一家陌生货主偷偷夹带仿牌运动鞋被海关扣查掏箱，导致整柜被甩且延误 10 天——你客户暴怒大骂你货代不靠谱并拒付一切分摊费用！",
+    "promptQuote": "My 3.5 CBM cargo is 100% legal! Why is it stuck for 10 days because of someone else's fake shoes?! I refuse to pay any extra cost!",
+    "question": "遇到 LCL 拼箱最无奈的“无辜连坐扣查”，高情商资深 OP 如何专业化解怒火并守住费用公允？",
+    "options": [
+      {
+        "id": "A",
+        "label": "冷冰冰回复 “That's the risk of LCL, nothing we can do—and you still have to share the inspection fee!”。",
+        "subtext": "火上浇油！明明是别家夹带侵权，居然让守法客户均摊罚款和查验费，客户直接拉黑！"
+      },
+      {
+        "id": "B",
+        "label": "「先深度共情 + 严守费用公允 + 极速盯解扣转装」：①诚恳共情客户完全守法却受拼箱同柜牵连的郁闷；②立刻代表客户向拼箱庄家强硬交涉：**凡属特定侵权货主违法夹带引发的专项查验罚款、滞箱堆存与转装费，必须由违规货主与庄家自行承担，坚决为我方合规客户免除不合理分摊！** ③紧盯海关把违规货物剥离扣留（Split/Detach）、推动其余合规散货最快转装下周新拼箱柜，并附庄家官方进度证明每天向客户同步新船名与新 ETD！",
+        "subtext": "站在客户阵营向庄家免除冤枉分摊费 + 紧盯剥离转装新船期，危中见担当！"
+      },
+      {
+        "id": "C",
+        "label": "向客户撒谎说“其实是你们自己这 3.5 方货被海关随机查验了”。",
+        "subtext": "造假甩锅给守法客户极其缺德，一旦露馅名誉扫地"
+      },
+      {
+        "id": "D",
+        "label": "直接放弃这 3.5 方货不管，让客户自己去联系拼箱庄家吵架。",
+        "subtext": "彻底失职，丢掉客户职业信任"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "LCL 拼箱实务核心规则区分：**普通海关随机无错查验**，掏箱费由同柜货主按方（per CBM）公平分摊；但**若查实系某一家货主恶意夹带仿牌/危品/违禁品导致的扣柜**，所有查验罚款与延误堆存费应由**违规肇事货主全额承担**！你站出来替客户向庄家争取零分摊并紧盯剥离转装，客户非但不怪你，反而觉得你极其靠谱仗义！",
+    "pitfall": "发高时效、高货值且绝对不能耽误的订单时，接单阶段就该如实提醒客户拼箱存在“同柜连坐风险”——若接近 12–14 CBM，优先建议改走 20GP 整箱彻底隔绝连坐隐患！",
+    "modelResponse": "You are 100% right to be frustrated—your 3.5 CBM shipment is completely compliant and shouldn't suffer for another shipper's undeclared items. We have already pushed the consolidator firmly to confirm zero penalty or inspection cost-sharing will be billed to you, and we are pressing them daily to detach the offending cargo so your shipment reloads onto next week's consolidation sailing (target ETD [Date]). I will send you daily written status updates until departure!"
+  },
+  {
+    "id": "fr-s3-15",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "海关查验与截关应急",
+    "title": "查验在截关前 2 小时惊险放行，如何抢救这票柜子顺利赶上原船？",
+    "difficulty": "实战",
+    "background": "周四下午 14:00，原本以为必甩船的查验柜突然收到海关绿灯放行（Released），距离原定船期截关（16:00）仅剩最后 2 小时，且箱子还在查验区尚未吊回大船装船堆场！",
+    "promptQuote": "Broker Flash: Container just cleared physical exam at 14:00—2 hours left before 16:00 Customs Cut-off, still sitting in exam yard!",
+    "question": "这黄金 2 小时抢救原船的动作一环扣一环，老 OP 最关键的连环催办顺序是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得既然海关放行了就万事大吉，慢悠悠泡杯茶等系统自动同步。",
+        "subtext": "大错！箱子还在查验场没重打铅封回装船区、新铅封号没更新到提单和船代系统，照样 100% 甩船！"
+      },
+      {
+        "id": "B",
+        "label": "「黄金 120 分钟抢救四连击」：①立刻确认报关行**重锁全新海关/船司封条并拍清最新封条号（New Seal No.）**——开箱查验剪断了旧封条，提单和舱单必须同步更新新封条号！②火速催查验场地调车把重柜**从查验区吊回码头装船堆场**；③电话核实码头/船代配载系统已实时收到电子放行信息（Customs Release = OK）；④若回场略超截关 30 分钟，立刻向船司/一代紧急申请 **Late Release / 晚截放行加急配载**并紧盯进配载名单！",
+        "subtext": "更新新铅封号 + 催回装船堆场 + 核对船代放行绿灯 + 必时申晚截配载，完美抢上原船！"
+      },
+      {
+        "id": "C",
+        "label": "忘了查验剪断过旧铅封，提单和美国 AMS 舱单继续沿用旧封条号不变。",
+        "subtext": "致命大坑！柜门挂着新封条、提单和美国 AMS 写着旧封条，货到美国港口直接触发走私嫌疑强制二次掏箱大查（USD 2,500+）！"
+      },
+      {
+        "id": "D",
+        "label": "觉得太赶了懒得抢，直接主动跟船司申请甩去下周船。",
+        "subtext": "白白浪费客户一周交期和产生改配堆存费"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "海运一线 OP 必背神级防错细节：**「只要开箱查验（Physical Exam），原来的旧铅封一定被大剪刀剪断了！」** 查验放行锁上新铅封后，**第一时间拍清 New Seal No. 并更新到提单（B/L）以及美/欧/日反恐舱单（AMS/ENS/AFR）**，否则封条对不上到了目的港必吃天价二次查验！",
+    "pitfall": "无数新手 OP 欢天喜地庆祝“查验惊险赶上原船”，却把**更新查验后更换的新铅封号（New Seal No.）**忘得一干二净——结果货到美国被 CBP 查封条不符，罚 USD 2,500+ 还延误两周！",
+    "modelResponse": "Great news—CNTR #[No.] cleared physical customs inspection just ahead of cut-off! We've confirmed the box is moving back to the loading stack and updated carrier stowage with Customs Release. Importantly, since Customs cut the original seal during exam, we've photographed the replacement Seal #[New Seal No.] and are updating your B/L and AMS/ENS manifest immediately so destination clearance stays spotless!"
+  },
+  {
+    "id": "fr-s3-16",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "海关查验与截关应急",
+    "title": "查验完产生 RMB 2,850 查验费/吊移箱费/掏箱费，客户暴怒质疑“你们货代是不是乱加价宰客？”",
+    "difficulty": "实战",
+    "background": "起运港 40HQ 人工全掏箱查验放行后，码头、查验场地及报关行汇总开出 RMB 2,850 实报费用（含吊机移箱费、掏箱装箱人工费、查验服务费、重打铅封费）。客户看到账单暴跳如雷，说“上次查验才 800 块，你们肯定乱加价了！”。",
+    "promptQuote": "RMB 2,850 for one customs exam?! Last time it was only RMB 800—are you padding the bill to profit off our inspection?",
+    "question": "如何用透明单证与专业科普瞬间打消客户的猜疑，让客户痛快买单？",
+    "options": [
+      {
+        "id": "A",
+        "label": "心虚怕丢客户，直接自己倒贴 RMB 2,000 只收客户 RMB 850。",
+        "subtext": "你明明一分没加价却自掏腰包赔两千，不仅白亏钱还坐实了“你刚才确实乱报价”的错觉！"
+      },
+      {
+        "id": "B",
+        "label": "直接强硬回复 “Pay RMB 2,850 or we hold your B/L!” 也不附任何码头票据。",
+        "subtext": "不亮原始票据硬压提单，客户彻底寒心再也不合作"
+      },
+      {
+        "id": "C",
+        "label": "「晒官方原始票据 + 科普机检 vs 全掏箱差异」：①立刻把**码头/港区查验场的官方红章收费单、掏箱作业单及查验现场拆箱照片**一并打包发给客户核验，证明每一分钱均严格实报实销、零加价（At Cost, Zero Markup）；②温和科普上次 800 元属于“过 X 光机检（不拆箱）”，而本次海关布控的是“40HQ 人工全掏箱复装（Full Devanning & Restuffing）”，涉及重柜双向拖吊+人工全卸全装，故官方场站费不同！",
+        "subtext": "官方票据+现场掏箱照铁证透明，科普机检与掏箱区别，客户秒懂秒付款！"
+      },
+      {
+        "id": "D",
+        "label": "把 RMB 2,850 悄悄拆分成几笔偷偷加进客户下一票海运费里不告诉他。",
+        "subtext": "破坏商业透明原则，被发现信任瞬间归零"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "处理客户对查验费质疑的终极法宝只有八个字：**「官方票据 + 现场照片」**！客户之所以怀疑你宰客，是因为只看到你发的冰冷数字 `Inspection Fee: RMB 2,850`，压根不知道海关这次动用了吊车和一班搬运工把整整 68 方的 40HQ 全部掏空又重新装回去！把官方港区发票和掏箱照一发，误会秒解！",
+    "pitfall": "记住：凡涉及海关查验，**一定提前叮嘱报关员在现场拍 2 张开箱查验照片 + 留存港区官方盖章收费凭条**，财务发账单时直接随账单附上，零扯皮！",
+    "modelResponse": "I completely understand why RMB 2,850 looked surprising compared to RMB 800 last time! The difference is that last time was a quick X-ray scan (no devanning), whereas this exam was a full physical devanning & restuffing of a 40'HQ. Attached are the official terminal/exam-yard receipts and on-site devanning photos confirming every yuan is billed strictly at cost with zero markup."
+  },
+  {
+    "id": "fr-s3-17",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "海关查验与截关应急",
+    "title": "出口海运普货查验惊现未申报的 500 箱大功率移动电源（9 类危险品瞒报）！",
+    "difficulty": "高压",
+    "background": "工厂以“普通塑料配件”订舱进港，结果海关开箱查验赫然发现里面藏着 500 箱大容量锂电池储能电源（属海运 9 类危险品 UN3480，未办危包证且未按危险品订舱申报）！",
+    "promptQuote": "CRITICAL ALERT: Customs exam uncovered 500 undeclared high-capacity lithium battery packs (Class 9 DG, UN3480) inside a 'general cargo' container!",
+    "question": "遭遇客户恶意瞒报危险品（Undeclared DG），货代 OP 必须立刻执行的保命风控动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "想办法帮客户藏匿隐瞒，争取偷偷装上普货集装箱船发走。",
+        "subtext": "大错特错！锂电池在船舱起火曾烧毁整艘万箱大船，船司对瞒报危品罚金高达 USD 15,000–30,000/柜，且涉危害公共安全刑责！"
+      },
+      {
+        "id": "B",
+        "label": "立刻启动「零容忍紧急熔断与书面划责」：①第一时间向公司风控/管理层汇报，坚决配合海关与海事部门依法查处扣留，绝不隐瞒包庇；②立刻向发货人发出**正式书面责任告知函**，明确其瞒报 9 类危险品（UN3480）严重违反订舱声明及 IMDG 危规，由此产生的**全部海关/海事行政罚款、船司瞒报违约罚金（最高可达 USD 30,000/柜）、危险品专业卸柜隔离堆存及改按合规危品出运/退厂整改费用均 100% 由发货人承担**！",
+        "subtext": "守死海事安全绝对红线 + 第一时间书面划清发货人瞒报全责，保护货代公司免遭灭顶索赔！"
+      },
+      {
+        "id": "C",
+        "label": "替客户向船司求情说“就这一次下不为例，按普货先帮我们运了吧”。",
+        "subtext": "全球所有船司对瞒报危险品均为绝对红线零容忍，船司不但拒装还会直接封杀你家货代订舱账号！"
+      },
+      {
+        "id": "D",
+        "label": "把这票货的托书赶紧撕掉假装不是自己接的单。",
+        "subtext": "舱单、报关单、邮件记录全网留痕，销毁记录罪加一等！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "国际航运头号杀手就是**瞒报危险品（Misdeclared / Undeclared DG）**！船司（如马士基、长荣、赫伯罗特、中远）对瞒报危品的惩罚极其恐怖：**单柜罚金 USD 15,000–35,000 起步，一旦引发火灾更需承担数千万美金共同海损与船货赔偿！** OP 接单时必留客户签字的《非危保函》，事发立刻书面划责并配合监管！",
+    "pitfall": "货代接单防范瞒报危品的底线动作：凡涉及**化工品、锂电池、带电设备、气雾剂、油漆胶水、炭粉**，接单前必须强制要求发货人提供有效 **MSDS（第 14 项运输信息）+ 海运/空运非危鉴定报告**，否则绝不按普货接单！",
+    "modelResponse": "URGENT COMPLIANCE NOTICE – CNTR #[No.]: Customs inspection uncovered 500 undeclared Class 9 lithium battery packs (UN3480) booked as general cargo. Per IMDG Code and carrier rules, misdeclared Dangerous Goods carry strict maritime/customs penalties (up to USD 15,000–30,000/container) and cannot load as general cargo. We must fully cooperate with Customs/MSA inspection; all resulting fines, DG isolation handling, storage, and re-packing/compliance costs remain strictly for Shipper's account."
+  },
+  {
+    "id": "fr-s3-18",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "海关查验与截关应急",
+    "title": "查验耽误错过原船，已放行并改配下班船——最容易漏掉哪三项同步联动操作？",
+    "difficulty": "实战",
+    "background": "周六上午查验终于放行，你已经开心帮客户改配上了下周二的二程新船（新船名航次 MV Horizon V.019E），准备下班休息。但老 OP 主管走过来喊住了你：“改配完新船，那三件事你同步改了吗？”",
+    "promptQuote": "Senior OP check: 'Great job rebooking onto MV Horizon V.019E—did you update the 3 linked filings after the customs rollover?'",
+    "question": "查验放行改配新船后，如果不立刻同步更新哪三项数据，下周二照样会二次甩船或目的港重罚？",
+    "options": [
+      {
+        "id": "A",
+        "label": "只要船司批了新船名，其余海关、VGM 和美国 AMS 舱单系统都会自动同步，不用管。",
+        "subtext": "大错特错！海关系统、码头 VGM 系统、目的港 AMS/ENS 舱单系统完全不会自动替你跨船名同步！"
+      },
+      {
+        "id": "B",
+        "label": "立刻检查并完成**「改配三联动清零清单」**：①**海关改配（更改报关单船名航次）**：让报关行把已放行报关单关联的旧船名改挂到新船名 `MV Horizon V.019E`，否则码头收不到新船放行条照样甩柜；②**新船 VGM & 查验新铅封号同步**：确认新航次下 VGM 已生效且查验更换后的新铅封号已同步至提单；③**反恐舱单同步更新（AMS/ISF/ENS/AFR）**：将新船名、新 ETD 及新封条号火速更新至目的港海关舱单，美线立刻通知买方同步更新 ISF 10+2！",
+        "subtext": "海关改配 + 新封条/VGM 同步 + 反恐舱单更新三联动，彻底杜绝二次甩船与天价罚款！"
+      },
+      {
+        "id": "C",
+        "label": "只需要重新发一份提单草本给客户看，其他内部申报不用动。",
+        "subtext": "漏了海关改配和 AMS 更新，下周二直接再次被拒装或在美国被罚 $5,000！"
+      },
+      {
+        "id": "D",
+        "label": "把旧报关单作废，花钱让工厂重新拉回工厂再装一次新柜。",
+        "subtext": "已放行柜子直接做原柜改配（改船名航次）即可，根本无需退关拉回重装！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "这就是新手 OP 和 5 年资深 OP 的终极差距：**改配新船 ≠ 换个船名完事！** 必须形成肌肉记忆的**「改配三联动」**：**①海关改配（放行信息挂到新船）→ ②更新查验新封条号与 VGM → ③更新 AMS/ENS/AFR 及提醒客户更新美国 ISF！** 漏掉任意一个，下周二接着爆雷！",
+    "pitfall": "很多 OP 只记得向船司改了新船，忘了通知客户去改美国买家的 **ISF 船名航次**，结果货到美国后 ISF 与新船舱单匹配不上触发 CBP 查验罚单！",
+    "modelResponse": "Rollover Complete – All 3 Filings Synced for CNTR #[No.]: Following customs release, we have confirmed loading onto MV Horizon V.019E (ETD [Date]) and completed all linked updates: (1) customs vessel/voyage amendment cleared, (2) VGM and post-exam Seal #[New Seal No.] updated on Draft B/L, and (3) AMS/ENS manifest amended. For US shipments, please kindly share the new vessel/ETD with your buyer's broker to update ISF right away!"
+  },
+  {
+    "id": "fr-s3-19",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "截单后提单改单与风控",
+    "title": "核对提单草本（Draft B/L）发现 420 箱被错打成 402 箱，距开船仅剩 4 小时",
+    "difficulty": "标准",
+    "background": "开船前 4 小时做最后一次三单核对：已放行报关单与装箱单均为 420 Cartons / 8,400 KGS，而船司 Draft B/L 误打成了 402 Cartons / 8,400 KGS。",
+    "promptQuote": "Draft B/L shows: 402 CTNS, G.W. 8,400 KGS. Packing List & Customs Declaration show: 420 CTNS, G.W. 8,400 KGS.",
+    "question": "发现这个微小的“邻位数字颠倒”后，OP 的正确处置与未更正的严重后果是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "毛重一致就无所谓，目的港海关只看总重量不看箱数，直接确认出单。",
+        "subtext": "严重误判！目的港清关单货件数不符直接扣货并触发改舱单罚款"
+      },
+      {
+        "id": "B",
+        "label": "火速在开船前发加急改单邮件给船司将 402 CTNS 改回 420 CTNS（若已发 AMS/ENS 同步立刻更新舱单！），趁开船前低成本窗口彻底纠偏，守住 B/L、CI/PL、报关单 100% 单单一致！",
+        "subtext": "抢在开船前几小时纠错几乎零成本，省掉开船后 USD 150 改单费与目的港扣货惨案！"
+      },
+      {
+        "id": "C",
+        "label": "让客户把商业发票和装箱单也改成 402 CTNS 去迁就提单。",
+        "subtext": "实际箱子里装的是 420 箱，故意改单造假遇海关查验直接按走私/少报重罚！"
+      },
+      {
+        "id": "D",
+        "label": "等船快到港时让收货人自己写一封解释信给目的港海关。",
+        "subtext": "到港改舱单耗时数天，不仅罚几百美金改舱单费，还产生高额目的港滞港费！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "OP 核单铁律：**「件、毛、体、柜封号、收发通、港口」六大核心字段绝不容忍 1 位误差！** 开船前改草本免费或极低费；一旦开船并锁死目的港海关舱单，改一个数字就是 USD 100–250 改单费+清关延误！",
+    "pitfall": "像 `420` vs `402`、`8,400` vs `8,040` 这种邻位数字颠倒，人眼速扫极易漏看！老 OP 核单必用「逐字念读核对法」对照装箱单核完件毛体再发确认！",
+    "modelResponse": "URGENT B/L AMENDMENT – B/L #[No.]: Please immediately correct the package count from 402 CTNS to 420 CTNS to match our SI, Packing List, and Customs Declaration (and sync AMS/ENS manifest accordingly). Kindly send the revised Draft B/L ASAP prior to vessel departure!"
+  },
+  {
+    "id": "fr-s3-20",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "截单后提单改单与风控",
+    "title": "大船开出 5 天后原买家违约跑单，发货人紧急要求更改提单收货人（Consignee）转卖给新买家",
+    "difficulty": "高压",
+    "background": "大船已在海上跑了 5 天（已签发 3/3 正本记名提单且已申报美国/欧盟舱单），发货人急电称原买家破产违约，现已找到同港新买家接盘，要求你立刻把提单 Consignee 改成新买家名称！",
+    "promptQuote": "Original buyer defaulted! Please amend the Consignee on B/L #[No.] to our new buyer [New Co.] immediately!",
+    "question": "开船后更改记名提单收货人藏着极大法律与费用雷区，OP 规范零风险的操作清单是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "直接按发货人微信消息向船司改单出新提单，也不收回之前已经印好的正本。",
+        "subtext": "致命错误！两套不同收货人的正本提单同时有效，一旦原收货人拿旧正本提货，货代和船司直接赔穿底！"
+      },
+      {
+        "id": "B",
+        "label": "严格按「四步合规范式」推进：①**必须 100% 收回全部 3/3 旧正本提单**（缺一张绝不改单！）；②核查目的港海关规定（部分南美/印度/非洲港口改收货人**强制要求原记名收货人出具书面放弃货权保函 No-Objection Letter**，提前向目的港代理核实是否可行）；③书面提前向客户报清**船司改单费 + 目的港改舱单费（Manifest Amendment Fee USD 100–300）及潜在海关罚金**均由发货人承担并出具盖公章改单保函（LOI）；④收齐旧正本+公章保函+改单费后立刻向船司提交改单！",
+        "subtext": "收回全套旧正本 + 核查目的港是否需原收货人放弃函 + 提前锁死改单费与公章保函，滴水不漏！"
+      },
+      {
+        "id": "C",
+        "label": "口头答应免费帮客户改单，结果船司扣了 USD 250 改舱单费后找客户要客户赖账。",
+        "subtext": "改单费和目的港改舱单罚金极高，事前不书面确认费用必自己背锅！"
+      },
+      {
+        "id": "D",
+        "label": "直接拒绝说“开了船全世界都不能改收货人，只能把货退回中国”。",
+        "subtext": "绝大多数欧美港口只要收回全套正本并付改单/改舱单费即可合法改收货人，无需天价退运！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "开船后改 Consignee 记住两大铁律：**①全套 3/3 旧正本提单必须退回原件作废；②目的港国家法规各异（欧美只需改舱单交费，而巴西、印度、埃及、尼日利亚等国往往要求原收货人签放弃货权函 NOC！）**——先向目的港代理核实当地政策再报费用给客户，才是最稳的老 OP！",
+    "pitfall": "千万别口头向发货人打包票“没问题保证 100% 改成”——如果发往印度或巴西且提单是记名提单，原收货人恶意拒签放弃函（NOC），船司和海关根本不让改！必须先问目的港代理再回复！",
+    "modelResponse": "We can certainly help amend the Consignee to your new buyer! To proceed compliantly, please note three requirements: (1) return all 3/3 original B/Ls to our office for cancellation, (2) send a company-stamped Amendment LOI, and (3) confirm acceptance of carrier B/L amendment + destination manifest amendment fees (estimated USD 180–250). We are simultaneously verifying with our destination agent whether local customs requires a No-Objection Letter from the original consignee."
+  },
+  {
+    "id": "fr-s3-21",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "截单后提单改单与风控",
+    "title": "截 AMS/ENS 舱单后客户惊呼 HS Code 与品名报错，如何抢救防 DNL 与罚金？",
+    "difficulty": "高压",
+    "background": "美国 AMS / 欧盟 ICS2 截单时间已过 8 小时（尚未装船或刚开船 1 天），客户突然发现自己给的 SI 上把实际货物“不锈钢保温杯”错填成了上一票的“塑料收纳盒”及旧 HS 编码！",
+    "promptQuote": "Oh no! We accidentally copied the wrong product name and HS code from our last order on the SI—please fix it ASAP!",
+    "question": "面对截反恐舱单后才发现的严重品名报错，OP 第一时间该如何抢救并把风险降到最低？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得已经截了 AMS/ENS 懒得改，让客户清关发票照真品名开、提单将错就错。",
+        "subtext": "自杀行为！舱单写“塑料盒”而清关发票写“不锈钢杯”，美国/欧盟海关 100% 认定虚假申报走私，当场扣柜重罚 USD 5,000+！"
+      },
+      {
+        "id": "B",
+        "label": "立刻启动「极速舱单修正（Urgent Manifest Corrector）」：①立刻书面告知客户因已过 AMS/ENS 截单时间，需立即向船司/海关发送**舱单修改报文（Manifest Amendment）**，提前明确**改单费与海关改舱单费（通常 USD 80–150）**由发货人承担；②火速核对修改后品名是否与已放行出口报关单一致（若连出口报关单都报错了需同步向中国海关申请改单）；③向船司和海关发送加急修正并死盯拿到新的 **`Accepted / Matched`** 绿灯回执，美线同步通知买方立刻同步更正 ISF 10+2！",
+        "subtext": "越早改成本越低！同步核查出口报关单 + 发送 AMS/ENS 修正 + 催买方同步改 ISF，彻底拆除目的港扣货炸弹！"
+      },
+      {
+        "id": "C",
+        "label": "等船到了美国/欧洲港口被海关扣住了再去改舱单。",
+        "subtext": "到港后才改舱单不仅罚金暴涨 5 倍，而且直接卡出半个月滞港费（USD 3,000+）！"
+      },
+      {
+        "id": "D",
+        "label": "把修改费偷偷算进自己公司成本里，也不提醒客户核查出口报关单和美国 ISF。",
+        "subtext": "单改提单不改出口报关单和美国 ISF，照样单单不符引发退税失败与美国 $5,000 罚单！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "处理截单后品名报错铁律：**「开船前/开船后 48 小时内改舱单仅花 $80–$150，拖到目的港到港后改就是 $5,000 罚单+整柜扣查！」** 更关键的是老 OP 会顺手多查两道关联单据：**中国出口报关单**和**美国买方 ISF 10+2**，确保全链路单证严丝合缝！",
+    "pitfall": "改完提单和 AMS 品名/HS 编码后，千万别忘了提醒发货人把**修正后的品名与 10 位 HTS 编码**立刻发给美国清关行同步更新 ISF！",
+    "modelResponse": "Understood—we're jumping on this immediately to avoid destination customs holds! Because AMS/ENS cut-off has passed, we need to submit an urgent B/L & Manifest Amendment (carrier/manifest amendment fee approx. USD 100 for Shipper's account). Please confirm: (1) written approval for the fee, (2) whether your China export customs entry also needs updating, and (3) please alert your US buyer's broker to sync ISF with the corrected HS code right away!"
+  },
+  {
+    "id": "fr-s3-22",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "截单后提单改单与风控",
+    "title": "开船后客户突然要求把 1 个整柜的 1 张 MBL 拆成 2 张分单（Split B/L）给两个不同买家",
+    "difficulty": "实战",
+    "background": "1×40HQ 已按 1 票整箱 MBL 装船开往鹿特丹，开船第 3 天客户发消息说：“这柜里一半货卖给了 A 公司、一半货卖给了 B 公司，麻烦帮我拆成 2 张提单，让 A 和 B 各自去码头提货！”",
+    "promptQuote": "Can you split our 1x40'HQ MBL into two separate B/Ls—one for Buyer A and one for Buyer B—so they can clear separately at Rotterdam?",
+    "question": "遇到“已开船整柜要求拆单给两个不同收货人”，OP 必须一眼看透的物理与操作限制是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "一口答应 “No problem! We'll split the MBL so Buyer A and Buyer B each pull half the container from the pier!”。",
+        "subtext": "荒唐！船司码头绝不可能把一个物理集装箱锯成两半分别放给两个不同公司，且船司整箱 MBL 分单通常禁止写两个不同收货人！"
+      },
+      {
+        "id": "B",
+        "label": "立刻清晰向客户拆解物理与船司规则，给出唯一可落地的两种合规方案：①**方案 A（改出套单：1 份 MBL 给目的港代理 + 2 份 HBL 给 A 和 B）**：若船司允许改 MBL 收货人为我司鹿特丹代理，到港后由我方代理整柜提出拉进监管拆箱仓（CFS），再按两张 HBL 分别放货给 A 和 B（透明报清改单费 + 目的港拆箱分拨费）；②**方案 B（维持原整柜单）**：由 A 或 B 其中一方（或其共同清关行）整柜清关提回仓库后再自行本地分货，最省改单费和拆箱费！",
+        "subtext": "一针见血点破“物理整柜不能一分为二直接码头提”的常识，给出“改套单代理拆箱 vs 一方清关分拨”两套真解法！"
+      },
+      {
+        "id": "C",
+        "label": "直接用 Word 自己给客户打印两张假分单发过去，MBL 保持不变。",
+        "subtext": "没改 MBL 和目的港代理交接流程就瞎出两张假 HBL，到港两家都提不出货直接爆雷！"
+      },
+      {
+        "id": "D",
+        "label": "要求船司在海上把集装箱打开分装成两个小柜。",
+        "subtext": "完全不切实际"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "海运物理常识：**1 个 FCL 整箱在码头只能作为一个整体提离闸口！** 船公司允许同一收货人一柜出两张 MBL 分单（由同一家一并提柜），但**绝不允许把一个整柜 MBL 拆给两个互不相干的收货人各自去码头提半柜！** 想分给两个不同买家，唯一合规做法就是**转成 MBL 给目的港代理 + 签 2 份 HBL 由代理拆箱分拨**，或由其中一方整柜提货后再本地分货！",
+    "pitfall": "在操作“改 MBL 给代理 + 拆 2 张 HBL”前，务必先向目的港代理和船司确认**欧盟 ICS2 / 美国 AMS 改舱单是否来得及**以及目的港代理拆箱分拨总费用，让客户算清钱再书面确认！",
+    "modelResponse": "Because a physical 40'HQ container cannot be split at the terminal gate by two separate consignees under a direct MBL, here are the two practical ways to handle this: (1) Amend the MBL to our Rotterdam agent and issue two individual HBLs for Buyer A and Buyer B—our agent pulls the container to a CFS warehouse for deconsolidation and separate release (involves MBL amendment + CFS devanning fees); or (2) keep one B/L and have one designated broker clear and split locally (cheapest). Which works best for your buyers?"
+  },
+  {
+    "id": "fr-s3-23",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "截单后提单改单与风控",
+    "title": "实际开船日晚于信用证最晚装运期 2 天，大客户恳求倒签提单（Back-dated B/L）并愿签保函",
+    "difficulty": "高压",
+    "background": "因工厂晚送货 1 天赶不上原船，实际大船 6 月 22 日才离港，但客户信用证 44C 最晚装运期是 6 月 20 日。合作多年的大客户急得恳求你：“就提前写 2 天改成 6 月 20 日嘛！我给你盖公章签份全责免责保函（LOI），出事全算我的！”",
+    "promptQuote": "Please just date the B/L June 20 instead of June 22 so we pass L/C! I'll sign a stamped indemnity letter taking 100% responsibility!",
+    "question": "面对大客户软磨硬泡求倒签提单（Back-dated B/L），资深 OP 守底线又保客情的专业回应是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "看在老客户情面加上有盖章免责保函，冒险帮他在 HBL 上把开船日倒签写成 6 月 20 日。",
+        "subtext": "致命大雷！全球海事法判定恶意倒签提单属欺诈，所签免责保函（LOI）法律上彻底无效！买家一查船讯网离港记录立刻起诉货代全额赔付整柜货值！"
+      },
+      {
+        "id": "B",
+        "label": "坚决且温和地守住法律红线：**绝不倒签！** 客观向客户说明两层真相：①如今全球 AIS 船讯网与船司官网实际离港时间（ATD）实时公开透明，买方与银行 10 秒即可查穿，倒签提单在海商法中定性为欺诈且免责保函（LOI）在法庭上完全无效，不仅会毁掉我司 NVOCC 牌照，更会令贵司陷入银行信用证欺诈黑名单；②立刻积极替客户出主意走安全合规路：**今天马上联系买家诚恳说明延误 2 天申请快速 L/C 展期修证（延长 44C 至 6 月 25 日）**，我司可立刻出具一份正式船期顺延证明辅助您向买家说明！",
+        "subtext": "讲透 AIS 透明一查即穿 + 保函无效的法律真相，同时递上“官方船期证明助其快速改证”的合规台阶！"
+      },
+      {
+        "id": "C",
+        "label": "趁机向客户索要 USD 1,000 风险小费，收钱帮他倒签。",
+        "subtext": "收一千刀冒赔十万刀加坐牢风险，极其愚蠢违法"
+      },
+      {
+        "id": "D",
+        "label": "把客户骂一顿说“你这是教唆商业欺诈，以后别找我们订舱了！”。",
+        "subtext": "语气生硬得罪老客，其实客户只是急病乱投医不懂法律后果"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸货代圈铁律：**「任何情况下绝不碰倒签提单（Back-dated B/L）与预借提单！」** 别以为客户签了公章保函你就安全——最高法与英国海商法早有明确判例：**承运人与托运人串通倒签提单的保函因构成对第三方（买家/银行）的恶意欺诈，自始绝对无效！** 帮客户出份正式的船期延误说明去走 L/C 修证，才是真正保护客户和自己！",
+    "pitfall": "哪怕倒签的只是 HBL（货代单），只要大船 MBL 与船讯网实际离港时间是 6 月 22 日，买家和银行一眼就能查出造假，起诉货代一告一个准！",
+    "modelResponse": "I truly wish we could help here, as we value our long partnership—however, back-dating a B/L (even by 2 days with an LOI) is classified as maritime fraud, an indemnity letter is legally unenforceable in court, and today's public AIS/carrier tracking makes actual sailing dates instantly visible to banks and buyers. The safest path is requesting a quick 44C L/C extension amendment from your buyer—I'm happy to issue a formal carrier/schedule delay letter right now to support your request!"
+  },
+  {
+    "id": "fr-s3-24",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "截单后提单改单与风控",
+    "title": "客户自己书面确认了 Draft B/L，开船后才发现运费条款 Prepaid/Collect 填反，反怪货代拒付改单费！",
+    "difficulty": "实战",
+    "background": "你提前发了提单草本并附了“截单后改单费由贵司承担”提示，客户也书面回复了 `Confirmed OK`。开船 4 天后客户惊呼这票是 CIF 应该打 `Freight Prepaid` 而不是自己当初填的 `Freight Collect`，要求改单却拒绝承担船司收的 USD 120 改单费！",
+    "promptQuote": "You are the professional forwarder—why didn't you catch that it should be Freight Prepaid?! I'm not paying USD 120 for the amendment!",
+    "question": "手握书面确认证据却遇老客户推诿改单费，如何不卑不亢既守住原则又顾全合作体面？",
+    "options": [
+      {
+        "id": "A",
+        "label": "直接发邮件阴阳怪气翻旧账 “You signed CONFIRMED yourself, it's 100% your fault, pay USD 120 or no B/L!”。",
+        "subtext": "虽占法理但激怒客户，赢了 $120 输了全年大客户"
+      },
+      {
+        "id": "B",
+        "label": "不讲理据直接吓得全额自己掏 USD 120 买单，还疯狂道歉说是自己错了。",
+        "subtext": "一旦毫无原则背下客户自己确认过的改单锅，以后每次瞎填 SI 都会让你赔！"
+      },
+      {
+        "id": "C",
+        "label": "「先极速启动改单保清关 + 温和亮出确认记录与船司原账单 + 展诚意争取减免」：①先立刻向船司提交加急改单（把 Collect 改为 Prepaid 绝不耽误买家清关）；②语气平和礼貌附上客户当初的 SI 与 `Confirmed OK` 邮件及船司官方 USD 120 改单账单，说明因我方按贵司正式 SI 及书面确认缮制，船司系统已自动锁定收费；③展现贴心服务——我方已立刻向船司客服求情申请减免或打折（若船司实收，凭船司官方票据零加价实报实销，或视优质长期老客申请公司特批分摊一小部分）！",
+        "subtext": "先救火改单 + 客气亮铁证分清权责 + 积极向船司申减免，有理有节格局满分！"
+      },
+      {
+        "id": "D",
+        "label": "拒绝改单，让收货人在目的港把运费再付一遍。",
+        "subtext": "激化矛盾且导致买家双重付费投诉"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "老 OP 处理改单费扯皮的高段位公式：**「先把正事（加急改单）办了让客户消气 → 再礼貌客观亮出 SI 与确认邮件+船司原始发票划清责任 → 同时主动替客户向船司砍改单费！」** 绝大多数理性客户看到自己亲笔回复的 `Confirmed OK` 和你真在帮他跟船司求情减免，都会爽快买单！",
+    "pitfall": "当然，OP 平时自查核单时也可以多长个心眼：看到客户跟咱们订的是 **CIF/运费预付订舱**，但 SI 上却勾了个 `Freight Collect`，在发草本时顺手标黄多问一句——防患于未然比事后扯皮强一百倍！",
+    "modelResponse": "We've immediately submitted the urgent B/L amendment to switch Freight Terms to 'Freight Prepaid' so your buyer's clearance stays on track! Checking our records, the draft followed your submitted SI and written confirmation on May 8 (attached), so the carrier's system automatically billed their standard USD 120 post-sailing amendment fee (carrier invoice attached). I'm already asking our carrier rep if they can grant a goodwill waiver or reduction—any final fee will be billed strictly at cost!"
+  },
+  {
+    "id": "fr-s3-25",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "截单后提单改单与风控",
+    "title": "发往英国/欧洲大船在途，目的港清关行突然发现提单与 ENS 上收货人 EORI 号漏打一位！",
+    "difficulty": "实战",
+    "background": "大船开往英国 Southampton（还有 10 天到港），收货人清关行做预清关时突然抓狂发邮件：提单与 UK ENS 舱单上的英国 EORI 号 `GB123456789000` 漏打了一个 `0`，导致英国海关 CDS 清关系统匹配失败！",
+    "promptQuote": "UK Broker Alert: Consignee EORI on the B/L and ENS is missing one digit—CDS pre-clearance rejected! Fix ASAP before arrival!",
+    "question": "距离大船到港还有 10 天黄金抢救窗口，OP 最快最干净的纠偏步骤是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得差一个零无所谓，让英国清关行硬着头皮手填试试看。",
+        "subtext": "海关电子系统精准匹配校验，差一位就死锁拒清，到港立刻产生天价滞港费！"
+      },
+      {
+        "id": "B",
+        "label": "立刻趁到港前 10 天窗口「双轨同步更正」：①先请发货人书面确认正确 12 位英国 GB EORI 号并确认承担船司改单/改舱单费；②当天向船司文件部提交加急 **B/L & UK ENS Manifest Amendment（同步更新提单与英国电子舱单）**，且特别盯紧船司回传更新后的舱单接受回执；③第一时间把更正后的提单副本发给目的港代理与英国清关行重新做预清关，抢在船舶靠泊前彻底清空障碍！",
+        "subtext": "抢在到港前 10 天同步修正提单 + UK ENS 舱单，完美避开到港滞港费！"
+      },
+      {
+        "id": "C",
+        "label": "只用 PDF 编辑器把提单副本上的 EORI 号自己手动加了个 0 发给清关行，不向船司改舱单。",
+        "subtext": "超级愚蠢！海关系统查的是船司传上去的电子舱单（ENS），自己 P 图改 PDF 不仅毫无用处还涉嫌伪造单证！"
+      },
+      {
+        "id": "D",
+        "label": "通知客户把整柜改卸去荷兰鹿特丹港。",
+        "subtext": "小题大做，改个 EORI 只需 $80–$120，改港要花几千欧！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "牢记现代电子清关铁律：**「改 PDF 毫无意义，真正决定能不能清关的是船司传给目的港海关的电子舱单（ENS / AMS / AFR）！」** 只要在到港前 5–10 天发现税号/EORI 拼错，立刻走正规船司改单+改舱单通道，花一百美金就能把上千美金的目的港滞港费消灭在萌芽里！",
+    "pitfall": "OP 审核欧洲/英国/南美 SI 时，养成顺手用欧盟/英国官方 EORI 在线校验工具核验的习惯——**英国 EORI 固定为 `GB` + 12 位数字（常以 `000` 结尾）**，一眼就能看出漏没漏位！",
+    "modelResponse": "Thanks for flagging the missing EORI digit ahead of arrival! With 10 days before ETA Southampton, we have plenty of time to clear this cleanly. We are submitting an urgent B/L and UK ENS manifest amendment to the carrier right now (standard carrier amendment fee applies). As soon as the carrier confirms the updated ENS transmission, we'll rush the revised B/L copy straight to your UK broker for smooth CDS pre-clearance!"
+  },
+  {
+    "id": "fr-s3-26",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "截单后提单改单与风控",
+    "title": "发货人焦急来电称寄丢了 1 份正本提单（3 份中仅剩 2 份），要求你立刻免费重签新提单或直接改电放！",
+    "difficulty": "高压",
+    "background": "你签发了 3/3 全套正本 HBL（货值 USD 60,000），客户不小心把其中 1 份正本弄丢了，手里拿着剩下 2 份正本急匆匆找到你，要求立刻凭这 2 份改做电放或重新补打全套新正本。",
+    "promptQuote": "We misplaced 1 of the 3 original B/Ls! Here are the other 2 originals—just cancel the lost one and issue Telex Release today!",
+    "question": "面对“缺 1 份正本提单求补签/电放”的经典致命风险，货代 OP 必须死守的合规操作红线是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得 3 份里已经收回了 2 份占大多数，爽快帮客户改成电放放货。",
+        "subtext": "绝对禁止！提单法则「一单提货，余单失效」——流落在外那 1 份正本随时可能被善意第三方拿来合法索货或起诉你赔 6 万美金！"
+      },
+      {
+        "id": "B",
+        "label": "坚守风控红线并给出「正规补救路径」：①明确告知按国际海运法，少哪怕 1 份正本提单均不可直接免费改电放或重签；②**先问清具体情况（最巧捷径！）**：如果该票提单最终就是正常交给同一位收货人提货、且客户手里**明明还有 2 份完好正本**——非信用证结算下，**收货人只需用手里剩下的任意 1 份正本提单即可直接去目的港正常换 D/O 提货（根本无需挂失重签花大钱！）**；③仅当 3 份全丢或必须重签/改收货人时，才严格按船司/公司风控要求启动**登报挂失声明 + 提供货值 150%–200% 银行保函（Bank Guarantee）压单担保 1–2 年**流程！",
+        "subtext": "神级实务洞察：只丢 1 份且非 L/C 结算时，剩下的 2 份正本完全可以正常提货，直接省掉 12 万美金银行担保噩梦！"
+      },
+      {
+        "id": "C",
+        "label": "让客户写一张个人手写承诺书说“那 1 份真的在家烧掉了”，就立刻重打 3 份新正本。",
+        "subtext": "毫无保障力，一旦流落外部被背书转让，货代赔到破产"
+      },
+      {
+        "id": "D",
+        "label": "把原来那张旧提单号随便改一个字母，重新打印 3 份新提单给客户。",
+        "subtext": "同一柜货签发两套提单属严重双提单欺诈，违法且引爆双倍索赔！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "老 OP 最值钱的实务智慧就在这里：**正本提单 3 份中只弄丢 1 份、且收货人没变、也不是银行信用证（L/C 才必须交齐 3/3 全套）时，根本不需要惊慌去花天价办 200% 银行担保补单！直接把剩下的 2 份完好正本寄给收货人，收货人交回任意 1 份就能正常提走整柜货，流落的那 1 份即刻依法自动作废（One accomplished, the others stand void）！**",
+    "pitfall": "唯有当**全套 3 份全丢**、或**缺 1 份却要改收货人/改港/改电放**时，才必须走极其严苛的登报挂失 + 货值 150%–200% 银行保函流程，绝不可私自降标通融！",
+    "modelResponse": "Don't panic—if this is a T/T shipment (not an L/C requiring a full 3/3 set) and the Consignee remains unchanged, we have a simple zero-cost solution! Under B/L rules ('one accomplished, the others stand void'), your consignee only needs ONE original B/L to collect the cargo—so simply courier one of your remaining 2 originals to clear smoothly! However, if you need to switch to Telex Release or amend the Consignee without all 3/3 originals, carrier risk policy strictly requires a formal lost-B/L bank guarantee (150%–200% of cargo value)."
+  },
+  {
+    "id": "fr-s3-27",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "截单后提单改单与风控",
+    "title": "三角贸易中间商要求操作 Switch B/L 换单，但还没退回第一套正本就催你先出第二套！",
+    "difficulty": "高压",
+    "background": "你给一家香港贸易商做三角贸易（内地工厂 → 香港贸易商 → 欧洲终端买家），已把第一套正本提单交给了内地工厂。今天香港贸易商焦急催你：“欧洲船快到了，你赶紧先把第二套 Switch B/L 签出来电放给欧洲买家，第一套正本内地工厂下周寄回给你！”",
+    "promptQuote": "Hong Kong Trader: 'The vessel reaches Antwerp in 4 days! Release the Switch B/L to our EU buyer today—the factory will return the 1st-set originals next week!'",
+    "question": "一秒识破这背后的致命货权雷区，OP 绝对不能松口的底线是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "看香港贸易商是付运费的金主，先签发第二套 Switch B/L 放货，相信下周工厂会退回第一套。",
+        "subtext": "灭顶之灾！内地工厂之所以还攥着第一套正本，极可能是香港贸易商还没给工厂付清货款！你放了第二套导致欧洲提走货，内地工厂立刻拿第一套正本起诉你无单放货全额赔付！"
+      },
+      {
+        "id": "B",
+        "label": "坚决拒绝提前出第二套！死守 Switch B/L 全球第一铁律：**「未 100% 收回并作废全部 3/3 第一套正本提单（或收到第一套发货人即内地工厂正式书面电放/放弃货权确认）前，绝不签发或释放第二套 Switch B/L！」** 礼貌提醒香港贸易商尽快结清工厂货款、由工厂把全套第一套正本退回我司柜台（或发盖章放弃放单指示），我司收到后 2 小时内火速办妥换单！",
+        "subtext": "铁腕锁死“收齐第一套全正本才签第二套”底线，彻底杜绝双提单连环赔案！"
+      },
+      {
+        "id": "C",
+        "label": "只要香港贸易商多付 USD 500 加急换单费就先签第二套。",
+        "subtext": "收五百刀换来赔整柜十万美金，血亏！"
+      },
+      {
+        "id": "D",
+        "label": "自己打电话去欧洲终端买家那里把内地工厂底价和联系方式直接全抖出来。",
+        "subtext": "严重违反货代对中间商的商业保密职业操守！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "操作 **Switch B/L（转换提单）**全行业只有一条保命铁律：**「旧单不全收，新单绝不出！」** 为什么第一套正本还在内地工厂手里没交出来？99% 是因为中间商还没把货款付给工厂！一旦你受中间商催促提前放出第二套把货提走，内地工厂手握第一套正本告到海事法院，货代 100% 输官司全额赔偿！",
+    "pitfall": "在操作 Switch B/L 过程中，还要注意**严格保密**：绝不要不小心把第一套（含工厂信息）的邮件或发票误抄送（CC）给欧洲终端买家，也不要把第二套（含终端买家与加价信息）误发给内地工厂！",
+    "modelResponse": "We're ready to process your Switch B/L immediately—however, under strict maritime law and carrier controls, we cannot issue or release the 2nd-set Switch B/L until all 3/3 originals of the 1st-set B/L have been physically surrendered and canceled at our office (or formal written surrender confirmation is received from the 1st-set Shipper). Once received, we will turn around the Switch B/L within 2 hours!"
+  },
+  {
+    "id": "fr-s3-28",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "目的港滞留与 D&D 预警",
+    "title": "船还有 2 天到洛杉矶，目的港收货人拿滞港费施压逼你立刻电放，但发货人尚未结费且未发保函",
+    "difficulty": "高压",
+    "background": "你签发了一票 HBL 整箱货，大船还有 48 小时抵达洛杉矶港。目的港代理急转收货人强硬邮件：“马上要产生高额滞港费了！赶紧今天给我们做电放，否则产生滞港费全找你们赔！”——但起运港发货人既未付海运费，也未发盖公章电放保函（LOI）。",
+    "promptQuote": "Consignee: 'Vessel hits LA in 48 hrs! Issue Telex Release TODAY or we will bill all demurrage to your forwarding company!'",
+    "question": "作为起运港 OP，顶住收货人施压又避免激化矛盾的绝对合规操作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "被收货人的滞港费索赔威胁吓住，先给代理发了电放指令，回头再催发货人补保函。",
+        "subtext": "构成赤裸裸的无单放货！如果收货人压根没付给发货人货款，你货代赔光整柜货值！"
+      },
+      {
+        "id": "B",
+        "label": "严守货权红线 + 双向高速推进：①礼貌坚定回复目的港代理与收货人：作为承运人/无船承运人，**提单电放的唯一合法指令源是起运港托运人（Shipper）**，必须收到 Shipper 盖章电放保函且结清费用后方可放行，因此产生的任何等单滞港费绝不由货代承担；②同步火速电话+邮件急催发货人，说明船 48 小时后到港、请其核实尾款并尽快发保函结费以免目的港产生滞港费！",
+        "subtext": "拒绝对收货人无授权放货 + 双向加急催发货人确认，既零风险又专业！"
+      },
+      {
+        "id": "C",
+        "label": "让收货人把这票 USD 2,500 海运费直接打给你，收到海运费就立刻通知放货。",
+        "subtext": "收货人付海运费 ≠ 付清了发货人的货款！没拿发货人放单指令依然是严重无单放货！"
+      },
+      {
+        "id": "D",
+        "label": "彻底无视目的港代理邮件，也不去通知发货人。",
+        "subtext": "消极怠工导致发货人完全不知情错过免箱期，事后两边一起投诉你！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "海运放货第一铁律：**「谁是提单 Shipper（发货人），谁才是放单指令的唯一合法老板！」** 收货人越是急着拿“马上产生滞港费找你赔”恐吓 OP，越可能是因为买家和卖家正在扯尾款！OP 只需坚持原则、火速催 Shipper，绝不越权放货！",
+    "pitfall": "哪怕收货人是你司 FOB 指定货客户，只要正本提单还在中国发货人手里（且发货人是提单上的 Shipper），没收回正本或发货人书面放货保函就给收货人放货，同样 100% 构成无单放货侵权！",
+    "modelResponse": "Thank you for the urgent heads-up. Please note that under B/L regulations, Telex Release can only be executed upon receiving formal written instruction (stamped LOI) from the Shipper and settlement of applicable charges—carrier/forwarder cannot release cargo on Consignee's instruction alone or absorb resulting demurrage. We are reaching out urgently to the Shipper right now to expedite their release confirmation and will update you immediately!"
+  },
+  {
+    "id": "fr-s3-29",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "目的港滞留与 D&D 预警",
+    "title": "货到鹿特丹已超免费期 6 天，收货人以各种借口拖着不提货，滞港费已跳到 EUR 1,600！",
+    "difficulty": "高压",
+    "background": "一票 CIF 鹿特丹 40HQ 卸船已达 11 天（5 天免费期早过），目的港代理反馈收货人一直推脱“下周再去清关”，目前已累计产生 EUR 1,600 Demurrage 且明天起跳涨至 EUR 260/天！",
+    "promptQuote": "Rotterdam Agent Alert: Container uncollected 11 days after discharge—Demurrage already EUR 1,600 and climbing EUR 260/day!",
+    "question": "OP 此时必须立刻向中国发货人（Shipper）发出的「高风险书面预警与推动动作」是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得“那是收货人该交的滞港费，跟发货人和我货代没关系”，放任柜子继续在码头堆着。",
+        "subtext": "极大误区！如果收货人最终恶意弃货，船司和代理依法向提单签约托运人（中国发货人及订舱货代）追偿全部天价滞港费+销毁费！"
+      },
+      {
+        "id": "B",
+        "label": "当天立即向发货人发出**正式书面高危预警邮件（Urgent Demurrage Escalation Notice）**：①列明准确卸船日、已产生的 **EUR 1,600 滞港明细**及每日最新阶梯递增费率（EUR 260/天）；②清晰提醒法律风险——若收货人持续拒提甚至弃货，按提单条款船司将依法向托运人追索全部超期费用；③请发货人 24 小时内火速联系收货人确认真实卡点（是没钱付关税、缺清关文件，还是恶意毁约？），如属缺文件立刻补齐、如属拖延资金立刻启动止损谈判！",
+        "subtext": "晒出每日跳表金额 + 点破托运人兜底法律连带责任 + 逼出发货人 24h 内查明真相，把弃货风险掐死在早期！"
+      },
+      {
+        "id": "C",
+        "label": "不通知发货人，直接让代理把柜子拉去拍卖卖掉抵滞港费。",
+        "subtext": "货代无权在未获法定授权前擅自拍卖客户货物，违法违约！"
+      },
+      {
+        "id": "D",
+        "label": "发一封轻描淡写的邮件说“您客户还没提货，有空问一下吧”，不写已经产生的 EUR 1,600 费用。",
+        "subtext": "不写精确跳表金额，发货人根本感受不到紧迫感，拖到 EUR 8,000 才追悔莫及！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "海商法有一条绝大多数外贸新人不知道的血泪条款：**「目的港收货人弃货不付滞港费时，船公司有权转身向起运港发货人（Shipper）和订舱货代全额追偿！」** 所以目的港滞留一旦超期超过 5 天，OP 必须**每周两次书面发跳表费用预警**留存免责证据，并逼发货人立刻介入排查真相！",
+    "pitfall": "很多货代 OP 拖到货在目的港堆了 45 天、滞港费滚到 USD 15,000 才第一次通知发货人——发货人必然反咬“你为什么不早通知我，早告诉我我第 10 天就转卖了！” 定期书面预警是货代最硬的免责盾牌！",
+    "modelResponse": "URGENT DEMURRAGE WARNING – B/L #[No.] / CNTR #[No.]: Your 40'HQ discharged at Rotterdam 11 days ago remains uncollected. Accrued Demurrage has reached EUR 1,600 and escalates to EUR 260/day from tomorrow. Under B/L terms, if the consignee fails to collect or abandons cargo, the carrier holds the Shipper liable for all accrued D&D and disposal costs. Please urgently contact your buyer within 24 hours to verify their clearance hurdle and advise next steps!"
+  },
+  {
+    "id": "fr-s3-30",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "目的港滞留与 D&D 预警",
+    "title": "美国目的港清关遭遇 CBP 深度掏箱大查（Intensive CES Exam），滞留 12 天必爆滞港费！",
+    "difficulty": "高压",
+    "background": "你做的一票美国洛杉矶清关派送整柜（DDP/DDU）卸船后被美国海关 CBP 抽中最高级别 CES 深度掏箱查验（Intensive Exam），预计排队+移场+掏箱要耗时 12 天，铁定大幅超过 4 天免费滞港期！",
+    "promptQuote": "US Broker Alert: Container hit with CBP Intensive CES Exam—estimated 10–12 days hold, plus USD 2,200 exam fee & mounting demurrage!",
+    "question": "遭遇美国目的港 CES 深度查验，OP 帮客户压损控费与留证划责的标准打法是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得海关查验完肯定能免费，也不告诉客户，等查验结束直接扔出 USD 4,500 账单。",
+        "subtext": "事前不报备不确认实报实销，事后突袭 $4,500 账单客户必撕破脸拒付！"
+      },
+      {
+        "id": "B",
+        "label": "「透明固证 + 提前申免 + 锁死实报实销」三步并进：①立刻把美国 CBP 官方查验通知（Exam Hold Notice）发给客户，清晰预估 CES 移场掏箱费（约 USD 1,800–2,500）及预计延误 10–12 天，重申按合同凭官方票据实报实销；②立刻让美国代理拿着 CBP 官方查验通知向船司**提前申请查验期间 Demurrage 阶梯减免（Customs Exam Waiver/Discount）**，并在查验放行当天抢第一班卡车提柜防止多跳一天费；③每天同步一次 CES 排队状态安抚客户！",
+        "subtext": "晒官方 CBP 通知锁定实报实销 + 主动向船司申查验期 D&D 折扣 + 放行秒提柜止损！"
+      },
+      {
+        "id": "C",
+        "label": "催美国清关行花钱私下贿赂海关官员免除查验。",
+        "subtext": "严重触犯美国联邦重罪，清关行直接吊销牌照并报警！"
+      },
+      {
+        "id": "D",
+        "label": "告诉客户因为被查验了，干脆在洛杉矶直接弃货不要这柜货了。",
+        "subtext": "查验完只是正常延误和 $2,000+ 费用，美国弃货销毁费高达 $8,000+ 且买方进 CBP 黑名单！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "美国海关查验（CES Intensive Exam）期间产生的滞港费，虽然船司法律上通常不负全免义务，但依据美国 **FMC / OSRA 2022 合理性规则**，带着 CBP 官方查验滞留记录主动去跟船司谈判，经常能争取到 **30%–50% 的 Demurrage 减免或延长几天免期**！主动替客户去谈这笔减免，客户立刻对你死心塌地！",
+    "pitfall": "千万别忘记提醒美国清关行：**在货柜移往 CES 查验站前，确认清关文件（CI/PL/原产地标示 `Made in China`）完全合规**——很多 CES 查验加倍延误都是因为查出外箱漏贴 `Made in China` 原产地标被要求现场整改贴标！",
+    "modelResponse": "Important Update – CBP Intensive Exam (CNTR #[No.]): US Customs has selected this container for an Intensive CES Exam (official CBP notice attached), typically adding 10–12 days and ~USD 1,800–2,500 in official CES/drayage fees billed at cost with receipts. We are already submitting the CBP notice to the carrier to negotiate a partial demurrage waiver during the government hold, and have priority drayage on standby for same-day pull upon release!"
+  },
+  {
+    "id": "fr-s3-31",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "目的港滞留与 D&D 预警",
+    "title": "发货人寄往欧洲的 `TO ORDER` 正本提单忘了背面空白背书，船已到港第 4 天遭拒放货！",
+    "difficulty": "高压",
+    "background": "德国收货人拿着发货人 DHL 寄去的正本 `TO ORDER` 提单兴冲冲去汉堡船司换 D/O，船司柜台一看背面光秃秃没盖发货人公章签字（Missing Blank Endorsement），当场拒绝放货！免费滞港期明天就要到期，跨国退单再寄回来至少要 8 天！",
+    "promptQuote": "Hamburg Carrier Counter: 'This is a TO ORDER B/L with NO shipper endorsement on the back! Cannot release D/O until properly endorsed!'",
+    "question": "明天就要开始飙天价滞港费，跨国退单再寄根本来不及！老 OP 怎么用“极限零退单救火法”当天解套？",
+    "options": [
+      {
+        "id": "A",
+        "label": "只能让德国收货人把正本寄回中国盖章再寄回德国，硬交 10 天 EUR 2,500 滞港费。",
+        "subtext": "最笨最贵的办法！其实有更快的起运港保函确认放行通道！"
+      },
+      {
+        "id": "B",
+        "label": "让德国收货人自己在提单背面随便刻个假章模仿中国发货人签字。",
+        "subtext": "伪造提单背书属严重商业欺诈违法！"
+      },
+      {
+        "id": "C",
+        "label": "立刻启动「起运港发货人书面背书保函（Endorsement LOI）极速放货通道」：①火速联系起运港中国发货人，确认其确已收清货款并授权当前持单人提货；②让发货人当天出具盖真实公章的**《补背书授权放货保函（LOI Confirming Endorsement & Authorizing Release to Named Holder）》**交给起运港船司/我司；③起运港船司核验公章后立刻发内部电文通知汉堡柜台**认可该持单人合法受让并豁免背面实体背书直接换 D/O 放货**——当天极速提柜，零退单零滞港费！",
+        "subtext": "用起运港发货人公章 LOI + 船司内部电文授权，24 小时极速解套，省掉 8 天快递和 EUR 2,500 滞港费！"
+      },
+      {
+        "id": "D",
+        "label": "让汉堡收货人把提单扔掉，直接去码头强行拉柜子。",
+        "subtext": "没 D/O 根本进不了码头闸口"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "这是 5 年以上资深海运 OP 才知道的**顶级救火秘籍**！遇到 `TO ORDER` 正本提单寄到国外才发现漏盖背面背书章，千万别傻傻跨国来回寄 8 天！**由起运港真正发货人向起运港船司提交盖公章的《确认背书授权放货保函（LOI）》**，绝大多数船司（Maersk/MSC/COSCO/Hapag）核实后当天即可发内部系统电文授权目的港柜台直接放货！",
+    "pitfall": "当然，治本比治标更省心：以后凡是 `TO ORDER` 正本提单，OP 在把提单交给客户去寄快递前，**必须亲手贴一张醒目黄色便签纸在提单上写着“寄出前请务必在背面加盖公章+签字！”**",
+    "modelResponse": "Don't courier the B/L back to China—we can solve this within 24 hours to avoid Hamburg demurrage! Since the consignee holds the genuine original B/L, we are asking the Shipper at origin to immediately submit a company-stamped LOI to the origin carrier confirming legal endorsement and authorizing Hamburg counter to release D/O directly to [Consignee Name]. Once the origin carrier sends the internal release message, you can pull the container tomorrow!"
+  },
+  {
+    "id": "fr-s3-32",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "目的港滞留与 D&D 预警",
+    "title": "收货人已按时拆空货物，但美西堆场连续 5 天无还空预约号，船司照样开出 USD 1,100 滞箱费！",
+    "difficulty": "实战",
+    "background": "洛杉矶客户在免箱期内就把柜子拆空了，但船司指定的空箱堆场爆满，卡车行连续 5 天每天早上刷码头系统都显示“No Empty Return Appointments Available”，第 6 天才抢到号还回空柜，船司系统却自动发来 USD 1,100 Detention 滞箱费账单！",
+    "promptQuote": "Trucker: 'We tried returning the empty box for 5 straight days but the yard had zero slots! Now the carrier billed USD 1,100 Detention!'",
+    "question": "遇到这种“明明不是客户错却被系统自动扣滞箱费”，OP 协助客户高成功率申诉免除的铁证打法是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "告诉客户“船司系统自动出的账单肯定免不了，认倒霉赶紧交 USD 1,100 吧”。",
+        "subtext": "放弃美国法律赋予的强力申诉权，白白让客户多掏冤枉钱！"
+      },
+      {
+        "id": "B",
+        "label": "让客户直接拉黑船司拒付，也不提交任何书面申诉材料。",
+        "subtext": "不走正式 Dispute 申诉直接拒付，船司会把客户及货代信用账号锁死停放后续所有提单！"
+      },
+      {
+        "id": "C",
+        "label": "指导车队并整理「铁证申诉包（Formal Detention Dispute Package）」火速提交船司 D&D 争议部门：①附上**连续 5 天带清晰系统日期时间戳的码头官网“无还空预约号（No Appointments / Dual Transaction Required）”截屏**及车队尝试预约邮件记录；②附上**最终还空凭条（Empty Return EIR）**；③在申诉信中正式援引美国海事局 **FMC Incentive Principle / OSRA 2022 规则**（承运人无法提供有效还空通道期间不得收取滞箱费），要求全额免除这 5 天 USD 1,100 滞箱费！",
+        "subtext": "每日带时间戳截屏 + 援引美国 FMC/OSRA 2022 法规正式发 Dispute，船司免除成功率极高！"
+      },
+      {
+        "id": "D",
+        "label": "让卡车司机直接把空柜扔在马路边上拍张照发给船司。",
+        "subtext": "非法弃置集装箱面临几万美金罚单和拖吊费！"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "美线货代必懂法律武器：**美国 2022《海运改革法案（OSRA 2022）》与 FMC Incentive Principle** 明确规定：滞箱费（Detention）的本意是激励流畅周转，当船司/码头自身无法提供空箱归还预约窗口时，**强行收取 Detention 属于违法不合理收费！** 只要有**连续每日带日期时间的官网无号截屏**，申诉几乎一打一个准！",
+    "pitfall": "申诉失败 90% 的唯一原因就是**车队口头说“约不到号”，却没留存每天带系统时间截屏的证据**！OP 在货到美西前就应叮嘱合作车队：**「只要系统约不到还空，每天必须截 1 张带右下角日期时间的全屏图发我留底！」**",
+    "modelResponse": "Dear Carrier D&D Dispute Desk, we formally dispute Detention invoice #[Inv No.] (USD 1,100) for CNTR #[No.]. Cargo was devanned within free time, and our trucker attempted daily to return the empty unit from May 10–14, but your designated depot had zero empty-return appointments available (daily timestamped portal screenshots & Empty Return EIR attached). Under the FMC Incentive Principle / OSRA guidelines, please waive these 5 days of detention charges."
+  },
+  {
+    "id": "fr-s3-33",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "目的港滞留与 D&D 预警",
+    "title": "订舱特批了“14 天免滞港费”，第 10 天去提柜码头却拦着要收 USD 960 堆存费（Port Storage）！",
+    "difficulty": "实战",
+    "background": "你订舱时帮客户向船司批到了 14 天 Free Demurrage，客户放心等到第 10 天才清关提柜，结果目的港码头闸口弹窗提示必须先付清 **USD 960 Port Storage（码头官方堆存费，第 5 天起算）**才能提柜，客户大怒质疑你骗了他！",
+    "promptQuote": "Client: 'You promised 14 days free time! Why is the terminal blocking our trucker for USD 960 Port Storage on Day 10?!'",
+    "question": "如何先火速解锁提柜止损（防明天再多跳一天费），再清晰专业解释“船司免滞港 ≠ 码头免堆存”？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让卡车一直在码头外面干等三天，等和船司吵清楚谁付这 USD 960 再提柜。",
+        "subtext": "越等越惨！拖三天不但多跳 $600 新堆存费，还赔给卡车 $500 压车空跑费！"
+      },
+      {
+        "id": "B",
+        "label": "「先极速付清解锁提柜止损 + 清晰专业科普三费区别 + 核查船司条款是否误漏」：①立刻协同清关行第一时间把 USD 960 结清让柜子当天提离码头，阻断明日继续跳表；②调出船司原批复书与港口官方费率表，坦诚专业向客户解释：**船司特批的 14 天是船公司自家的 Demurrage（集装箱超期用箱费），而该港口当局独立收取的 Port Storage（码头土地堆存费）仅免前 4 天、船司无权减免码头政府收费**；③同时自查当初给客户的书面报价/通知是否忘了提醒 Port Storage 另计，吸取教训并在以后所有免期确认邮件里加注 **`Excludes Port Terminal Storage where separately levied`**！",
+        "subtext": "先救火提柜停表 + 晒码头官方费率表讲透 Demurrage 与 Port Storage 分离机制，专业不扯皮！"
+      },
+      {
+        "id": "C",
+        "label": "一口咬定是美国/目的港码头乱收费诈骗，教客户拒付到底。",
+        "subtext": "码头堆存费是港口当局硬性规定，拒付永远提不出柜子！"
+      },
+      {
+        "id": "D",
+        "label": "怪客户自己为什么第 10 天才提货，早提就没这事了。",
+        "subtext": "当初没提醒客户免期不含码头堆存，事后反责怪客户极易丢客"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "这是海运实务中最经典的认知盲区：**在美西/美东部分码头、南美、非洲、中东等港口，船司的 Demurrage（箱费）和码头的 Port Storage（地皮堆存费）是分开两家收的！** 船司批你 14 天甚至 21 天免 Demurrage，但码头公家堆存费照样第 5 天起算！提前告知客户这一点，立刻封神！",
+    "pitfall": "以后向客户汇报批到 14 天/21 天免箱期时，**务必多写半句护身提醒：`Note: Carrier free time covers Demurrage/Detention; separate port terminal storage (if applicable locally) still follows port tariff!`**",
+    "modelResponse": "Let's clear the USD 960 immediately so your trucker pulls the container today and stops any further daily charges! Looking at the terminal invoice, this is a classic port-billing split: the carrier honored your 14-day Free Demurrage (USD 0 billed by the shipping line), while the port authority independently bills Port Storage for terminal land space starting Day 5 (official terminal tariff attached). Going forward, we'll always flag local port storage cut-offs alongside carrier free time!"
+  },
+  {
+    "id": "fr-s3-34",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "目的港滞留与 D&D 预警",
+    "title": "40RH 冷柜（装鲜果/冻品）到港已 36 小时仍未清关，距 48 小时免期到期仅剩 12 小时！",
+    "difficulty": "高压",
+    "background": "一票装载高货值冷冻海鲜的 40'RH 冷柜卸船已 36 小时，欧美港口冷柜免费滞港及插电期只有短短 **48 小时**，一旦超期每天滞港费 + 码头冷柜插电监控费（Plug-in & Monitoring）高达 **USD 580/天**，且还有断电化冻变质风险！",
+    "promptQuote": "Reefer Terminal Alert: 40'RH CNTR #[No.] free reefer plug-in & demurrage expires in 12 hours—USD 580/day starts tomorrow!",
+    "question": "面对时间按小时倒数的冷柜滞港红色警报，OP 必须采取的最高级别应急响应是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "像普柜一样发一封普通邮件，等对方明天上班再慢慢看。",
+        "subtext": "明天一睁眼免费期就过期了，不仅立刻跳 $580/天，还面临商检卡关货变质全毁！"
+      },
+      {
+        "id": "B",
+        "label": "立刻拉响冷柜最高级红色警报：**「邮件标红 + 立刻直拨电话/WhatsApp 语音三方联动（发货人 + 收货人 + 目的港清关行）」**——15 分钟内查清清关卡点（是不是动植物检疫证/卫生证正本没到或电放没放？），立刻启动加急清关通道；同步要求目的港代理**向码头核实冷柜当前插电供电与设定温度（-18°C）读数正常**确保零化冻风险，并书面告知 12 小时后 USD 580/天的超期费率！",
+        "subtext": "电话直连破卡点 + 盯紧冷柜插电温度保货安 + 书面预警 $580/天高额费，冷柜 OP 教科书！"
+      },
+      {
+        "id": "C",
+        "label": "让码头为了省 USD 580/天干脆把冷柜电源拔掉。",
+        "subtext": "断电 6 小时整柜几十万美金冷冻海鲜全臭掉，赔穿底！"
+      },
+      {
+        "id": "D",
+        "label": "只催收货人，完全不通知中国发货人。",
+        "subtext": "万一卡的是中国发货人的卫生证/原产地证正本或放单指令，不叫醒发货人彻底干耗死！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "冷柜（Reefer）操作铁律：**「普柜看天数，冷柜看小时！」** 冷柜除了超短的 2–3 天免期和每天 $500+ 巨额插电滞港费外，更要命的是**鲜活/冷冻货随时面临质变和检疫扣查**！遇到冷柜剩 12 小时未清关，绝不能只发邮件坐等——立刻三方打电话打通卡点并核实码头供电温度正常！",
+    "pitfall": "冷柜出口必须在**开船前 5 天**就把目的港必需的**卫生证书（Health Certificate）、植物检疫证书（Phytosanitary Cert）或兽医证**与目的港清关行预审一遍——缺一张检疫证在目的港卡 5 天，冷柜费就能直接吃光利润！",
+    "modelResponse": "RED ALERT – REEFER FREE TIME (12 HRS LEFT) – 40'RH CNTR #[No.]: Following our phone call, please note reefer free demurrage & plug-in expires in 12 hours, after which daily reefer charges jump to USD 580/day. We have verified with the terminal that the unit remains plugged in at -18°C, and our agent is standing by to expedite veterinary/customs clearance the moment your broker confirms the missing release item!"
+  },
+  {
+    "id": "fr-s3-35",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "目的港滞留与 D&D 预警",
+    "title": "收货人因自身清关失误超期 8 天产生 USD 2,200 滞港费，客户求你去向船司求情全额免除",
+    "difficulty": "实战",
+    "background": "完全是买方清关行填错关税编码导致延迟 8 天提柜，产生了 USD 2,200 Demurrage。发货人老客户拉着你求情：“咱们合作这么久了，你跟船司关系好，帮我把这 USD 2,200 全免了吧！”",
+    "promptQuote": "Can you use your relationship with the carrier to get this USD 2,200 demurrage 100% waived for us?",
+    "question": "面对客户自身原因导致的巨额滞港费求情减免，老 OP 既尽全力帮忙又绝不给自己挖坑的谈判分寸是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "为了显得自己很有面子，当场拍胸脯口头保证：“没问题！包在我身上，肯定帮你全免！”",
+        "subtext": "大忌！船司对客户自身原因产生的 D&D 极难全免——你吹了牛没办成，客户反咬你没用甚至逼你货代自掏腰包赔这 $2,200！"
+      },
+      {
+        "id": "B",
+        "label": "直接冷硬拒绝 “It's your buyer's mistake, carriers never waive demurrage, pay USD 2,200.”。",
+        "subtext": "其实大货代凭合约货量经常能向船司争取到 20%–40% 的商业友情折扣（Goodwill Discount），连试都不试显得太冷漠！"
+      },
+      {
+        "id": "C",
+        "label": "「先控预期绝不拍胸脯 + 拿我司货量诚心争取友情折扣（Goodwill Discount）」：先坦诚告知客户因系收货人清关延误，按船司规定很难 100% 全免，**绝不空口承诺全免**；但立刻展现极高诚意，请客户提供一份简短诚恳的情况说明，我司主动出面动用大客户合约关系向船司销售申请 **25%–40% 友情减免（Goodwill Discount）**，同时提醒先尽快安排提柜停表（不提柜每天还在继续跳表，船司也绝不会在柜子没提走前批减免！）！",
+        "subtext": "先控预期不乱画饼 + 催促先提柜停表 + 动用合约关系真去帮客户砍 25%–40% 折扣，客户感动无比！"
+      },
+      {
+        "id": "D",
+        "label": "为了不让客户掏钱，直接从自己公司利润里偷偷贴 USD 2,200 给船司。",
+        "subtext": "客户自身过错货代倒贴两千多美金，毫无商业逻辑"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "向船司申请 D&D 友情减免（Goodwill Discount）有两条行业潜规则：**①永远先管理好客户预期（“尽力争折扣，绝不保 100% 全免”）；②必须先让客户承诺立刻清关提柜还空把表停下来——只要柜子还压在码头里没提走，船司绝不会批任何减免！**",
+    "pitfall": "切忌口头答应客户“放心吧肯定帮你全免掉”！哪怕最终只帮客户砍下 30%（省了 USD 660），因为你事前没画 100% 大饼，客户会觉得你超厉害超仗义！",
+    "modelResponse": "We'd be glad to go to bat for you! To set realistic expectations, carriers rarely grant a 100% waiver when delays stem from customs clearance—so I can't promise full removal—but using our contract volume, we can push our carrier rep for a 25%–40% goodwill discount. First priority: please expedite gate-out to stop daily charges from climbing, and send us a brief note explaining the clearance hiccup so we can submit the waiver request today!"
+  },
+  {
+    "id": "fr-s3-36",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "目的港滞留与 D&D 预警",
+    "title": "货到目的港已滞留 25 天、收货人彻底失联疑似弃货，D&D 已滚到 USD 6,500 逼近货值 40%！",
+    "difficulty": "高压",
+    "background": "一票货值 USD 18,000 的 20GP 卸船已满 25 天，收货人电话不接邮件不回疑似破产弃货，滞港费+堆存费已滚到 USD 6,500 且还在每天涨 $250——再拖 20 天目的港费用就会直接超过整柜货值！",
+    "promptQuote": "Destination Agent Red Alert: Day 25 uncollected—consignee completely unreachable! Accrued D&D hit USD 6,500 (36% of cargo value)!",
+    "question": "面对高度疑似目的港弃货（Cargo Abandonment）的危机临界点，OP 帮发货人与自己公司止损的决断动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "继续抱着幻想再等 30 天，说不定收货人哪天良心发现突然去提货了。",
+        "subtext": "再等 30 天滞港费飙到 $15,000+ 彻底超过货值，船司最后起诉发货人与货代赔两倍货值！"
+      },
+      {
+        "id": "B",
+        "label": "立即向发货人发出**最高级别《疑似弃货止损决策函（Cargo Abandonment Mitigation Notice）》**，附上精确账单与未来 30 天费用滚雪球预测，限 **72 小时内三选一拍板止损**：①**止损首选——就地折价转卖**：立刻收回全套正本提单、改 Consignee 卖给同港二手渠道/折价买家（同时向船司谈弃货危机大额 D&D 折让减免，先把柜子清出码头停表！）；②**高货值方案——安排原柜退运回中国**（提前算清返程海运费 + 已产生 D&D + 中国退运进境手续是否划算）；③**低货值断臂方案——正式书面申请就地销毁/拍卖（Formal Abandonment）**前，务必核算目的港环保销毁费并与船司谈一揽子打包和解费，切忌不闻不问放任费用无限滚雪球！",
+        "subtext": "72 小时内逼出「折价转卖 / 退运 / 打包和解销毁」三选一止损决策，斩断费用无限滚雪球！"
+      },
+      {
+        "id": "C",
+        "label": "货代自己偷偷把货卖给目的港代理抵掉海运费，不告诉发货人。",
+        "subtext": "未经发货人书面授权私自处分货物涉嫌侵占罪，绝不可干！"
+      },
+      {
+        "id": "D",
+        "label": "告诉发货人“只要你不理船司，船司过 90 天把货拍卖了就一笔勾销不用交滞港费了”。",
+        "subtext": "大错特错！欧美港口拍卖残值往往连滞港费零头都不够，差额加上天价销毁费船司会合法追讨发货人和订舱货代到底！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "处理目的港弃货（Abandonment）的终极血泪经验：**「弃货不可怕，最可怕的是犹豫拖延让滞港费从 $6,000 滚成 $30,000！」** 当滞留超过 20 天且买方失联，立刻算清“货值 vs 滞港费 vs 返运/销毁费”总账，推动发货人 **72 小时内果断决策（首选改单折价转卖并同步向船司以弃货风险申请 D&D 打包砍价！）**，越早断臂止损越省几万美金！",
+    "pitfall": "面对真正弃货风险时，船司也怕箱子烂在码头变成死箱收不到钱——所以你带着**“新接盘买家 + 立刻清出还空箱”**的方案去跟船司谈 D&D 打包折扣，往往能砍掉 50% 甚至更多超期费！",
+    "modelResponse": "CRITICAL ABANDONMENT MITIGATION NOTICE – B/L #[No.] (Day 25): With the consignee unreachable and D&D already at USD 6,500 (rising USD 250/day), delaying further will push port fees past your USD 18,000 cargo value. Please confirm within 72 hours which mitigation path to execute: (1) Resell locally at a discount (surrender 3/3 B/Ls to amend Consignee while we negotiate an emergency D&D settlement with the carrier), (2) Return shipment to China (we'll quote return freight + settled D&D), or (3) Formal local disposal settlement. Acting this week saves thousands!"
+  },
+  {
+    "id": "fr-s3-37",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "拖车进仓与空运安检异常",
+    "title": "集卡按约早 8 点到厂，工厂产线未完硬拖到晚 10 点才装完产生压车/过夜费 RMB 1,200 却拒付扯皮！",
+    "difficulty": "实战",
+    "background": "你派的拖车按工厂要求早上 08:00 准时到达工厂大门，结果工厂产线还在包装，一直磨蹭到晚上 22:30 才装完放车（总耗时 14.5 小时，远超 5 小时免费装货时间，且赶不上当天港区作业产生过夜费）。车队开出 RMB 1,200 压车过夜费，工厂却翻脸拒付！",
+    "promptQuote": "Factory: 'Your driver just sat in our yard drinking tea—why should we pay RMB 1,200 waiting & overnight fees?!'",
+    "question": "遇到工厂装货拖延引发的压车过夜费扯皮，资深 OP 既留铁证又体面收款的防坑与处理流程是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "怕惹工厂不高兴，直接让货代公司自己掏 RMB 1,200 替工厂垫掉这笔压车费。",
+        "subtext": "整单拖车利润才 RMB 200，自己倒贴 1,200 直接亏 6 单！且以后工厂每次都把你的卡车当免费移动仓库！"
+      },
+      {
+        "id": "B",
+        "label": "「事中超 4 小时提前预警 + 事后晒签字进出厂时间单零加价实收」：①老 OP 铁律：当车队到厂第 4 小时还没装完时，**立刻书面邮件/微信预警工厂**“再过 1 小时即开始按 RMB 100/小时计压车费，超晚 8 点将生过夜费，请加急调人装柜！”；②事后把**车队 GPS 打卡轨迹 + 工厂保安/仓管签字的《到离厂时间确认单》+ 车队原始压车账单**一起发给客户，温和专业说明按当初派车确认单（含 5 小时免费）实报实销、货代零加价，请按实结算！",
+        "subtext": "第 4 小时提前预警 + 进出厂签字时间铁证 + 零加价原始车队账单，100% 站稳脚跟！"
+      },
+      {
+        "id": "C",
+        "label": "没收齐 RMB 1,200 前，让司机直接把装满货的重柜开回自己车队扣押不送码头，故意让柜子甩船。",
+        "subtext": "因为 RMB 1,200 故意扣车导致客户整柜 USD 50,000 货甩船违约，极其极端且面临巨额反索赔！"
+      },
+      {
+        "id": "D",
+        "label": "让车队司机自认倒霉，一分钱压车费也不给车队结算。",
+        "subtext": "坑车队导致靠谱车队拉黑你，旺季根本没人肯给你派车！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "化解拖车压车费扯皮的绝杀动作不在事后吵架，而在**「到厂第 4 小时（免费期到期前 1 小时）的那一条提前预警消息！」** 只要你在开始计费前 1 小时发过书面提醒，且事后亮出**保安签字进出厂时间单 + 车队 GPS**，99% 的理性客户都会爽快认账！",
+    "pitfall": "派车确认邮件里**必须写明免费装柜小时数（如 5 hours free）及超时费率（RMB 100/hr）**；千万别只发个车牌号就完事，否则真产生压车费客户肯定拿“你事前没说”拒付！",
+    "modelResponse": "Hi [Client], for CNTR #[No.], our truck arrived on schedule at 08:00 and was released at 22:30 (14.5 hrs total vs 5 free hours per our dispatch confirmation; signed factory gate sheet & GPS log attached). We alerted the warehouse team at 12:30 before free time expired. The trucker's waiting & overnight charge totals RMB 1,200, passed through strictly at cost with zero markup—kindly confirm for billing."
+  },
+  {
+    "id": "fr-s3-38",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "拖车进仓与空运安检异常",
+    "title": "大船推迟开港时间，工厂却坚持今天必须装完清空仓库，重柜进不了港要生落箱费（Drop-off）！",
+    "difficulty": "实战",
+    "background": "码头系统刚通知本航次开港时间推迟到后天上午 10:00（提前 48 小时才收重柜），但工厂急着腾库房坚持要你今天上午派车装完柜。如果今天装完，重柜进不了码头堆场，只能拉去外堆场落箱暂存 2 天，多生 RMB 1,100 落箱费！",
+    "promptQuote": "Factory: 'We don't care when the port opens—our warehouse is full, send the container TODAY to load!'",
+    "question": "既配合工厂腾库需求又绝不让自己背 RMB 1,100 落箱黑锅的标准 OP 动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "直接乖乖今天派车装完，自己默默掏 RMB 1,100 落箱费不告诉工厂。",
+        "subtext": "白白贴掉 1,100 元，一票整箱拖车净亏近千元！"
+      },
+      {
+        "id": "B",
+        "label": "硬杠工厂坚决今天不派车，把工厂仓库爆仓急疯。",
+        "subtext": "服务僵化，其实只要讲清费用由客户确认承担，落外堆场完全可以合法配合！"
+      },
+      {
+        "id": "C",
+        "label": "派车前 10 分钟内发书面清晰二选一给客户确认：①**方案 A（零额外费）**：推迟至后天上午开港当天装柜直进码头，**RMB 0 落箱费**；②**方案 B（今天照常装柜腾库）**：我司可全力配合今天派车装完后把重柜拉至港区外合作堆场落箱暂存 2 天，开港当天再短驳进港，会产生实报实销**落箱+外堆场费 RMB 1,100**——**请客户书面邮件回复确认同意承担落箱费后立刻发车！**",
+        "subtext": "事前给“省钱等开港 vs 付费早腾库”二选一 + 书面签认费用再派车，客户满意、货代零背锅！"
+      },
+      {
+        "id": "D",
+        "label": "今天先装完落外堆场，不说要收落箱费，等月底结账直接塞进账单里蒙混过关。",
+        "subtext": "事前不报备突袭加费，客户 100% 炸毛拒付！"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "外贸货代所有额外操作费的黄金法则：**「事前 1 句话书面确认，胜过事后 100 句扯皮解释！」** 很多工厂旺季爆仓其实完全愿意花 RMB 1,100 落箱费把货早两天清空腾出产线——关键是你**必须在派车前拿到对方书面确认 `Confirmed RMB 1,100 drop-off fee`**！",
+    "pitfall": "如果工厂口头在电话里说“好好好落箱费我出你快派车”，老 OP 挂完电话一定会立刻发一条微信/邮件文字确认：**“按刚才通话，确认今日提前装柜并承担实报落箱费 RMB 1,100，收到回复 1 我们立刻发车！”** 绝不留口头死无对证坑！",
+    "modelResponse": "Quick confirmation before dispatch: Because the terminal pushed Gate-open to Thursday 10:00, here are two options: (A) load Thursday morning and gate straight in (RMB 0 extra), or (B) load today as requested to clear your warehouse and pre-pull/drop the loaded container at our off-dock yard until Thursday (at-cost drop-off & yard fee: RMB 1,100). Please reply confirming Option B + RMB 1,100 and we'll roll the truck right away!"
+  },
+  {
+    "id": "fr-s3-39",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "拖车进仓与空运安检异常",
+    "title": "空柜拉到工厂准备装高档纺织品，打开箱门竟发现箱顶有两处漏光破洞且底板满是刺鼻油污！",
+    "difficulty": "高压",
+    "background": "你派去装高档纯棉家纺的 40'HQ 空柜刚到工厂，仓库主管爬进箱里关门一查，发现箱顶有两处硬币大小的透光锈洞，木底板还残留浓重机油污渍——明显是前任货主留下的不适货坏箱，而司机在堆场提空时疏忽没查直接签了干净 EIR！",
+    "promptQuote": "Factory QC: 'This 40'HQ has two roof holes showing daylight and oil stains all over the floor—we CANNOT load white textiles into this box!'",
+    "question": "立刻阻止装货避免整柜家纺在海上全泡毁后，OP 最稳妥快速的救急换箱与划责动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "劝工厂拿胶带把箱顶两个洞糊上、铺几层废纸板遮住油污凑合装进去省得换箱麻烦。",
+        "subtext": "荒唐至极！远洋海浪咸水大风一冲胶带秒破，整柜几十万高档白色纺织品全染油污泡发霉，赔偿直接干翻公司！"
+      },
+      {
+        "id": "B",
+        "label": "「立刻叫停绝不装货 + 拍照固证换好箱 + 追责车队提空失职」：①第一时间表扬并支持工厂立刻停装，让工厂现场拍清**箱号、箱顶透光洞特写、底板油污全景照**发回留证；②立刻责令车队安排司机**火速拉回堆场免费更换一只全新干燥清洁无漏光的好箱（Food-grade / Clean Dry Box）**——因系车队提空未履行基本验箱职责即签干净 EIR，换箱空跑费与堆场调换费由车队/堆场承担协调，绝不转嫁给客户！③第一时间向客户同步新换柜的箱号、新预计到厂装柜时间，核查是否影响截港时间！",
+        "subtext": "坚决拒装坏箱保货安全 + 拍照固证压车队火速换好箱 + 同步核查新柜号与截港缓冲！"
+      },
+      {
+        "id": "C",
+        "label": "怪工厂太挑剔，要求工厂付双倍拖车费才肯给换箱。",
+        "subtext": "车队提了个漏光漏雨的废箱还敢找客户收双倍费，客户瞬间拉黑！"
+      },
+      {
+        "id": "D",
+        "label": "换完新箱装完货，却忘了把提单补料（SI）和 VGM 上的旧箱号改成新箱号。",
+        "subtext": "换箱后忘改箱号导致提单/报关单/舱单全错，码头直接拒收甩船！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "海运防货损第一道防线就是**「七点空箱检验法（尤其关门查箱顶漏光 Light Test + 闻异味 + 查底板油渍）」**！装纺织品、食品、纸制品、精密电子的空柜绝不能有半点妥协！同时切记：**换完新空柜后，OP 必须立刻同步把 SO/报关单/SI/VGM 上的 Container No. 和 Tare Weight 全部更新为新箱信息！**",
+    "pitfall": "装高档纺织品、服装、食品或纸箱受潮易毁货物时，下发派车单务必加粗写一句：**`Cargo is high-grade textiles—driver MUST check for clean, dry, odor-free, zero-pinhole container before leaving depot!`**",
+    "modelResponse": "Thank you for catching that immediately—we 100% agree never to load textiles into a damaged or stained box! Please share clear photos of the roof pinholes, floor oil stains, and container number. We have instructed the trucking company to return this defective unit to the depot at zero cost to you and dispatch a clean, dry, light-tested replacement 40'HQ right away. We'll send the updated Container No. and arrival ETA within 30 minutes!"
+  },
+  {
+    "id": "fr-s3-40",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "拖车进仓与空运安检异常",
+    "title": "发往美国门点的 20GP 装完过地磅竟重达 22.8 吨（远超美国 17.3 吨普通公路限重且超船司申请重！）",
+    "difficulty": "高压",
+    "background": "工厂原托书报的是 16.5 吨，结果装完 20GP 出厂过地磅实测净货重高达 **22.8 吨**（客户走的是美国洛杉矶 DDP 门到门派送）！既超出了船司最初审批的普重限额，更远远超出了美国普通两轴车架 17.3 吨公路限重（甚至逼近部分州三轴车架 19.9 吨上限）！",
+    "promptQuote": "Weighbridge Alert: 20'GP actual cargo weight is 22.8 MT (booked 16.5 MT)—exceeds both standard booking weight & US highway limits!",
+    "question": "趁重柜刚出厂还没还进码头闸口，OP 防止“货到美国拉不出码头惨案”的果断止损方案是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "帮工厂把 VGM 和提单毛重故意少报成 17.0 吨蒙混上船，先发出去再说。",
+        "subtext": "极端致命大雷！起运港码头过地磅直接查出超差 5.8 吨扣柜罚款；万一蒙混到了美国，卡车拉出码头上高速过称重站（Weigh Station）当场被警察扣车重罚几千美金且强行现场倒柜！"
+      },
+      {
+        "id": "B",
+        "label": "「趁未进港火速叫停还柜 + 给出透明两套合规止损方案」：①立刻通知司机暂缓进港并 10 分钟内急电客户通报实测 22.8 吨严重超重事实；②给出清晰可算账的双选止损方案：**方案 A（最稳省钱，强烈推荐）**：趁车刚出厂立刻掉头回厂**掏出多余的 5.5 吨货**（留待下票或转拼箱），把本柜精准控制在 **17.3 吨以内**安全免交美国天价超重掏箱费；**方案 B（全出不拆）**：先核实船司能否特批 22.8 吨重柜及美国目的港仓库/公路是否允许（很多美国州 22.8 吨连三轴车架都超重禁止上路，必须到洛杉矶港外监管仓拆柜转两台普通车派送——提前把 **Transloading 港外拆柜分车费 USD 1,500–2,200 + 重柜附加费** 透明报给客户书面确认）！",
+        "subtext": "严禁瞒报 VGM！趁没进港立刻给“回厂减重 5.5 吨 vs 提前核准船司重柜+美国港外拆柜分车”方案！"
+      },
+      {
+        "id": "C",
+        "label": "如实报 22.8 吨 VGM 直接装船发去美国，不管目的港卡车能不能拉出去。",
+        "subtext": "船司没批重柜可能直接拒绝装船甩柜；即便运到洛杉矶港，22.8 吨超公路极限临时找不到拆柜仓每天狂交 $300 滞港费！"
+      },
+      {
+        "id": "D",
+        "label": "把多出来的 5.5 吨直接让司机倒在路边扔掉。",
+        "subtext": "荒谬违法！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "美线重货头号铁律：**「绝不瞒报 VGM，也绝不把超美国公路极限（>20 MT）的整柜盲目发往美国门点！」** 趁重柜还在起运港没进码头，掉头回厂掏出 5.5 吨只需要几百块人民币短驳费；一旦傻傻运到美国洛杉矶才发现上不了高速，港外找监管仓 Transloading 拆柜分车动辄 **USD 1,800–3,000+** 还要加一周滞港费！",
+    "pitfall": "很多工厂嘴上估重极不靠谱（估 16 吨实称 23 吨太常见！），发美国/欧洲内陆重货装柜前，OP 务必叮嘱工厂**逐托盘先称重累加、超过 17.3 吨立刻停装汇报**！",
+    "modelResponse": "URGENT OVERWEIGHT STOP – CNTR #[No.]: Factory weighbridge shows 22.8 MT cargo weight versus 16.5 MT booked—far exceeding US legal highway limits (and never allowed to be under-declared on VGM). Before gating into the terminal, we recommend one of two safe options: (A) return to factory immediately to offload ~5.5 MT so the 20'GP stays legally under 17.3 MT for standard US drayage (cheapest & fastest); or (B) request carrier heavy-weight approval and pre-arrange Los Angeles port transloading into two legal domestic trucks (+USD 1,800–2,200). Please confirm ASAP!"
+  },
+  {
+    "id": "fr-s3-41",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "拖车进仓与空运安检异常",
+    "title": "LCL 拼箱散货送到 CFS 仓库时有 6 个外箱雨淋严重压烂，仓库拒收或要打不清洁批注！",
+    "difficulty": "实战",
+    "background": "工厂找的国内零担物流没盖好篷布，货送到深圳拼箱 CFS 仓库时有 6 个外箱被暴雨淋湿压塌（共 45 箱）。CFS 仓管发来照片：要么立刻拒收退回，要么必须在收货单和 HBL 提单上加注 `6 cartons wet stained and crushed`（不清洁提单）！",
+    "promptQuote": "CFS Warehouse Alert: 6 of 45 cartons arrived rain-soaked and crushed—we must note 'wet & damaged' on the B/L unless repacked before cut-off!",
+    "question": "距离拼箱截仓还有 24 小时，OP 既保住清洁提单（Clean B/L）又防止远洋发霉索赔的最佳救火动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "求仓库仓管装作没看见，把 6 个湿透发软的烂纸箱直接塞进拼箱大柜发去欧洲。",
+        "subtext": "灾难！在密闭集装箱漂 35 天，6 个湿箱不但自己全部发霉报废，水汽还会污染整柜别家货物引发天价连环索赔！"
+      },
+      {
+        "id": "B",
+        "label": "同意仓库在提单上打上 `6 cartons wet stained & crushed` 直接出不清洁提单发走。",
+        "subtext": "信用证 100% 拒付，买方看到不清洁批注也立刻拒收索赔！"
+      },
+      {
+        "id": "C",
+        "label": "第一时间把**6 个破损湿箱高清实拍图**发给发货人并启动 24 小时极速换箱补救：①明确提醒若带湿箱装柜，海运 35 天必整批受潮发霉且只能出不清洁提单（无法交 L/C 必遭买家拒收）；②给出最快最省成本的现场整改方案——让工厂立刻快递 6 个全新干燥空纸箱到 CFS 仓（或委托 CFS 仓库有偿提供现场更换干纸箱+缠防水缠绕膜服务，约 RMB 200–400，同时核查内部商品是否进水需换新），换完拍照验收合格后顺利签发 **Clean B/L（清洁提单）**赶上原船！",
+        "subtext": "第一时间晒图预警 + 24h 内 CFS 现场换干箱保住 Clean B/L，避免整批受潮发霉与拒付惨案！"
+      },
+      {
+        "id": "D",
+        "label": "直接把那 6 个湿箱扣在仓库扔掉，只装剩下 39 箱悄悄发走也不改箱单和报关单。",
+        "subtext": "单货少 6 箱直接构成报关单货不符与目的港少货索赔！"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "LCL 拼箱进仓发现破箱/湿箱时，CFS 仓库发图预警其实是**救了发货人一命！** 绝对不要为了赶船把淋湿的纸箱硬塞进集装箱（密闭集装箱海上温差会产生严重“集装箱雨”冷凝霉变！）。花两三百块在 CFS 截仓前现场换干箱重打缠绕膜，既保住 **Clean B/L** 又保住整批货的卖相！",
+    "pitfall": "若发现货物不仅外箱淋湿、**连内部产品（如电子/木器/纺织品）都已经进水损坏**，务必让工厂检查后再决定换新货还是减量改单，绝不能把内部已坏的货换个新外箱硬发给国外买家！",
+    "modelResponse": "Urgent CFS Receiving Alert – SO #[No.]: Upon arrival at our Shenzhen CFS warehouse, 6 of 45 cartons were rain-soaked and crushed during domestic trucking (photos attached). Loading wet cartons risks mold damage across the shipment and forces a claused B/L. Since we still have 24 hours before cut-off, please advise if you can rush 6 dry replacement cartons (or authorize our CFS team to inspect contents and repack into dry cartons with shrink-wrap for ~RMB 300) so we can keep your B/L 100% clean!"
+  },
+  {
+    "id": "fr-s3-42",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "拖车进仓与空运安检异常",
+    "title": "LCL 拼箱货进仓后仓库实测 4.8 CBM（比工厂自报 3.6 CBM 大 33%！），客户怒指货代恶意胀尺！",
+    "difficulty": "实战",
+    "background": "工厂按单箱纸箱标称尺寸算出来总方数 3.6 CBM，结果送进 CFS 拼箱仓后，仓库发来的入仓测量单写着 **4.8 CBM**（直接多出 1.2 CBM，起运港与目的港费用双双暴涨 33%！）。客户打来电话气急败坏骂你恶意乱量胀尺坑钱！",
+    "promptQuote": "Client: 'Our packing list clearly says 3.6 CBM—how did your warehouse turn it into 4.8 CBM?! Stop inflating measurements to overcharge us!'",
+    "question": "收到仓库进仓单发现严重方数偏差（>10%）时，老 OP 平息客户怒火并查清真相的标准流程是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "死咬一句 “Warehouse measurement is always final, pay for 4.8 CBM!” 连复尺都不去查。",
+        "subtext": "蛮横不查证，万一真是仓库理货员把宽 40cm 错打成 54cm 呢？白白气走客户！"
+      },
+      {
+        "id": "B",
+        "label": "怕惹客户直接按客户说的 3.6 CBM 收费，庄家收你的 4.8 CBM 差价自己公司亏掉。",
+        "subtext": "查都不查直接贴钱，如果真是工厂打托凸出或纸箱鼓包造成的 4.8 CBM，不仅白亏钱还导致提单方数造假！"
+      },
+      {
+        "id": "C",
+        "label": "「装箱前 2 小时极速启动复尺取证（Re-measurement with Tape Photo）」：①立刻暂缓装箱，要求 CFS 仓管拿**标准钢卷尺紧贴货垛长、宽、高拉尺实拍清晰视频/照片**（特别核查是否因为打托盘底座突出、软纸箱装太满鼓包凸出、或按不规则异形外接矩形计方，亦或是仓管手误打错数字！）；②若系仓管输错立刻免费更正；若实拍铁证确因鼓包/托盘占高导致 4.8 CBM，立刻把拉尺实拍图发客户透明科普并探讨能否**拆托散装或压紧重打**（若客户同意，实打实帮他省回 0.8–1.0 CBM 运费）！",
+        "subtext": "拉卷尺实拍视频验真伪 + 错则立纠、真则给“拆托/压紧缩方”省钱建议，客户瞬间服气！"
+      },
+      {
+        "id": "D",
+        "label": "装完柜开完船一周后才把 4.8 CBM 账单发给客户。",
+        "subtext": "货都已经漂在海上了死无对证，客户 100% 认定你恶意宰客拒付！"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "LCL 拼箱与空运最经典的一线纠纷就是**「工厂理论方数 vs 仓库实测方数」**！老 OP 铁律：**只要仓库进仓单与客户预报偏差超过 5%，必须在装箱/装机前第一时间喊停复尺（Re-measurement）并拍带卷尺刻度的照片/视频！** 是仓管打错数字就立刻纠错，是纸箱鼓包/托盘底座多占了 15cm 高度就用卷尺照透明沟通——公开透明零冤案！",
+    "pitfall": "很多工厂算体积只算了纸箱自身尺寸，完全忘了把**底部 15cm 厚的木托盘高度**和**外箱装太撑鼓出来的 3cm 肚子**算进去——红外测方仪按外接最大长宽高一扫，方数立涨 25%–35%！",
+    "modelResponse": "I completely understand why jumping from 3.6 to 4.8 CBM looks off—we never accept big variances blindly! I've immediately paused loading and asked our CFS warehouse for a live re-measurement with tape-measure photos/video (checking for pallet height, carton bulging, or any tally typo). I'll send you the proof within 2 hours—if it's a typo we'll correct it free; if it's pallet overhang, we can see if repacking trims the volume back down!"
+  },
+  {
+    "id": "fr-s3-43",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "拖车进仓与空运安检异常",
+    "title": "国际空运普货进机场监管仓过 X 光安检，突然查出未申报的蓝牙音箱内置锂电池与强磁铁被扣货退仓！",
+    "difficulty": "高压",
+    "background": "客户以“普通桌面装饰摆件（普货）”订了明晚上海浦东飞法兰克福的空运仓位。货物进机场货站过 X 光机时安检员当场扣货——扫描发现里面内置了可充电锂电池（UN3481）及强磁喇叭，毫无航空鉴定书（DGM）和磁检报告！",
+    "promptQuote": "Airport Security Hold: X-ray detected undeclared lithium batteries & strong magnets inside 'general cargo'—shipment rejected from flight!",
+    "question": "面对机场安检紧急扣货与即将错过的航班，OP 专业高效止损并合规重飞的标准动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让客户换个纸箱重新贴个假品名，换另一家机场货站再闯一次 X 光机。",
+        "subtext": "机场安检全网联网且 100% 过 X 光机，蓄意二次瞒报闯关直接面临民航局巨额行政罚款（最高 10 万+）及货代拉黑停业！"
+      },
+      {
+        "id": "B",
+        "label": "立刻启动「四步合规救火」：①第一时间把机场安检扣货单发给客户，严正说明未申报内置锂电池与强磁铁违反民航安全法，货已退仓并必然错过明晚原班机（明确退仓费、可能产生的亏舱费及鉴定费归发货人）；②立刻核实产品规格：若电池功率符合普货内置锂电标准（≤100Wh），火速指导客户委托正规机构（如上海化工院/DGM）办理**加急《航空运输条件鉴别报告书》+ UN38.3 报告 + 机场专业磁检（Magnetic Inspection / 必要时加防磁铁皮屏蔽包装）**；③**切航线提速替代**：若客户实在拿不出 UN38.3 且极度紧急，评估走合规香港带电敏感空运渠道或合规海运方案；④全套合规证书齐备后重新订可接带电带磁货的航班安全起飞！",
+        "subtext": "坚决杜绝违规闯关 + 指导加急补齐 DGM/UN38.3/磁检屏蔽包装 + 给合规替代渠道，专业力满分！"
+      },
+      {
+        "id": "C",
+        "label": "在机场货站里自己拿着螺丝刀把客户几百台全新音箱全部拆开把电池撬出来扔掉。",
+        "subtext": "擅自拆毁客户成品不仅构成严重货损赔偿，撬锂电池极易短路起火烧毁整个机场货站！"
+      },
+      {
+        "id": "D",
+        "label": "责怪机场安检员多管闲事，发邮件跟航空公司吵架。",
+        "subtext": "航空安全是全球铁律，锂电池和强磁未申报上客机极易引发机毁人亡，毫无讨价还价余地"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "国际空运安检铁律：**「X 光机前面人人平等，任何内置电池、强磁喇叭、液体、粉末都不可能蒙混过关！」** 遇到强磁货，其实机场正规做一次**消磁屏蔽包装（加铁皮屏蔽层）+ 磁检报告**只需 1 天和几百元；内置锂电池只要符合规定并配齐 **UN38.3 + MSDS + 年度 DGM 鉴定**，也能走正规航空带电通道顺畅起飞！",
+    "pitfall": "空运接单前，OP 必须把**「有没有电池、磁铁、液体、粉末、膏体、牌子？」**做成强制勾选清单发客户签字确认——事前花 1 分钟问清，事后省去 5 天误机、退仓费和亏舱费！",
+    "modelResponse": "URGENT AIRPORT SECURITY HOLD – MAWB #[No.]: Airport X-ray screening detected undeclared built-in lithium batteries and strong magnets inside the shipment, so the cargo has been rejected from tomorrow's flight (official security notice attached; warehouse reject & dead-freight rules apply). To ship safely and legally, please rush us the UN38.3 & MSDS so we can expedite an official Air Transport Appraisal (DGM) plus airport Magnetic Inspection (with shielding if needed), or let us know if you'd like to switch to a compliant Hong Kong battery-approved air route!"
+  },
+  {
+    "id": "fr-s3-44",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "拖车进仓与空运安检异常",
+    "title": "国际空运木箱单件高 1.78 米，临交仓发现远超客机腹舱 1.60 米舱门限高根本装不进去！",
+    "difficulty": "实战",
+    "background": "客户订了一票宽体客机腹舱（Passenger Aircraft Belly Cargo，限高严格 ≤1.60m）急件空运，结果送进机场监管仓时一量，其中一台精密机柜带底座木箱实高 **1.78 米**（单重 380 kg），直接被客机航司拒装！",
+    "promptQuote": "Airline Warehouse Alert: Crate height is 178 cm—exceeds wide-body passenger aircraft belly limit (160 cm max)! Cannot load onto tonight's flight!",
+    "question": "面对空运单件超高卡舱门突发危机，资深空运 OP 最快给出的两条落地救火路线是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让机场叉车硬把 1.78 米的精密机柜横躺放倒塞进客机腹舱，也不问客户能不能放倒。",
+        "subtext": "极其危险！精密设备标注 `THIS SIDE UP`（不可倒置），擅自横放会导致内部精密光路/液压油泄漏彻底报废，赔几十万美金！"
+      },
+      {
+        "id": "B",
+        "label": "第一时间向客户通报实测 178 cm 超出客机 160 cm 腹舱限高，火速提供两套安全合规方案由客户拍板：①**方案 A（切换全货机主舱 Main Deck Freighter）**：火速查询次日直飞或中转全货机（如 B777F / B747F，主舱门限高可达 **2.4m–3.0m**！）的舱位与最新运价（含可能产生的单件超重操作费），安全立式直飞；②**方案 B（合规减高改造）**：先向客户工程师核实该机柜能否**拆下底部厚木架改用矮脚胶合板滑木**（若能减掉 20 cm 降到 158 cm 且绝不倾斜设备），即可合规赶上客机腹舱省下全货机高价！",
+        "subtext": "绝不擅自横放精密设备！给出“切全货机主舱（限高 2.4m+）vs 经工程师许可改矮木托减高”双解法！"
+      },
+      {
+        "id": "C",
+        "label": "直接把单子取消退给客户说“超过 1.6 米全世界的飞机都运不了，改走海运吧”。",
+        "subtext": "外行话！B777F / B747F 全货机主舱连 3 米高的航空发动机和整台豪车都能轻松装进去！"
+      },
+      {
+        "id": "D",
+        "label": "把运单上的高度偷偷改写成 155 cm 企图骗过航空公司。",
+        "subtext": "客机货舱门是纯金属物理硬框，你把数字改成 100 cm 它照样撞门塞不进去，纯属闹笑话！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "国际空运 OP 必背物理机型尺寸常识：**窄体客机腹舱限高约 80–110 cm；宽体客机腹舱（B777/A350/A330）限高严格卡在 158–160 cm；唯有全货机主舱（Freighter Main Deck，如 B747F/B777F）才能接 160–300 cm 超高/超重大件！** 接大件空运询价第一眼必先看单件长宽高和单件重量！",
+    "pitfall": "很多工厂报空运尺寸时只报“设备净高 1.52 米”，忘了加上外包木箱+底部叉车木托的 25 厘米高度（总高变成 1.77 米！）——OP 问大件空运永远问：**「含外箱和托盘的最终总长宽高（Packed Dimensions with Crate/Pallet）是多少？」**",
+    "modelResponse": "Urgent Air Dimension Hold: The packed crate measures 178 cm high, exceeding the 160 cm max door height for tonight's passenger aircraft belly—and we will NOT tilt your equipment without engineering approval. Two immediate options: (1) rebook onto tomorrow's Main-Deck Freighter (B777F, max height 240+ cm, upright loading guaranteed—revised rate attached); or (2) if your engineers confirm we can swap the tall wooden base to a low-profile skid to bring height under 158 cm, we can still catch the passenger flight. Please advise ASAP!"
+  },
+  {
+    "id": "fr-s3-45",
+    "module": "en-freight",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "拖车进仓与空运安检异常",
+    "title": "空运/拼箱客户在截飞/截仓前 10 小时突然发消息取消出货，庄家已锁板追收 USD 900 亏舱费！",
+    "difficulty": "高压",
+    "background": "你帮客户向空运包板庄家锁死了明早飞伦敦的 600 kg 旺季紧张舱位（已书面确认仓位与截货时间）。结果今晚 21:00（距截货仅剩 10 小时）客户突然发消息：“英国买家通知暂缓发货，这票 600 公斤取消不飞了！”包板庄家立刻发火要求赔付 USD 900 亏舱费（Dead Freight）！",
+    "promptQuote": "Client (10 hrs before cut-off): 'Our UK buyer paused the order—cancel tomorrow's 600 kg flight!' | Airline Co-loader: 'Too late to backfill! USD 900 Dead Freight applies!'",
+    "question": "面对截仓前突袭撤单引发的亏舱费（Dead Freight）两头夹击，老 OP 把损失压到最低的危机处理是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "直接爽快回复客户 “OK canceled, no charge!”，结果回头自己公司硬扛 USD 900 亏舱费。",
+        "subtext": "口头随口免责直接让自家货代白亏 6,500 元人民币，血亏背锅！"
+      },
+      {
+        "id": "B",
+        "label": "什么都不去帮客户争取，直接把 USD 900 账单加上自己 USD 200 利润变成 USD 1,100 砸给客户。",
+        "subtext": "趁火打劫加价赚亏舱费，客户一旦打听行情立刻翻脸永不合作！"
+      },
+      {
+        "id": "C",
+        "label": "「15 分钟极限止损三步走」：①立刻回复客户收到暂缓指令，同时**第一时间书面明确预警**：因距截货仅 10 小时舱位已锁死，航司/庄家已触发最高 USD 900 亏舱费条款（附上此前订舱确认书中的免费取消时限）；②**火速帮客户抢救减损**——立刻电联包板庄家询问“能否火速把这 600 kg 紧急转卖补位给其他排队候补散货（Backfill）”或“客户能否顺延改走 3 天后同庄家下班机以减免本次亏舱费”；③若补位成功全免/减半则把省下的钱全部实打实惠及客户，若无法补位则附庄家原始账单零加价实报实销！",
+        "subtext": "先口风严谨亮明亏舱风险 + 拼命帮找候补/顺延改期压损 + 附原账单零加价实收，两头服气！"
+      },
+      {
+        "id": "D",
+        "label": "假装没看见客户的取消消息，照常让仓库把货飞去伦敦再说。",
+        "subtext": "货都没送到机场根本飞不了，就算送了强行发走造成更大退运损失，彻底失职！"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "处理旺季临截撤单（Last-minute Cancellation）的顶级 OP 手腕：**「绝不随口说“没事免费取消”自己背锅，也绝不坐着干等挨宰！」** 旺季空运和拼箱大把急货在排队候补——你立刻电话拜托庄家**帮忙把这 600 kg 舱位火速转给候补同行（Backfill）或承诺把这票货平移锁到 3 天后同一庄家航班**，80% 的时候都能把 USD 900 亏舱费砍掉一半甚至全免！",
+    "pitfall": "在所有空运和 LCL 拼箱的订舱确认书（Booking Confirmation）上，**必须标明免费取消死线（如 `Free cancellation up to 48 hrs before cut-off; later cancellation incurs airline/co-loader Dead Freight`）**——这是防止临阵撤单赖账的绝对护身符！",
+    "modelResponse": "Received your urgent cancellation notice—we've immediately alerted the air co-loader. Because we are only 10 hours from cut-off on a tight peak-season flight, the co-loader has flagged a potential Dead Freight charge up to USD 900 per our booking terms. We are actively pushing them right now to backfill the 600 kg slot with standby cargo—or shift your booking to their flight 3 days later—to waive or sharply cut this fee. I'll update you with the exact at-cost outcome within 2 hours!"
+  }
+]

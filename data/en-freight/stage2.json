@@ -1,0 +1,509 @@
+[
+  {
+    "id": "fr-s2-sop-fcl",
+    "module": "en-freight",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "workflow",
+    "title": "海运整箱（FCL）出口全链路 OP 标准 SOP（8 步）",
+    "badge": "整箱 FCL SOP(8)",
+    "summary": "从接托书审单、订舱放 SO、拖车报关、提交 SI/VGM 到放单与发预报的标准整箱操作全流程。",
+    "pitfall": "整箱 OP 最致命的失误是「只转发、不核查」：不核对船司 SO 上的柜型/港口/免箱期、不提前盯三截时间（SI/VGM/CY）、不盯海关放行回执，任意一步漏看 1 小时就可能酿成整柜甩船、错港或产生几千美金改单滞港费！",
+    "steps": [
+      {
+        "stepNo": 1,
+        "title": "接托书审单与敏货排雷（Booking Review）",
+        "subtitle": "SOP Step 1 · 接单审单",
+        "keyAction": "收到客户海运托书（Booking Request）后 30 分钟内逐项核查：POL/POD（防同名异国港）、柜型柜量、毛重是否超限（美线 20GP 超 17.3 吨需预警）、货好日，以及是否含锂电池/化工危险品/商检货。",
+        "keyTerm": "Booking Request / Heavy Weight / DG Check",
+        "tip": "接单第一句必问：货重多少、有没有电池/液体/粉末、要不要多申请目的港免箱期（14 days Combined Free Time）！"
+      },
+      {
+        "stepNo": 2,
+        "title": "向船司订舱、核对约号并下发 SO（SO Release）",
+        "subtitle": "SOP Step 2 · 订舱放 SO",
+        "keyAction": "确认运价与合约号后向船司订舱；拿到 Booking Confirmation / SO 后，必须先核对船名航次、箱型、港口、特批免箱期是否准确印出，再将 SO 标红「SI 截单 / VGM 截重 / CY 截港 / 截关」四个节点发给工厂与车队。",
+        "keyTerm": "SO / Booking Confirmation / Cut-offs",
+        "tip": "给客户的内部截单时间永远比船司官方 Cut-off 提前 6–12 小时，给自己留足纠错救火缓冲！"
+      },
+      {
+        "stepNo": 3,
+        "title": "查开港日、派拖车提空验箱与工厂装柜（Trucking & Stuffing）",
+        "subtitle": "SOP Step 3 · 拖车装柜",
+        "keyAction": "先核实码头开港时间（防提前装完进不了港赔落箱费），再派车提空柜并要求司机签 EIR 前做“关门查漏光、查异味破洞”；叮嘱工厂拍齐「空箱 + 半箱 + 满箱 + 封条号 + 柜门皮重」五张核心照片！",
+        "keyTerm": "Gate-open / EIR Light Test / Seal Photo",
+        "tip": "邮件派车时写明免费装柜小时数（如 5h）及超时压车/过夜费标准，杜绝工厂拖拉扯皮。"
+      },
+      {
+        "stepNo": 4,
+        "title": "提交 VGM、出口报关与紧盯海关放行（VGM & Customs）",
+        "subtitle": "SOP Step 4 · 称重报关",
+        "keyAction": "装完柜立刻拿过磅单或「货毛重 + 柜门 Tare 皮重」按时申报 VGM（绝不漏加皮重！）；重柜一还港立刻触发报关行正式申报出口，紧盯电子放行条（Customs Release）回执，若中布控查验立刻启动现场查验协调。",
+        "keyTerm": "VGM (Cargo + Tare) / Customs Release",
+        "tip": "务必在截关前 24–48 小时收齐报关 CI/PL/申报要素预审，切忌等到截关当天才仓促申报！"
+      },
+      {
+        "stepNo": 5,
+        "title": "提交 SI 补料与欧美日反恐舱单申报（SI & Manifest）",
+        "subtitle": "SOP Step 5 · 补料预申报",
+        "keyAction": "截单前向船司提交完整 SI 补料；出口美/欧/日/加/英航线必须在装船前 24–48 小时完成 AMS / ENS(ICS2) / AFR / ACI 申报，美线同步把 AMS 单号+工厂信息发给客户转交美国清关行火速报 ISF 10+2！",
+        "keyTerm": "SI / AMS-ISF / ENS-ICS2 / AFR",
+        "tip": "舱单发完绝不算结束——必须回查系统拿到海关 Accepted / Matched 绿灯回执，见 DNL 立刻抢改！"
+      },
+      {
+        "stepNo": 6,
+        "title": "核对 Draft B/L 并锁死客户书面确认（Draft B/L Sign-off）",
+        "subtitle": "SOP Step 6 · 对单签单",
+        "keyAction": "收到船司 Draft B/L 后由 OP 先自检一遍（收发通、件毛体、柜封号、品名 HS、运费条款、起卸港），再发客户逐字核对并附上逾期免责声明；收到客户**书面邮件 OK** 后再向船司最终确认出单。",
+        "keyTerm": "Draft B/L / Written Confirmation",
+        "tip": "严禁替客户“默许确认”或仅凭电话口头确认！开船后改单费 USD 80–150/次全靠确认邮件划责。"
+      },
+      {
+        "stepNo": 7,
+        "title": "核实实际开船日（ATD）、对账收款与放单（Billing & Release）",
+        "subtitle": "SOP Step 7 · 付款放单",
+        "keyAction": "盯大船实际离泊（ATD）拿到准确 On Board Date，向客户发正式对账单（Debit Note）核销收款；确认款项到账且按指示收到盖公章电放保函（LOI）后再发电子电放指令，或 DHL 寄出全套 3/3 正本提单。",
+        "keyTerm": "ATD / Debit Note / Telex Release LOI",
+        "tip": "没见公章保函和到账款前绝不手滑点电放！TO ORDER 正本寄出前务必提醒发货人背面盖章背书。"
+      },
+      {
+        "stepNo": 8,
+        "title": "发送目的港预报（Pre-alert）与到港 D&D 追踪（Arrival Follow-up）",
+        "subtitle": "SOP Step 8 · 预报与清关追踪",
+        "keyAction": "开船后 24–48 小时内向目的港代理/清关行发出全套 Pre-alert 预报单据包（MBL/HBL/CI/PL/CO/对账单）；追踪中转衔接与 ETA 变动，在 ETA 前 5 天督促发送 Arrival Notice 并提醒收货人在 Free Time 内清关还空。",
+        "keyTerm": "Pre-alert / Arrival Notice / D&D Free Time",
+        "tip": "遇到船司甩柜或中转延误，必须第一时间带着「新船名 + 新 ETA + 处理方案」主动书面告知客户！"
+      }
+    ]
+  },
+  {
+    "id": "fr-s2-sop-lcl",
+    "module": "en-freight",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "workflow",
+    "title": "海运拼箱（LCL）出口差异化 SOP（5 步·对比整箱核心区别）",
+    "badge": "拼箱 LCL SOP(5)",
+    "summary": "聚焦海运散货拼箱与整箱的核心差异：W/M 重泡比核价、提前一周进 CFS 散仓、实测复尺防胀尺、套单 HBL 及防目的港高额 CISF。",
+    "pitfall": "拿整箱思维做拼箱必踩三大雷：①忘问毛重且没核对美线 1:363 / 欧线 1:500 拼箱重泡比，算错计费吨 RT；②进仓后不核对仓库测量单（Warehouse Receipt）放任胀尺；③贪图 $0 零海运费黑庄导致目的港狂收 CISF 引发收货人暴怒弃货！",
+    "steps": [
+      {
+        "stepNo": 1,
+        "title": "拼箱询价双核：W/M 重泡比 + 目的港收费标准（LCL Quoting）",
+        "subtitle": "LCL 差异点 1 · 核价避坑",
+        "keyAction": "同时向客户索要件数、单箱尺寸（L×W×H）与总毛重，向拼箱庄家确认航线重泡比（常规 1:1000、欧线常 1:500、美线内陆常 1:363）及最低计费（Min. 1–2 CBM）；**关键差异：必须同步索要并向客户透明确认目的港拆箱/CISF 标准收费表！**",
+        "keyTerm": "W/M (1:363 / 1:500) / POD CISF List",
+        "tip": "若货量超过 14–15 CBM，立刻帮客户对比 1×20GP 整箱落地总价，通常走整箱反而更便宜更安全！"
+      },
+      {
+        "stepNo": 2,
+        "title": "下发拼箱进仓单（SO）并卡死提前一周 CFS 截仓（CFS Cut-off）",
+        "subtitle": "LCL 差异点 2 · 进散货仓",
+        "keyAction": "不像整箱是派拖车提空柜去工厂装，拼箱是由工厂/卡车将散货送至庄家指定 **CFS 散货仓**！因为庄家需统一理货拼装整柜，CFS 截仓比 ETD 早 **5–7 天**；务必提醒外箱写清进仓编号（SO Ref. No.）、托盘带 IPPC 熏蒸章且不收破损淋湿箱。",
+        "keyTerm": "CFS Warehouse / SO Ref. No. / Early Cut-off",
+        "tip": "明确告知客户免费取消截止日——截仓前 48 小时内临时撤单庄家会铁面追收亏舱费（Dead Freight）！"
+      },
+      {
+        "stepNo": 3,
+        "title": "进仓 2 小时内核对入仓复尺单与拼箱报关（Re-measurement & Customs）",
+        "subtitle": "LCL 差异点 3 · 实测防胀尺",
+        "keyAction": "货进 CFS 仓后立刻索取仓库实测的**进仓数据单（Warehouse Receipt）**，若实测方数/毛重比客户预报大超过 5%，**必须在装箱前 2 小时内要求仓库拍照复尺并通知客户确认**！同时早交报关资料，防单一票资料出错导致整票拼箱大柜连坐甩船。",
+        "keyTerm": "Warehouse Receipt / Re-measurement",
+        "tip": "拼箱运费与提单方数 100% 以 CFS 仓库实测数据为准，装完柜开完船再吵胀尺毫无办法！"
+      },
+      {
+        "stepNo": 4,
+        "title": "拼箱套单核对：HBL 货代分单与主单匹配（HBL Consolidation）",
+        "subtitle": "LCL 差异点 4 · 必出 HBL",
+        "keyAction": "不同于整箱可出直单 MBL，拼箱由庄家统一签一张大柜 MBL 给目的港代理，我方签发独立 **HBL（货代分单）**给客户；核对 HBL 必须确保与 CFS 进仓件重尺完全吻合、美/欧/日分单反恐舱单（HBL AMS/ENS/AFR）与庄家 MBL 精准匹配！",
+        "keyTerm": "Consolidated MBL + Individual HBL",
+        "tip": "信用证走拼箱时务必提前审清 47A 未禁止 Freight Forwarder's B/L，以免 HBL 遭拒付！"
+      },
+      {
+        "stepNo": 5,
+        "title": "开船放 HBL 与目的港 CFS 拆箱换单跟进（Deconsolidation）",
+        "subtitle": "LCL 差异点 5 · 目的港拆箱",
+        "keyAction": "收齐费用及电放保函后释放 HBL，向目的港拆箱代理发送完整 Pre-alert；大船抵港后拼箱大柜需先拖入目的港 CFS 监管仓拆箱理货（通常比整箱多 **3–5 天拆箱时间**），盯紧代理发 Arrival Notice 并协助收货人结费换 D/O 提散货。",
+        "keyTerm": "Destination CFS Deconsolidation / D/O",
+        "tip": "提前告知客户拼箱到港后需预留 3–5 天拆箱理货期，避免收货人船刚靠港就派车扑空赔空跑费！"
+      }
+    ]
+  },
+  {
+    "id": "fr-s2-sop-air",
+    "module": "en-freight",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "workflow",
+    "title": "国际空运（Air Freight）出口差异化 SOP（5 步·对比海运核心区别）",
+    "badge": "国际空运 SOP(5)",
+    "summary": "聚焦国际空运与海运的本质操作差异：÷6000 计费重与靠级分泡、带电带磁安检鉴定、e-AWB 无物权属性下的控货技巧，以及起飞秒发预报抢防天价机场仓租。",
+    "pitfall": "拿海运慢节奏做空运必酿三大惨案：①忘排查内置电池/磁铁/液体导致过机场 X 光机扣货退仓误机；②未收尾款却把直单 MAWB 收货人直接写成买家导致落地被秒提货款两空；③起飞不发 Pre-alert，欧美机场仅 24–48h 免租期一过每天狂扣天价仓租！",
+    "steps": [
+      {
+        "stepNo": 1,
+        "title": "空运接单核泡重、靠级分泡与敏货鉴定排查（Air Quoting & DG Check）",
+        "subtitle": "空运差异点 1 · 泡重与安检前置",
+        "keyAction": "用 `L×W×H(cm) ÷ 6000` 算出体积重并与实重择大取计费重 CW，核查能否**靠级计费（Break-even）**或淡季**分泡**；报价核实 All-in 还是 `+FSC+SSC`；**铁律必问：是否含锂电池、磁铁、液体、粉末、膏体？** 有则提前 3–5 天收齐有效年度 DGM 航空鉴定书、UN38.3、MSDS 及磁检预约。",
+        "keyTerm": "CW (÷6000) / FSC+SSC / DGM & UN38.3",
+        "tip": "单件超重（如 >80–150 kg）或超高（宽体客机腹舱限高常约 1.55–1.6m，全货机可达 2.4–3.0m）订舱前必须先核机型舱门尺寸！"
+      },
+      {
+        "stepNo": 2,
+        "title": "订舱交机场监管仓、过机复磅与安检打板（Warehouse & Security）",
+        "subtitle": "空运差异点 2 · 严苛安检过磅",
+        "keyAction": "向航司或包板庄家锁航班仓位（确认 Flight No.、截货/截单时间），下发入仓图送货至机场监管仓；紧盯仓库**最终过磅复尺计费重（Airline Final CW）**、磁检贴标及 X 光机安检放行，确认无夹带退仓异常后安排打航空集装板（ULD）。",
+        "keyTerm": "Airport Warehouse / X-Ray / ULD Build-up",
+        "tip": "机场安检激光测量极严格，软纸箱涨箱 2cm 就会让计费重跳升！交仓后 2 小时内立刻核对入仓磅单防账单争议。"
+      },
+      {
+        "stepNo": 3,
+        "title": "签发 e-AWB 并严控“直单 vs 主分单”货权（MAWB vs HAWB Control）",
+        "subtitle": "空运差异点 3 · 空运无物权凭证",
+        "keyAction": "切记 **AWB 不是物权凭证，航班落地收货人凭身份即可直接提货！** 若客户已收清全款，可出直单 MAWB 省去目的港拆板费；**若客户尚未付清尾款需控货，必须出 MAWB（收货人填我方海外可靠代理）+ HAWB（填实际买家）**，收清货款后再通知代理放货！",
+        "keyTerm": "e-AWB / MAWB + HAWB Hold Control",
+        "tip": "全面推行 e-AWB 电子报文（FWB/FHL），截单前核准每个字母，航班起飞后改单（CCA）航司立收 USD 80–150！"
+      },
+      {
+        "stepNo": 4,
+        "title": "机场快速报关放行与盯紧航班实际起飞（Customs & ATD）",
+        "subtitle": "空运差异点 4 · 防拉货甩班",
+        "keyAction": "配合机场报关行提前预录入电子报关（空运时效紧，资料必须随货或提前 1 天到位），盯紧海关放行与配载装机；旺季客机腹舱常因旅客行李超重或机型变更发生**临时拉货（Off-load）**，必须等航班**实际起飞（ATD / Departed）**再向客户确认已上机！",
+        "keyTerm": "Customs Release / Flight ATD / Off-load Check",
+        "tip": "在航司官网凭 11 位 MAWB 号（如 176-xxxxxxxx）查到 `DEP (Departed)` 才算真正飞走，切忌光看排班表就报已起飞！"
+      },
+      {
+        "stepNo": 5,
+        "title": "起飞秒发 Pre-alert 预报与防天价机场仓租（Immediate Pre-alert）",
+        "subtitle": "空运差异点 5 · 抢 24h 免租红线",
+        "keyAction": "不像海运有几十天海上漂泊，国际空运直飞仅 10–14 小时！航班一起飞必须**立刻（落地前至少 4–6 小时）**将全套 Pre-alert（MAWB/HAWB、CI、PL、鉴定/产地证）发给目的港代理及清关行启动预清关，抢在欧美机场严苛的 **24–48 小时免租期**内提走货物！",
+        "keyTerm": "Immediate Pre-alert / 24-48h Airline Storage",
+        "tip": "中转航班（如经迪拜/多哈/仁川转二程）须紧盯二程衔接状态，若中转港拉货立刻预警客户调整交期！"
+      }
+    ]
+  },
+  {
+    "id": "fr-s2-chk-party",
+    "module": "en-freight",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "script",
+    "title": "Draft B/L & AWB 核单防雷清单（上）：收发通、港口与件重尺（6 项）",
+    "badge": "核单·收发通与件重尺(6)",
+    "summary": "老 OP 逐行核对提单与空运单草本前 6 大命门：收发通拼写与税号、控货抬头、起卸港、件数单位、毛净重及体积计费重。",
+    "pitfall": "血泪教训：提单草本上把 Consignee 拼错一个字母、把 `CARTONS` 写成 `PACKAGES`、或者把欧盟 EORI / 巴西 CNPJ 漏掉一位，开船后不仅要交 **USD 80–150/次改单费（Amendment Fee）**，更可能直接触发目的港海关扣柜拒清、信用证不符点拒付，甚至整柜产生上千美金滞港费！",
+    "scripts": [
+      {
+        "id": "fr-chk-01",
+        "situation": "核项 01 · 收发通（Shipper / Consignee / Notify）全称、地址与税号（EORI / CNPJ / RFC）",
+        "expression": "Draft B/L check #1: Please verify the exact legal spelling, full street address, phone number, and mandatory tax ID (EU EORI / Brazil CNPJ / Mexico RFC / India IEC) for Shipper, Consignee, and Notify Party—even a single typo triggers post-sailing amendment fees.",
+        "translation": "核单第 1 项：请逐字核对发货人、收货人及通知人的法定公司全称、完整街道地址、电话及强制税号（欧盟 EORI / 巴西 CNPJ / 墨西哥 RFC / 印度 IEC）——错一个字母开船后就会产生改单费。",
+        "usageTip": "防雷要点：①核对 `LTD.` vs `LIMITED`、`GmbH`、街道门牌号是否与 L/C 及清关行登记完全一致；②出口欧盟缺 EORI、英国缺 GB EORI、巴西缺 CNPJ/NCM、中南美/非洲缺税号，清关系统直接卡死报错！"
+      },
+      {
+        "id": "fr-chk-02",
+        "situation": "核项 02 · 控货抬头核验（TO ORDER vs Straight B/L vs SWB vs 空运直主单）",
+        "expression": "Draft B/L check #2: Confirm your cargo-control setup—is Consignee 'TO ORDER' (negotiable hold) or named directly? Reminder: SWB and direct MAWB allow consignee pick-up without original docs, so only confirm them if payment is 100% secured.",
+        "translation": "核单第 2 项：请确认控货方式——收货人是填“TO ORDER”（指示控货）还是直接记名？提醒：海运单（SWB）与空运直主单（MAWB）均无需正本即可提货，仅在全款安全时确认。",
+        "usageTip": "防雷要点：核单时一眼盯死提单左上角——若客户要求出正本 OBL 控尾款，船司却手滑打成了 `SEA WAYBILL / EXPRESS RELEASE`，一旦没核出来点确认，整柜货权瞬间裸奔赔穿底！"
+      },
+      {
+        "id": "fr-chk-03",
+        "situation": "核项 03 · 船名航次与起卸交货港（POL / POD / Place of Delivery / IPI）",
+        "expression": "Draft B/L check #3: Cross-check Vessel/Voyage, POL, POD, and Final Place of Delivery (for IPI/inland rail). Watch out for same-name ports in different countries (e.g., Portland OR vs Portland AU; San Antonio CL vs TX).",
+        "translation": "核单第 3 项：交叉核对船名航次、起运港、卸货港及最终交货地（内陆海铁联运）。高度警惕同名异国港口（如美国波特兰 vs 澳洲波特兰；智利圣安东尼奥 vs 美国德州圣安东尼奥）。",
+        "usageTip": "防雷要点：每年航运圈都有把 `San Jose`、`Victoria`、`Portland`、`Hamilton` 打错国家的惨案——一个港口代码（UN/LOCODE）核漏，柜子漂去地球另一端，改港+返运直接赔掉 USD 6,000+！"
+      },
+      {
+        "id": "fr-chk-04",
+        "situation": "核项 04 · 件数与包装单位（No. of Packages & Unit：CTNS vs PLTS）",
+        "expression": "Draft B/L check #4: Verify total package count and exact packaging unit (e.g., '420 CARTONS' vs '20 PALLETS (STC 420 CARTONS)') match your Commercial Invoice, Packing List, and export customs declaration 100%.",
+        "translation": "核单第 4 项：核实总件数及精准包装单位（例如“420 纸箱”或“20 托盘内含 420 纸箱”）与商业发票、装箱单及出口报关单 100% 完全一致。",
+        "usageTip": "防雷要点：美/欧海关极度看重最外层托盘件数与内含纸箱数对应！打托货标准规范写法是 **`20 PALLETS (SAID TO CONTAIN 420 CARTONS)`**；若报关单报 420 箱、提单只写 20 件且未注内含箱数，目的港海关查验秒扣货！"
+      },
+      {
+        "id": "fr-chk-05",
+        "situation": "核项 05 · 毛重（Gross Weight）核对与三单一致（B/L vs CI/PL vs 报关单 vs VGM）",
+        "expression": "Draft B/L check #5: Confirm cargo Gross Weight (KGS) on the Draft B/L aligns with your Packing List and Customs Declaration—and note that VGM equals Cargo Gross Weight plus Container Tare Weight.",
+        "translation": "核单第 5 项：确认提单草本上的货物毛重（公斤）与装箱单、报关单严丝合缝，并留意 VGM 等于货毛重加上集装箱皮重。",
+        "usageTip": "防雷要点：绝对不能漏看单位（`KGS` 错打成 `LBS` 或 `MT` 小数点错一位，12,500 kg 变成 1,250 kg 立刻触发港口超重报警和目的港走私嫌疑查验！）。空运还需核对 `Gross Weight` 与 `Chargeable Weight` 两栏绝不能填反！"
+      },
+      {
+        "id": "fr-chk-06",
+        "situation": "核项 06 · 体积（Measurement CBM）与空运计费重（CW）最终复核",
+        "expression": "Draft B/L & AWB check #6: Verify total CBM (for LCL/FCL) or final airport-measured Chargeable Weight (for AWB) matches the warehouse tally sheet—any unverified discrepancy causes billing disputes and customs queries.",
+        "translation": "核单第 6 项：核实海运总方数（CBM）或空运机场最终复磅计费重（CW）与仓库实测单完全一致——任何未经核实的差异都会导致账单撕逼与海关质询。",
+        "usageTip": "防雷要点：整箱 40HQ 的提单体积绝不能瞎填成 `85 CBM`（超过物理理论容积 76.3 CBM，目的港海关一眼认定虚报数据强制查验！）；拼箱与空运则必须拿仓库实测单（Warehouse Receipt）逐位核对！"
+      }
+    ]
+  },
+  {
+    "id": "fr-s2-chk-terms",
+    "module": "en-freight",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "script",
+    "title": "Draft B/L & AWB 核单防雷清单（下）：品名 HS、唛头、运费与熏蒸（6 项）",
+    "badge": "核单·品名运费与熏蒸(6)",
+    "summary": "老 OP 核单后 6 大防坑红线：精准品名与 6 位 HS、唛头核验、运费 Prepaid/Collect 方向、柜封号、木质 IPPC 熏蒸声明及书面确认闭环。",
+    "pitfall": "血泪教训：把 FOB 的 `Freight Collect` 错打成 `Freight Prepaid` 会导致起运港向你追收整柜海运费；把柜号/封条号抄错一位会导致码头系统死锁无法提柜；出口欧美澳新漏查实木托盘 IPPC 熏蒸标识，目的港直接整柜扣留强制退运或花几千美金销毁！",
+    "scripts": [
+      {
+        "id": "fr-chk-07",
+        "situation": "核项 07 · 品名描述（Description of Goods）与 6 位 HS Code 合规核查",
+        "expression": "Draft B/L check #7: Ensure cargo description is specific and paired with an accurate 6-digit HS Code (no generic terms like 'Parts', 'Accessories', or 'General Goods', which US AMS and EU ICS2 auto-reject).",
+        "translation": "核单第 7 项：确保货描具体明确并配精准 6 位 HS 编码（严禁写“配件”“杂货”等笼统词，美国 AMS 与欧盟 ICS2 会直接自动拒单）。",
+        "usageTip": "防雷要点：①核对品名中绝无敏感违禁词误写（如普通钢笔别乱写 `Bullet Pen`，含电池货绝不能瞒报漏写 UN 编号）；②信用证项下 45A 品名与提单货描必须统称相符且绝不与信用证冲突！"
+      },
+      {
+        "id": "fr-chk-08",
+        "situation": "核项 08 · 唛头核对（Shipping Marks & Numbers vs N/M）",
+        "expression": "Draft B/L check #8: Confirm the Shipping Marks column matches what is physically printed on the outer cartons/pallets (use 'N/M' only if cartons are truly unmarked; for L/C shipments, mirror L/C marks verbatim).",
+        "translation": "核单第 8 项：确认唛头栏与外箱/托盘实际印刷内容一致（仅在完全空白无字外箱时填 N/M；信用证订单必须逐字照抄信用证规定唛头）。",
+        "usageTip": "防雷要点：如果客户外箱印着明显的大买手唛头、单号或“MADE IN CHINA”，提单上却偷懒填了 `N/M`（No Marks），遇目的港海关开箱查验或信用证审单，立刻构成单货/单证不符！"
+      },
+      {
+        "id": "fr-chk-09",
+        "situation": "核项 09 · 运费条款方向（Freight Prepaid 预付 vs Freight Collect 到付）",
+        "expression": "Draft B/L & AWB check #9: Double-check Freight Terms—CIF/CFR/DDP normally shows 'FREIGHT PREPAID', whereas FOB/EXW normally shows 'FREIGHT COLLECT'. Reversing this blocks destination release or triggers wrong billing!",
+        "translation": "核单第 9 项：务必双核运费条款——CIF/CFR/DDP 通常显示“运费预付（FREIGHT PREPAID）”，FOB/EXW 通常显示“运费到付（FREIGHT COLLECT）”。填反会卡死目的港放货或触发错误扣费！",
+        "usageTip": "防雷要点：这是新人改单率最高的一栏！CIF 信用证项下错打成 `Freight Collect`，银行 100% 铁板拒付；FOB 指定货代错打成 `Freight Prepaid`，船司直接在起运港锁死向你追收整柜海运费！"
+      },
+      {
+        "id": "fr-chk-10",
+        "situation": "核项 10 · 集装箱号（Container No.）、铅封号（Seal No.）与箱型逐位核对",
+        "expression": "Draft B/L check #10: Match the 11-character Container No. (4 letters + 7 digits), Seal No., and Container Size/Type (20'GP/40'HQ) character-by-character against the loading photos and EIR.",
+        "translation": "核单第 10 项：将提单上的 11 位箱号（4 字母 + 7 数字）、铅封号及箱型（20GP/40HQ）与装柜照片和设备交接单（EIR）逐字核对。",
+        "usageTip": "防雷要点：重点防视觉错看 **`0` vs `O`、`1` vs `I`、`5` vs `S`、`8` vs `B`**！封条号错一位，目的港海关拆柜发现封条与提单/舱单不符，直接怀疑途中掉包走私强制深度掏箱大查（CES Exam USD 2,500+）！"
+      },
+      {
+        "id": "fr-chk-11",
+        "situation": "核项 11 · 木质包装 IPPC 熏蒸标识（ISPM-15）与非木包装声明核查",
+        "expression": "Draft B/L check #11: For US, EU, UK, Canada, Australia, and New Zealand, confirm whether solid wood pallets/crates carry clear ISPM-15 IPPC stamps (heat-treated)—or add 'NON-WOOD PACKAGING' if using plywood/plastic/cartons only.",
+        "translation": "核单第 11 项：发往美、欧、英、加、澳、新等国，务必确认实木托盘/木箱已加盖清晰 ISPM-15 IPPC 熏蒸章（热处理），若全为胶合板/塑料/纸箱则加注非木包装声明。",
+        "usageTip": "防雷要点：澳洲、新西兰和欧盟对带树皮、虫眼或无清晰 IPPC 标识的实木包装实行**零容忍铁腕处罚**——轻则高价强制检疫熏蒸+天价滞港费，重则整柜直接强令退运中国或就地焚毁！"
+      },
+      {
+        "id": "fr-chk-12",
+        "situation": "核项 12 · 出单方式、特批免箱期备注与书面确认免责闭环",
+        "expression": "Draft B/L check #12: Confirm B/L release type (3/3 Original vs Telex Release vs SWB) and verify approved destination Free Time (e.g., 14 days combined) is printed. Reply 'CONFIRMED' in writing by [Deadline]—post-cutoff amendments are for Shipper's account.",
+        "translation": "核单第 12 项：核实放单方式（三正本 / 电放 / SWB）及特批目的港免箱期是否准确印出。请于 [截止时间] 前书面回复“CONFIRMED”——截单后的改单费由贵司承担。",
+        "usageTip": "防雷要点：OP 保护自己不背改单黑锅的终极铁律：**核完所有 11 项后发客户书面确认，把“逾期改单费由发货人承担”白纸黑字附在确认邮件末尾，存档留痕！**"
+      }
+    ]
+  },
+  {
+    "id": "fr-s2-mail-booking",
+    "module": "en-freight",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "script",
+    "title": "货代英文邮件模板（一）：询价、订舱、申免期与催截单（9 条）",
+    "badge": "询价订舱与催截单(9)",
+    "summary": "OP 与客服每日高频使用：向船司/庄家/海外代理精准询价、申请目的港免箱期、下发 SO 并礼貌催交 SI/VGM/报关资料。",
+    "pitfall": "货代前端邮件最容易背锅的 3 个漏洞：①向庄家询价忘问 `All-in or +surcharges` 或 `W/M ratio` 导致报亏；②发 SO 没写死截单/截重/截关时间与免费装柜小时数；③催 SI/VGM 只打口头电话不留书面邮件记录，一旦甩柜客户直接反咬“你根本没提醒我”！",
+    "scripts": [
+      {
+        "id": "fr-mail-01",
+        "situation": "向船司/一代询 FCL 整箱海运费与免箱期",
+        "expression": "Hi [Name], pls quote best FCL rate + sailing schedule:\n• Route: POL Ningbo → POD Rotterdam\n• Volume: 2x40'HQ | Commodity: General kitchenware (non-DG, 19 MT/cntr)\n• Ready Date: June 12\nPls advise All-in O/F, origin locals, transit time, and if 14 days combined destination free time is possible. Thanks!",
+        "translation": "你好 [名字]，请报最优整箱运价与船期：起运港宁波→目的港鹿特丹，2×40HQ，普货厨具（非危，19 吨/柜），6 月 12 日货好。请告知全包海运费、起运港杂费、航程，以及能否申请 14 天目的港合并免箱期。谢谢！",
+        "usageTip": "真实货代询价邮件绝不写长段客套话，直接用 4 行要点把港口、柜型、毛重、是否危品与货好日给全，船司回复速度翻倍！"
+      },
+      {
+        "id": "fr-mail-02",
+        "situation": "向拼箱庄家询 LCL 散货价并核查重泡比与目的港收费",
+        "expression": "Hi [Name], pls quote LCL rate from Shenzhen CFS to Chicago (IPI):\n• Cargo: 4.2 CBM / 1,650 kg / 18 pallets (non-DG)\n• Ready: Next Monday\nKindly confirm your W/M ratio (1:363 or 1:500?), CFS cut-off, transit time, and full destination local charges (incl. CISF) for our consignee.",
+        "translation": "你好 [名字]，请报深圳散货仓至芝加哥（内陆）拼箱价：4.2 方 / 1,650 公斤 / 18 托普货，下周一货好。请确认重泡比（1:363 还是 1:500？）、截仓时间、航程及完整的目的港收费标准（含 CISF）。",
+        "usageTip": "询拼箱价必带最后一句查 `W/M ratio` 与 `destination local charges`，彻底防住美线 1:363 算漏钱和目的港天价 CISF！"
+      },
+      {
+        "id": "fr-mail-03",
+        "situation": "向空运包板庄家询价（问清 All-in、靠级分泡及带电要求）",
+        "expression": "Hi [Name], pls advise best air rate PVG → FRA:\n• Weight/Vol: 480 kg GW / 3.8 CBM (633 kg CW) | Built-in lithium battery (UN3481, valid UN38.3 & DGM ready)\n• Target ETD: May 18\nPls clarify if rate is All-in or +FSC/SSC, whether 50/50 volume split applies, and flight routing (direct vs T/S).",
+        "translation": "你好 [名字]，请报上海浦东至法兰克福最优空运价：实重 480 公斤 / 3.8 方（计费重 633 公斤），含内置锂电（UN3481，UN38.3 及年度鉴定书齐备），目标 5 月 18 日飞。请说明是全包还是另加燃油战险、能否五五分泡及直飞/中转航班。",
+        "usageTip": "把 `UN3481 + 有效鉴定齐备` 直接写在询价里，庄家立刻知道你是懂行老 OP，直接给可接带电货的真实底价！"
+      },
+      {
+        "id": "fr-mail-04",
+        "situation": "向海外代理询欧美目的港清关与门点派送费（DDU/DDP）",
+        "expression": "Hi [Agent], pls quote destination clearance + door delivery (excl. duties/taxes):\n• POD: Los Angeles → Delivery ZIP: 91761 (commercial dock with forklift)\n• Equip: 1x40'HQ | 18.5 MT (within standard road limit) | HS: 8509.40\nPls itemize customs entry, drayage, chassis, PierPASS, and confirm free unloading hours & waiting rate.",
+        "translation": "你好 [代理]，请报目的港清关+门点派送费（不含关税）：洛杉矶港→邮编 91761（带叉车商业卸货平台），1×40HQ，18.5 吨（未超公路限重），HS 8509.40。请分项列出清关费、拖车、车架费、PierPASS，并注明免费卸货小时及压车费标准。",
+        "usageTip": "询欧美门点必注明 `commercial dock with forklift`（有无卸货平台和叉车，没平台需加尾板车 Liftgate 费 USD 150+）及精确邮编 ZIP！"
+      },
+      {
+        "id": "fr-mail-05",
+        "situation": "向船司正式发订舱托书（Booking Request）并锁合约号",
+        "expression": "Hi [Carrier CS], please place firm booking per attached S/O request:\n• Contract/Quote Ref: [Ref No.] | Rate: USD 2,450/40'HQ All-in\n• Vessel/ETD: MV [Vessel] / June 15 | POL: Ningbo → POD: Hamburg\n• Special Req: 14 calendar days combined destination free time (pre-approved by [Sales Name])\nKindly release Booking Confirmation ASAP. Thanks!",
+        "translation": "你好 [船司客服]，请按附件托书正式订舱：合约/报价号 [编号]，运价 USD 2,450/40HQ 全包，船名 [船名] 6 月 15 日开，宁波→汉堡。特别要求：按销售 [名字] 已特批的 14 天目的港合并免箱期录入。请尽快放舱确认，谢谢！",
+        "usageTip": "订舱邮件里把 `Quote Ref` 和 `Special Req (Free Time)` 写死，防止放舱确认书漏打特批免箱期！"
+      },
+      {
+        "id": "fr-mail-06",
+        "situation": "向船司专门申请目的港额外 14 天合并免滞港滞箱期（Free Time）",
+        "expression": "Hi [Sales], for our booking [BKG No.] (2x40'HQ, Ningbo → Felixstowe, ETD June 18), could you kindly help apply for 14 calendar days Combined Demurrage & Detention Free Time at destination? This is a regular monthly account and extra free time will help us lock ongoing volume on your service.",
+        "translation": "你好 [船司销售]，关于订舱号 [编号]（2×40HQ 宁波→弗利克斯托），烦请帮忙申请目的港 14 个自然日的合并免滞港滞箱期。这是每月稳定出货老客，批复额外免箱期有助于我们把后续货量持续锁在贵司航线上。",
+        "usageTip": "向船司要免箱期的谈话技巧：用“稳定返单货量（regular monthly account）”做筹码，且务必在**开船前**提交审批！"
+      },
+      {
+        "id": "fr-mail-07",
+        "situation": "向客户下发 SO（下货纸）并标红三截时间与装柜免责提示",
+        "expression": "Hi [Client], good news—your booking is confirmed! Attached is your SO #[SO No.] for MV [Vessel] (ETD [Date]):\n• SI Cut-off: [Date/Time] (strict for AMS/ENS)\n• VGM Cut-off: [Date/Time]\n• CY / Customs Cut-off: [Date/Time]\nKindly verify all details immediately and note origin trucking includes 5 hrs free loading; delays beyond 5 hrs incur waiting fees.",
+        "translation": "你好 [客户]，好消息——舱位已确认！附上 [船名]（ETD [日期]）的下货纸 SO #[编号]：截单 [时间]（舱单刚性节点）、截 VGM [时间]、截港/截关 [时间]。请立即核对详情，并留意拖车含 5 小时免费装货，超时将产生压车费。",
+        "usageTip": "下发 SO 邮件同时完成三件事：发单、标红三截红线、提前亮明拖车免费装货小时数，一封邮件堵死三大后期扯皮源！"
+      },
+      {
+        "id": "fr-mail-08",
+        "situation": "截单前 6 小时礼貌催交 SI 补料与 VGM（留痕防甩柜扯皮）",
+        "expression": "Gentle reminder — SI & VGM Cut-off for SO #[SO No.] closes today at [Time] (6 hours left). Please send your final Shipping Instructions and verified container weight (Cargo GW + Tare) ASAP. Kindly note late submission triggers carrier late fees (USD 50–100) and container roll-over risk.",
+        "translation": "温馨提醒：订舱号 [编号] 的截单与截 VGM 将于今日 [时间] 关闭（仅剩 6 小时）。请尽快发来最终提单补料及核实总重（货重+箱皮重）。请注意晚交将产生船司 50–100 美金晚报费并面临甩柜风险。",
+        "usageTip": "截单当天上午必须发书面催单邮件留证！哪怕最后因工厂晚发导致甩船或罚晚报费，这封带时间戳的邮件就是 OP 零责任的铁证！"
+      },
+      {
+        "id": "fr-mail-09",
+        "situation": "截关前 48 小时催交出口报关资料（CI/PL/申报要素防查验）",
+        "expression": "Hi [Client], to secure smooth customs release before [Customs Cut-off] and leave buffer in case of random customs inspection, please send your complete export customs docs today: Commercial Invoice, Packing List, Contract, and HS declaration elements (申报要素). Thanks for your quick support!",
+        "translation": "你好 [客户]，为确保在截关 [时间] 前顺利放行并为可能的随机查验留出缓冲，请今日发来完整出口报关资料：商业发票、装箱单、合同及 HS 申报要素。感谢配合！",
+        "usageTip": "提前 48 小时催报关资料，既显 OP 极度专业，又能提前筛查出漏商检/HS 要素不全的雷区！"
+      }
+    ]
+  },
+  {
+    "id": "fr-s2-mail-sailing",
+    "module": "en-freight",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "script",
+    "title": "货代英文邮件模板（二）：核单、预报、催保函与放单电放（8 条）",
+    "badge": "核单预报与放货电放(8)",
+    "summary": "涵盖发提单草本免责确认、向船司改单、发 ATD 开船通知、海空运 Pre-alert 预报、催电放保函 LOI、电放完成及正本寄出。",
+    "pitfall": "后端放单最致命的两个坑：①没收到发货人书面电放保函（公章 LOI）和真实到账款就手滑通知目的港放货；②空运起飞后拖到次日才发 Pre-alert 预报，导致目的港代理错过 24h 预清关窗口产生高额机场仓租！",
+    "scripts": [
+      {
+        "id": "fr-mail-10",
+        "situation": "向客户发 Draft B/L 核单并附截单后改单费免责条款",
+        "expression": "Hi [Client], attached is the Draft B/L for SO #[SO No.]. Please carefully check Shipper/Consignee/Notify, ports, cargo weight/CBM, container/seal No., and Freight Terms, and reply 'CONFIRMED' by [Deadline]. Any amendment requested after cut-off / sailing will incur carrier amendment fees (USD 80–150) for Shipper's account.",
+        "translation": "你好 [客户]，附上订舱号 [编号] 的提单草本，请仔细核对收发通、港口、件毛体、柜封号及运费条款，并于 [截止时间] 前书面回复“CONFIRMED”。截单或开船后的改单费（80–150 美金）将由贵司承担。",
+        "usageTip": "最后一句书面免责声明是 OP 每日必贴的护身符，绝不能省！"
+      },
+      {
+        "id": "fr-mail-11",
+        "situation": "向船司正式发送提单修改请求（B/L Amendment Request）",
+        "expression": "Hi [Carrier Docs], please amend B/L #[B/L No.] (MV [Vessel/Voy]) as follows:\n• Consignee reads: [Wrong Name]\n• Should read: [Correct Name & Address]\nKindly confirm revised draft and advise if any amendment fee applies. Appreciate your urgent handling!",
+        "translation": "你好 [船司文件部]，请按以下内容修改提单号 [提单号]（[船名航次]）：原收货人 [错误名称]，应改为 [正确名称及地址]。请回传修改后草本并告知是否产生改单费。感谢加急处理！",
+        "usageTip": "向船司提改单永远用 **`Reads: 原内容` → `Should read: 改为内容`** 的国际标准对照格式，零歧义、一次改对！"
+      },
+      {
+        "id": "fr-mail-12",
+        "situation": "发送大船实际开船确认通知（ATD Sailing Confirmation）",
+        "expression": "Hi [Client], glad to confirm MV [Vessel/Voy] has officially departed [POL] (ATD: [Date]), with current ETA [POD] on [Date]. Attached is your finalized B/L copy and debit note for billing check. Let us know if you'll proceed with Original B/L or Telex Release!",
+        "translation": "你好 [客户]，很高兴确认 [船名航次] 已自 [起运港] 正式离港（实际开船日 ATD：[日期]），目前预计抵达 [目的港] 为 [日期]。附上最终提单副本及费用对账单供核对，请确认后续走正本还是电放！",
+        "usageTip": "大船 ATD 后第一时间发开船确认 + 对账单 + 问放单方式，一气呵成锁住回款节奏！"
+      },
+      {
+        "id": "fr-mail-13",
+        "situation": "向目的港海外代理发送海运全套 Pre-alert 预报单据包",
+        "expression": "Dear [Agent], please find full Pre-alert docs for our upcoming shipment:\n• MBL: [No.] | HBL: [No.] | Vessel: MV [Vessel] | ETA [POD]: [Date]\n• Release Status: HOLD — do NOT release cargo until our written Telex Release confirmation!\nAttached: MBL, HBL, CI, PL, CO & Debit Note. Please confirm safe receipt and issue Arrival Notice 5 days prior to ETA.",
+        "translation": "你好 [代理]，附上即将到港货物的全套预报单据：主单 [号]、分单 [号]、[船名]、预计到港 [日期]。放货状态：**HOLD 暂扣——未收到我司书面电放指令前严禁放货！** 附件含主分单、发票箱单、产地证及对账单，请确认收妥并于到港前 5 天发到货通知。",
+        "usageTip": "发海运 Pre-alert 最关键的一行就是加粗标红 **`Release Status: HOLD`** 或 **`OK TO RELEASE`**，杜绝目的港代理误放货！"
+      },
+      {
+        "id": "fr-mail-14",
+        "situation": "向目的港代理发送空运起飞秒发紧急 Pre-alert（抢防 24h 仓租）",
+        "expression": "URGENT AIR PRE-ALERT — Flight [Flight No.] departed [Origin] (ATD [Time]), ETA [Dest Airport] on [Date/Time]!\n• MAWB: [11-digit No.] | HAWB: [No.] | 12 ctns / 420 kg CW\n• Release Status: OK TO RELEASE (Prepaid) [or HOLD pending payment]\nAttached: MAWB, HAWB, CI, PL & UN38.3. Pls pre-clear ASAP to avoid airport storage!",
+        "translation": "紧急空运预报——航班 [航班号] 已起飞（[时间]），预计 [日期时间] 落地 [目的机场]！主单 [11 位号]、分单 [号]、12 箱 / 420 公斤计费重。放货状态：[可放行 / 暂扣]。附件全套清关单据已附，请尽快预清关防机场仓租！",
+        "usageTip": "空运邮件主题必须带 `URGENT AIR PRE-ALERT + MAWB 号 + 航班号`，飞机起飞 1 小时内发出！"
+      },
+      {
+        "id": "fr-mail-15",
+        "situation": "向客户礼貌催收盖公章电放保函（LOI）与海运费水单",
+        "expression": "Hi [Client], to arrange Telex Release for B/L #[B/L No.] ahead of vessel arrival on [ETA], please kindly send us: (1) signed & company-stamped Telex Release LOI (template attached), and (2) remittance slip for our Debit Note [Amount]. Once cleared, we'll release within 2 hours!",
+        "translation": "你好 [客户]，为赶在 [到港日] 前办妥提单 [号] 的电放，烦请提供：①签字盖公章的电放保函（模板详见附件）；②我司对账单 [金额] 的付款水单。款项入账后我们 2 小时内立刻安排放单！",
+        "usageTip": "永远把空白标准 LOI 模板直接附在邮件里，省去客户到处找模板的时间，回款放单速度快一倍！"
+      },
+      {
+        "id": "fr-mail-16",
+        "situation": "通知发货人/收货人电放完成（附 Surrendered B/L 副本）",
+        "expression": "Hi [Client], payment and stamped LOI received—thank you! Telex Release for B/L #[B/L No.] is now completed (Surrendered B/L copy attached). We've notified the carrier/destination agent; your consignee may present this copy to collect the D/O and clear customs.",
+        "translation": "你好 [客户]，款项及盖章保函已收妥，谢谢！提单 [号] 现已完成电放（附上盖有 Surrendered 章的电放副本）。我司已通知船司/目的港代理，收货人凭此件即可换 D/O 清关提货。",
+        "usageTip": "务必等拿到船司/代理回执确认“已电放”后再发这封邮件，千万别发完空口放货指令就提前给客户报喜！"
+      },
+      {
+        "id": "fr-mail-17",
+        "situation": "通知寄出全套 3/3 正本提单（附快递单号与 TO ORDER 背书提醒）",
+        "expression": "Hi [Client], we have dispatched the full set of 3/3 Original B/Ls for #[B/L No.] via DHL today (AWB #[Tracking No.], scan attached). Friendly reminder: since this B/L is consigned 'TO ORDER', please remember to stamp & sign the back of all 3 originals (blank endorsement) before forwarding to your buyer/bank!",
+        "translation": "你好 [客户]，今日已通过 DHL 寄出提单 [号] 的全套 3/3 正本（单号 [追踪号]，扫描件详见附件）。温馨提醒：因本提单为 TO ORDER 指示提单，寄交买家或银行前请务必在全部 3 份正本背面盖章签字背书！",
+        "usageTip": "贴心补一句“记得背面盖章背书”，能帮客户省掉无数跨国退单补章和滞港费悲剧！"
+      }
+    ]
+  },
+  {
+    "id": "fr-s2-mail-arrival",
+    "module": "en-freight",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "script",
+    "title": "货代英文邮件模板（三）：到港通知、免期预警与异常账单解释（8 条）",
+    "badge": "到港通知与异常账单(8)",
+    "summary": "到港前发 Arrival Notice、免箱期 48h 预警、通报甩柜与查验、专业解释压车/落箱/亏舱费、向船司申诉免 Detention 及礼貌催款。",
+    "pitfall": "异常账单沟通大忌：事发时不附官方证据（查验通知书、司机 GPS 打卡/签收单、码头无预约截屏），等到月底对账才突然丢出一张几千块杂费单——客户 100% 拒付！所有实报实销异常费必须**当天带证据通报并获书面确认**！",
+    "scripts": [
+      {
+        "id": "fr-mail-18",
+        "situation": "ETA 前 5 天发送目的港到货通知（Arrival Notice）与换单提示",
+        "expression": "Hi [Consignee/Broker], please find the attached Arrival Notice for B/L #[B/L No.] aboard MV [Vessel], arriving [POD] on [ETA]. Free Demurrage is [X] days from discharge. Kindly arrange customs pre-clearance and settle destination charges to pick up the D/O smoothly.",
+        "translation": "你好 [收货人/清关行]，附上 [船名] 提单 [号] 的到货通知（预计 [日期] 抵港）。卸船后免费滞港期为 [X] 天，请尽快安排预清关并结清目的港费用顺利换取 D/O 提货。",
+        "usageTip": "到港通知提前 5 天发出，给收货人清关行留足预申报窗口，把滞港投诉率降到最低！"
+      },
+      {
+        "id": "fr-mail-19",
+        "situation": "目的港免箱期（Free Demurrage/Detention）到期前 48 小时紧急预警",
+        "expression": "URGENT D&D Reminder: Free Demurrage for container #[CNTR No.] (B/L #[No.]) expires in 48 hours on [Date]. Daily tiered charges (USD [Rate]/day) will start immediately thereafter. Please expedite customs release / empty container return to avoid unnecessary costs!",
+        "translation": "紧急滞港滞箱预警：柜号 [号] 的免费滞港期将于 48 小时后（[日期]）到期，次日起即开始按天计收阶梯超期费（[费率] 美金/天）。请火速加快清关提柜/还空以免产生高额费用！",
+        "usageTip": "提前 48 小时书面预警超期费，即使客户自己拖延产生了滞港费，也绝不会怪罪货代没尽提醒义务！"
+      },
+      {
+        "id": "fr-mail-20",
+        "situation": "通知船司爆舱甩柜（Container Roll-over）带新船期与补救行动",
+        "expression": "Hi [Client], we regret to advise that due to carrier overbooking, container #[CNTR No.] under SO #[No.] was rolled over to the next sailing: MV [New Vessel/Voy], updated ETD [Date] / ETA [Date]. We are actively pushing the carrier to waive rollover storage and guarantee priority loading on the new vessel.",
+        "translation": "你好 [客户]，很遗憾通知您因船司爆舱，订舱号 [号] 下的柜子 [号] 被甩至下一航次：[新船名航次]，新预计开船 [日期]/到港 [日期]。我们正全力向船司争取免除甩柜堆存费并确保新船优先装船。",
+        "usageTip": "甩柜通报铁三角：**「新船名航次 + 新 ETD/ETA + 我方正在争取免除费用与保舱」**，稳住客户情绪！"
+      },
+      {
+        "id": "fr-mail-21",
+        "situation": "通知海关布控查验（Customs Inspection）并写明凭票实报实销",
+        "expression": "Hi [Client], please be advised container #[CNTR No.] (B/L #[No.]) has been randomly selected by Customs for [X-Ray / Physical] inspection (official notice attached). Our broker is on-site expediting release; estimated delay is 1–2 working days. All official exam and terminal shifting charges will be billed strictly at cost with receipts.",
+        "translation": "你好 [客户]，谨通知柜号 [号] 被海关随机抽中 [机检/人工掏箱] 查验（附官方查验通知）。我司报关行已在现场跟进加快放行，预计延误 1–2 工作日。全部官方查验及码头移箱费将凭正式票据实报实销。",
+        "usageTip": "把海关查验通知截图附在邮件里 + 写死 `at cost with official receipts`，客户既信任又痛快付查验费！"
+      },
+      {
+        "id": "fr-mail-22",
+        "situation": "向客户专业解释工厂/仓库超时产生的拖车压车费（Waiting Fee）",
+        "expression": "Hi [Client], for container #[CNTR No.] loaded on [Date], our truck arrived on time at 08:00 and departed at 17:30 (total 9.5 hrs vs 5 free hrs included—signed gate-in/out sheet attached). Per the trucker's tariff, 4.5 overtime waiting hours total RMB 450, billed strictly at cost without markup. Kindly confirm for our debit note.",
+        "translation": "你好 [客户]，关于 [日期] 装柜的 [柜号]，车队早 8 点准时到厂、17:30 才离厂（共耗时 9.5 小时，超出 5 小时免费装货时间，附签字进出厂时间单）。按车队标准 4.5 小时压车费实报实销 450 元（零加价），请确认入账。",
+        "usageTip": "解释压车费必附**司机到厂/离厂签字时间单或 GPS 截图**，并注明 `at cost without markup`（零加价实报实销），说服力拉满！"
+      },
+      {
+        "id": "fr-mail-23",
+        "situation": "解释临时取消舱位产生的亏舱费（Dead Freight）或未开港落箱费",
+        "expression": "Hi [Client], as SO #[No.] was canceled within 24 hours of CFS/flight cut-off, the consolidator/airline assessed a Dead Freight fee of USD [Amount] (carrier invoice attached) for the unutilized space. We negotiated a 30% reduction on your behalf; kindly confirm the adjusted at-cost billing.",
+        "translation": "你好 [客户]，由于订舱号 [号] 在截仓/截飞前 24 小时内临时取消，庄家/航司就空置舱位收取了 [金额] 美金亏舱费（附原始账单）。我司已代您砍价减免了 30%，请确认按折后实报实销结算。",
+        "usageTip": "亮出庄家原始账单 + 展示“我方已替你砍掉一部分”，把对立情绪瞬间转化为“你在帮我省钱”的感激！"
+      },
+      {
+        "id": "fr-mail-24",
+        "situation": "向船司提交“无还空预约号”铁证申诉减免滞箱费（Detention Dispute）",
+        "expression": "Dear Carrier D&D Team, we formally dispute Detention invoice #[Inv No.] (USD [Amount]) for container #[CNTR No.]. Cargo was unloaded within free time, but the designated empty yard had zero return appointments available from [Date] to [Date] (daily portal screenshots attached). Per FMC/OSRA guidelines, please waive the 4-day detention charges.",
+        "translation": "尊敬的船司滞箱费团队，我司就柜号 [号] 的滞箱费账单 #[号] 提出正式申诉：货物在免费期内已拆空，但指定空箱堆场在 [起止日] 连续无还空预约号（附每日官网截屏铁证）。依据 FMC/OSRA 规则，请免除这 4 天滞箱费。",
+        "usageTip": "美线申诉不合理 D&D 必提 `daily portal screenshots attached` 与 `FMC/OSRA guidelines`，船司减免成功率飙升！"
+      },
+      {
+        "id": "fr-mail-25",
+        "situation": "向客户发送正式对账单（Debit Note）礼貌催付海运费并提醒账期",
+        "expression": "Hi [Client], attached is our monthly statement / Debit Note #[DN No.] totaling USD [Amount] (due [Due Date]) with all supporting B/L copies and receipts. Kindly advise your payment schedule—staying current keeps your monthly credit line active for smooth upcoming bookings. Thank you!",
+        "translation": "你好 [客户]，附上对账单 #[号]（总额 [金额]，到期日 [日期]）及全套提单与实报实销票据。烦请告知付款排期——按时结清有助于保持贵司月结信用额度畅通，确保后续订舱顺畅。谢谢！",
+        "usageTip": "货代催款不卑不亢的最高段位：把“催你给钱”包装成“帮你维护月结额度畅通，不耽误下周订舱放单”！"
+      }
+    ]
+  }
+]

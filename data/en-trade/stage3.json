@@ -1,0 +1,1837 @@
+[
+  {
+    "id": "tr-s3-builder",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "builder",
+    "title": "外贸英文报价与跟进邮件积木拼装器",
+    "badge": "邮件积木拼装",
+    "summary": "自由组合开场致谢、FOB/CIF 阶梯报价、付款寄样与行动号召，10 秒输出可直接发送的地道外贸邮件。",
+    "pitfall": "报价邮件常见致命细节：千万别用中式客套 “Please kindly check” 堆砌长难句，欧美采购每天看 200 封邮件，必须用项目符号（Bullet Points）把单价、术语、MOQ、交期、有效期 3 秒呈现清楚！",
+    "outputHint": "点选积木实时生成邮件，一键复制即可计入 Stage 3 实操完成度。",
+    "sections": [
+      {
+        "id": "tr-b-open",
+        "label": "1. 开场与致谢（Opening）",
+        "options": [
+          {
+            "id": "tr-open-1",
+            "title": "回复正式 RFQ 询盘",
+            "content": "Hi [Client Name],\n\nThanks for your RFQ on [Product Name]. Please find our formal quotation summarized below:",
+            "note": "干练去 AI 味，适合新询盘首封报价"
+          },
+          {
+            "id": "tr-open-2",
+            "title": "展后 / 沟通后更新报价",
+            "content": "Hi [Client Name],\n\nFollowing up on our discussion about [Product Name], here is the tailored offer based on your target market:",
+            "note": "适合已有初步沟通的客户"
+          }
+        ]
+      },
+      {
+        "id": "tr-b-offer",
+        "label": "2. 价格、术语与交期（Offer Details）",
+        "options": [
+          {
+            "id": "tr-offer-1",
+            "title": "FOB 三档阶梯报价",
+            "content": "- Unit Price (FOB [Port, e.g. Ningbo]): 500 pcs: USD [P1] | 1,000 pcs: USD [P2] | 3,000+ pcs: USD [P3]\n- Packing: Neutral white box (custom color box MOQ 1,000 pcs)\n- Lead Time: 25–30 calendar days upon deposit & PPS sign-off\n- Validity: 15 days",
+            "note": "含阶梯台阶，引导加量成交"
+          },
+          {
+            "id": "tr-offer-2",
+            "title": "CIF 含运保报价",
+            "content": "- Unit Price: USD [Price]/pc CIF [Destination Port] (incl. ocean freight & ICC-C insurance at 110%)\n- MOQ: 1x20'GP container\n- Lead Time: 30 calendar days upon deposit confirmation\n- Validity: 7 days (subject to carrier ocean freight updates)",
+            "note": "注明海运费波动提示，防涨价风险"
+          }
+        ]
+      },
+      {
+        "id": "tr-b-pay",
+        "label": "3. 付款与寄样（Payment & Sample）",
+        "options": [
+          {
+            "id": "tr-pay-1",
+            "title": "标准 30/70 T/T + 到付寄样",
+            "content": "Payment Terms: 30% T/T deposit in advance, 70% balance against copy of B/L (bank charges OUR).\nSamples: Ready to ship in 3 working days via your DHL/FedEx collect account.",
+            "note": "最常用安全收汇组合"
+          },
+          {
+            "id": "tr-pay-2",
+            "title": "大单支持即期 L/C",
+            "content": "Payment Terms: 30% T/T + 70% against B/L copy, or 100% irrevocable L/C at sight from a top-tier bank for orders over USD 50,000.",
+            "note": "适合大采购商增强信任"
+          }
+        ]
+      },
+      {
+        "id": "tr-b-close",
+        "label": "4. 行动号召与落款（CTA）",
+        "options": [
+          {
+            "id": "tr-close-1",
+            "title": "低门槛引导回复",
+            "content": "Would you like to test a sample first, or need any spec tweaks for your market?\n\nBest regards,\n[Your Name] | Export Sales",
+            "note": "自然二选一提问，回复率远高于干巴巴的 Looking forward"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tr-s3-01",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "竞品压价保利润",
+    "title": "客户甩出同行低 15% 报价截图，逼你今天同价否则立刻给别人下 PO",
+    "difficulty": "实战",
+    "background": "你报出 USD 10.00/pc FOB Shenzhen，客户发来模糊截图称另一家中国厂报 USD 8.50，限你今天降价匹配。",
+    "promptQuote": "Another supplier quoted USD 8.50 for the exact same item. Match this price today and I'll send the PO.",
+    "question": "哪种应对策略既能守住利润底线，又有机会拿下订单？",
+    "options": [
+      {
+        "id": "A",
+        "label": "为了拿单立刻降到 USD 8.50，哪怕亏本也要先接。",
+        "subtext": "瞬间暴露虚高水分，后续要么亏死要么被迫偷工减料"
+      },
+      {
+        "id": "B",
+        "label": "拆解价值差异（料厚/认证/100%老化测/备品）请对方同维度对比，同时抛出有条件的 A/B 方案（加量至 3,000 件让利至 $9.40，或简化包装出经济版 $8.90）。",
+        "subtext": "把“纯比低价”拉回“性价比”并给客户双赢台阶"
+      },
+      {
+        "id": "C",
+        "label": "直接回信痛骂那家同行肯定是骗子、做的都是回收垃圾料。",
+        "subtext": "诋毁同行显得极度不专业，立刻拉低买家好感"
+      },
+      {
+        "id": "D",
+        "label": "只回一句 “Sorry, USD 10 is our lowest price.” 结束对话。",
+        "subtext": "零谈判弹性，把客户拱手送人"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "直降 15% 会摧毁信任，生硬拒绝会直接出局。用“同维度参数核查（apples-to-apples）”点醒低价背后的减配风险，再用“加量阶梯价 / 减配包装价”两套有条件选项稳住利润！",
+    "pitfall": "新手最易慌乱背锅的做法：被客户“今天不降就买别人家”的最后通牒吓住，未经成本核算秒降 15%，结果接了单发现倒贴还把底价彻底穿帮！",
+    "modelResponse": "Thanks for being upfront. Before comparing apples to apples, could you check if the USD 8.50 offer includes 1.2mm virgin ABS, CE/RoHS compliance, and 1% FOC spares? We won't compromise reliability, but if you can step up to 3,000 pcs we can sharpen our price to USD 9.40—or offer a kraft-box standard tier at USD 8.90."
+  },
+  {
+    "id": "tr-s3-02",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "竞品压价保利润",
+    "title": "客户声称“阿里上有人报你一半的价格”，疑似虚假比价钓鱼",
+    "difficulty": "实战",
+    "background": "你核过行业原料底价，同类合规产品成本至少 USD 7.80，你报 USD 9.20，客户却轻飘飘发来一句“Alibaba 上到处都是 $4.80”。",
+    "promptQuote": "Your USD 9.20 is crazy! I see plenty of suppliers on Alibaba listing this for USD 4.80.",
+    "question": "如何识破引流假价并优雅把对话拉回正轨？",
+    "options": [
+      {
+        "id": "A",
+        "label": "生气回怼“那你去买 $4.80 好了，别浪费我时间！”。",
+        "subtext": "情绪失控，把只是想试探砍价的真实买家直接骂跑"
+      },
+      {
+        "id": "B",
+        "label": "心平气和揭秘阿里引流价规律：说明 $4.80 通常是裸机无配件/迷你尺寸/10万件起订的展示价，发一张原料与配件成本结构简图，并邀请客户把对方详细规格发来看看是否同款。",
+        "subtext": "冷静专业科普引流价真相，反客为主验证对方是否真有同款低价"
+      },
+      {
+        "id": "C",
+        "label": "被吓唬住，赶紧把报价从 $9.20 砍到 $6.50 试探对方。",
+        "subtext": "落入钓鱼陷阱，利润瞬间腰斩"
+      },
+      {
+        "id": "D",
+        "label": "直接已读不回，不再理会该客户。",
+        "subtext": "放弃转化机会，其实很多海外新手买家真不懂阿里展示价套路"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "很多海外中小买家真以为平台首页的“$4.80 起”就是最终成交价！冷静科普“平台展示低价通常对应无电池/无认证/超大 MOQ 或仅限基础配件”，既不显得傲慢又瞬间建立专家信任感。",
+    "pitfall": "新手常被一句“阿里上只要一半价”搞得自我怀疑或情绪上头！牢记行业成本底线，自信拆解配置才是王道。",
+    "modelResponse": "Totally fair question—Alibaba listing prices like USD 4.80 are usually teaser rates for bare units without battery/adapter, non-certified materials, or 50,000+ pcs. Our USD 9.20 covers full 304 steel, UL-listed adapter, and retail packaging. Feel free to share their spec sheet if you'd like me to help verify if it's the exact same build!"
+  },
+  {
+    "id": "tr-s3-03",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "竞品压价保利润",
+    "title": "客户看中你 3,000 件的最低阶梯价，却要求先按此价买 300 件试单",
+    "difficulty": "标准",
+    "background": "你报了阶梯价：500 件 $10.50、3,000 件 $9.20。客户回复：“如果 300 件试单你能给 $9.20，卖得好下个月我就下 3,000 件！”",
+    "promptQuote": "Give me the 3,000-pc price of USD 9.20 for my 300-pc trial order, and I promise a 3,000-pc order next month!",
+    "question": "如何用「先按试单价付、大单返差价」完美守住利润且不打击客户？",
+    "options": [
+      {
+        "id": "A",
+        "label": "相信客户口头承诺，直接 300 件按 $9.20 接单。",
+        "subtext": "90% 拿完低价试单就没有下文，且今后永远别想涨回原价"
+      },
+      {
+        "id": "B",
+        "label": "清晰说明 300 件开机损耗与采购分摊确实无法做 $9.20，提出「300 件先按试单价 $10.50 走，一旦 90 天内下达 3,000 件大单，试单多出的 $390 差价全额从大单货款里抵扣（Rebate）」！",
+        "subtext": "把“空口承诺”变成“落地才享折扣”，真买家拍手叫好、白嫖党原形毕露"
+      },
+      {
+        "id": "C",
+        "label": "回信说“我们不相信口头承诺，先打 3,000 件定金再说”。",
+        "subtext": "直指对方不守信，语气太冲"
+      },
+      {
+        "id": "D",
+        "label": "把 300 件降到 $9.50 赌一把对方会复购。",
+        "subtext": "破坏了自己的阶梯价体系，以后客户每次都只下 300 件"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸界顶级谈判妙招：**Price Difference Rebate（大单返还试单差价）**！客户真有 3,000 件计划，一分钱不会多花；客户只是想蹭低价买 300 件，你完美保住了小单利润和价格锚点！",
+    "pitfall": "绝对不要打破自己的阶梯价锚点！一旦 300 件给了 3,000 件的价格，以后客户买 3,000 件时会理直气壮要你再降 15%！",
+    "modelResponse": "We'd love to earn your 3,000-pc repeat business! Because 300 pcs carries higher line-setup costs, we need to bill the trial at USD 10.50. However, we can put in writing that once you place a 3,000-pc order within 90 days, we'll credit the entire USD 390 price difference right back onto that invoice—giving you the USD 9.20 rate retroactively!"
+  },
+  {
+    "id": "tr-s3-04",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "竞品压价保利润",
+    "title": "客户拿你的 CIF 报价跟同行的裸 FOB 报价直接比价，说你贵了 12%",
+    "difficulty": "标准",
+    "background": "你按客户最初要求报了 USD 14.20 CIF Hamburg，客户反手发来同行 USD 12.60 FOB Ningbo 的价格抱怨你贵太多。",
+    "promptQuote": "Your price is USD 14.20 while another supplier only charges USD 12.60—you are 12% too expensive!",
+    "question": "如何立刻拆解价格误会并展示你的专业透明度？",
+    "options": [
+      {
+        "id": "A",
+        "label": "没仔细看术语差异，慌忙降价 10% 报成 $12.80 CIF。",
+        "subtext": "白白把海运费和保险费倒贴进去了，接单即巨亏！"
+      },
+      {
+        "id": "B",
+        "label": "温和指出两份报价的 Incoterms 不同：拆出我司裸 FOB 价其实是 USD 12.40（反比同行便宜 $0.20！），其余 $1.80 是到汉堡的海运费和 110% 保险费；并请客户确认更偏好 FOB 还是 CIF。",
+        "subtext": "一秒戳破“苹果比橘子”的术语错位，反客为主凸显价格优势"
+      },
+      {
+        "id": "C",
+        "label": "嘲讽客户连 FOB 和 CIF 的基本外贸常识都分不清。",
+        "subtext": "让买家下不来台，直接谈崩"
+      },
+      {
+        "id": "D",
+        "label": "只回一句 “Our price includes shipping.” 不列出拆解明细。",
+        "subtext": "不够直观，客户算不清具体差多少"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "比价前先核对 4 个基准：Incoterms（FOB/CIF/EXW）、包装（中性/彩盒）、认证（带不带）、MOQ！把 CIF 拆成 `FOB + Freight + Insurance` 列出来，瞬间化解误解。",
+    "pitfall": "新手被说“贵了”第一反应就去算怎么降价，连客户对比的是不是同一个贸易术语都没看清，白白丢利润！",
+    "modelResponse": "Good catch to check—it looks like we're comparing CIF Hamburg with FOB Ningbo! Breaking down our USD 14.20 CIF offer: our actual FOB Ningbo unit price is only USD 12.40 (lower than USD 12.60), plus USD 1.80/pc for ocean freight and 110% marine insurance to Hamburg. Happy to proceed under either FOB or CIF!"
+  },
+  {
+    "id": "tr-s3-05",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "竞品压价保利润",
+    "title": "客户称越南/印度工厂报价便宜 10%，质问为何还要继续在中国采购",
+    "difficulty": "实战",
+    "background": "欧美老客正在推进 China+1 供应链多元化，拿着一家越南工厂低 10% 的报价来探你的口风。",
+    "promptQuote": "A Vietnam factory quoted us 10% less with lower US tariffs. Why should we keep this product line in China with you?",
+    "question": "如何从综合到岸总成本（TCO）与供应链稳定性切入，保住高价值老客户？",
+    "options": [
+      {
+        "id": "A",
+        "label": "直接狂降 10% 跟越南拼最低人工成本。",
+        "subtext": "硬拼人工必亏本，丢掉中国供应链核心溢价"
+      },
+      {
+        "id": "B",
+        "label": "客观尊重客户分散风险需求，但帮其算清「综合总成本（TCO）」：中国在成熟模具配套、25 天极速返单（越南常需 55 天+原料仍靠中国进口）、低不良率（<0.5%）与快速改款能力上的绝对优势，建议把核心爆款和快返急单继续留在你司稳盘！",
+        "subtext": "用“交期速度+低不良率+完整配套”的总成本思维守住核心份额"
+      },
+      {
+        "id": "C",
+        "label": "大肆贬低越南工厂肯定交不出货、质量都是残次品。",
+        "subtext": "主观攻击显得狭隘，反让老外觉得你心虚"
+      },
+      {
+        "id": "D",
+        "label": "灰心回复 “We can't beat Vietnam's tariff, good luck with them.”。",
+        "subtext": "拱手相让，放弃长期优质大客"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "专业欧美采购极吃「Total Cost of Ownership（TCO，综合总拥有成本）」这套语言！单价低 10% 但如果交期慢 1 个月导致旺季断货、不良率高 3% 导致退货飙升，综合成本反而更高！",
+    "pitfall": "切忌和中国以外工厂硬拼“谁便宜”，也切忌无端抹黑；把「快速翻单 + 低退货率 + 零断货风险」折算成真金白银帮客户算账才是大客户经理级打法！",
+    "modelResponse": "That makes complete sense as part of a China+1 strategy. Looking at Total Cost of Ownership, our edge isn't cheap labor—it's a 25-day rapid turnaround (vs. 55+ days when components still ship from China), <0.5% defect rate, and instant tooling support. Many of our US clients keep fast-moving and seasonal SKUs with us to prevent costly stockouts while testing basic items elsewhere."
+  },
+  {
+    "id": "tr-s3-06",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "竞品压价保利润",
+    "title": "合作两年的老客户按惯例要求「Annual Cost Down（年度降价 5%）」",
+    "difficulty": "实战",
+    "background": "年底续签年度框架时，欧洲大客采购经理提出 KPI 指标：要求所有供应商明年统一降价 5%。",
+    "promptQuote": "As part of our 2027 vendor review, our management requires a 5% annual cost reduction across all repeat SKUs.",
+    "question": "既要帮对方采购经理完成 KPI 交代，又要死保公司净利，最佳解法是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "怕丢大客户直接一口答应全线直降 5%，利润归零。",
+        "subtext": "今年降 5%，明年对方还会接着要求再降 5%"
+      },
+      {
+        "id": "B",
+        "label": "死咬一分不降，回复“原料人工都在涨，绝不可能降价”。",
+        "subtext": "让采购经理无法向上司交差，可能被迫开发替代供应商"
+      },
+      {
+        "id": "C",
+        "label": "给出「结构化降本组合包」帮他漂亮交差：①提议拼满 40'HQ 整柜或将年量提升 25% 换取 2.5% 规模折扣；②通过优化内箱纸材克重/简化说明书印刷再降 1.5% 包装成本；③另附 1% 返利（Year-end Volume Rebate）达成目标才返还！",
+        "subtext": "既让采购经理交出 5% 漂亮答卷，又靠“加量+包材优化+达标返利”保住我司毛利！"
+      },
+      {
+        "id": "D",
+        "label": "嘴上答应降 5%，背地里偷偷把核心元器件换便宜货。",
+        "subtext": "自毁长城，验货或售后暴雷直接永久拉黑"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "大客户采购经理往往背着硬性年度降本 KPI！你帮他设计「2.5% 加量折让 + 1.5% 包装工程降本 + 1% 年终达量返利」，他既能拿着 5% 成绩单升职加薪，你的毛利还稳如泰山——这就是顶级 B2B 共赢谈判！",
+    "pitfall": "面对老客年降要求，切忌“直接硬刚”或“直接割肉”！永远把价格让步转化为「增量激励（Volume Rebate）」和「工艺包装降本」。",
+    "modelResponse": "We understand your 2027 cost-down goal and want to help you hit it without touching core quality. Here's a win-win 5% package: (1) 2.5% volume discount if annual volume grows by 25% in 40'HQ loads; (2) 1.5% packaging optimization (switching inner tray to molded pulp); and (3) a 1% year-end rebate once target volume is achieved."
+  },
+  {
+    "id": "tr-s3-07",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "竞品压价保利润",
+    "title": "客户既要全套 UL/CE 顶级认证配置，又只肯按无认证白牌价格付钱",
+    "difficulty": "标准",
+    "background": "客户目标价 USD 6.00，同时提出必须带 UL 列名电源适配器、FCC ID 及 RoHS 报告（仅合规认证件成本就要多出 USD 1.60）。",
+    "promptQuote": "We need UL-listed adapter, FCC ID, and RoHS compliance, and our target price is strictly USD 6.00 FOB.",
+    "question": "如何清晰划出“合规底线与成本对应关系”，让买家理性调高预算或调整方案？",
+    "options": [
+      {
+        "id": "A",
+        "label": "按 $6.00 接单，私下装无认证廉价电源适配器并 P 一张假认证报告。",
+        "subtext": "严重触法！海关查扣+起火安全责任足以让公司破产"
+      },
+      {
+        "id": "B",
+        "label": "透明拆解合规成本差：列明 UL 认证适配器+预认证无线模块固定成本增加 USD 1.60，给出两套合规方案：①完整带 UL 电源版 $7.60；②不含电源适配器（USB-C 供电线版，客户当地自配或复用手机头）可做到 $6.15 贴近目标价！",
+        "subtext": "既坚守认证红线，又用“去电源头改 USB-C 供电”创意精准命中目标价！"
+      },
+      {
+        "id": "C",
+        "label": "直接回复 “Impossible at USD 6.00.” 结束谈判。",
+        "subtext": "错失用产品形态微调成交的机会"
+      },
+      {
+        "id": "D",
+        "label": "劝客户不要做 FCC 和 UL 认证了，裸货发美国没人查。",
+        "subtext": "怂恿违规出货，一旦被查扣客户直接索赔"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸老手解决“高认证要求 vs 低预算”矛盾的神招之一：**把昂贵的 AC 电源适配器（需独立做 UL/菱形 PSE）改成通用 5V USB-C 线供电（不含电源头）**，既合规通过欧盟环保倡议又瞬间省掉 $1.50+ 成本！",
+    "pitfall": "在欧美日安规认证上绝不能有任何造假侥幸心理！报价必须明示认证件真实成本，并用合规减配创意破局。",
+    "modelResponse": "We never cut corners on safety compliance—the UL-listed adapter and pre-certified FCC ID module alone add USD 1.60 in fixed cost, putting the full-kit minimum at USD 7.60. However, if we switch to USB-C powered (cable included, adapter excluded—very popular in the US), we can meet full FCC/RoHS compliance at USD 6.15!"
+  },
+  {
+    "id": "tr-s3-08",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "竞品压价保利润",
+    "title": "陌生新客拿“明年采购 100 万美金”画大饼，要求首单 200 件按亏本价供货",
+    "difficulty": "实战",
+    "background": "刚认识的贸易商声称手握欧洲连锁商超渠道，明年预计采购 100 万美金，要求首单先按成本价以下供 200 件“表诚意”。",
+    "promptQuote": "We plan to buy USD 1M next year—give us your below-cost price on this first 200-pc batch to show commitment!",
+    "question": "面对画大饼压价的经典套路，如何既不戳穿得罪人，又牢牢守住首单利润？",
+    "options": [
+      {
+        "id": "A",
+        "label": "被 100 万美金大饼冲昏头脑，首单倒贴 15% 接下。",
+        "subtext": "外贸界 99% 的“明年百万大单”都是空头支票，首单亏钱后对方立刻换下一家继续画饼"
+      },
+      {
+        "id": "B",
+        "label": "微笑热情接住远景，同时用“阶梯返利协议”把大饼变现：首单 200 件按合理微利试单价走，同时白纸黑字写进框架——只要年采购达 USD 200k / 500k / 1M，立刻触发 5% / 8% / 12% 阶梯降价与年终返点！",
+        "subtext": "不赌空话、只认实绩，用阶梯激励筛选真大客"
+      },
+      {
+        "id": "C",
+        "label": "直接嘲讽对方“每天都有十个人跟我吹明年买一百万，我才不信”。",
+        "subtext": "傲慢伤人，万一对方真是大买家直接断送机会"
+      },
+      {
+        "id": "D",
+        "label": "要求对方先出示银行存款证明和商超合同才肯报价。",
+        "subtext": "过于冒犯，违反基本商业礼仪"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸老手名言：「**大饼归大饼，首单归首单！**」热情肯定未来潜力，但折扣永远按**实际下单批量与累计实绩**兑现，绝不提前透支利润！",
+    "pitfall": "新手最容易因为害怕错过“潜在大鲸鱼”而在首单倒贴接单，结果一旦后面价格涨不回去，要么做一单亏一单，要么彻底流失。",
+    "modelResponse": "We're excited about the USD 1M potential and would love to scale with you! To keep our pricing transparent and sustainable from day one, the initial 200-pc batch follows our trial rate, and we'll lock in clear tiered discounts (5% / 8% / 12%) plus a year-end rebate that kick in automatically as your volume scales."
+  },
+  {
+    "id": "tr-s3-09",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "竞品压价保利润",
+    "title": "发完报价后客户只回两个词 “Too expensive.”，不报目标价也不说差多少",
+    "difficulty": "标准",
+    "background": "很多精明老外砍价从不先亮底牌，只发一句 “Your price is too high, please give me your best price.” 逼你先自砍一刀。",
+    "promptQuote": "Your price is too high. Please reconsider and send me your absolute best price.",
+    "question": "此时最忌讳直接自砍，正确的反问套底牌话术是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "立刻主动自砍 8% 回信 “Okay, special discount for you, now USD 9.20!”。",
+        "subtext": "没搞清客户心理价位就盲目自砍，不仅白丢利润，客户还会接着回 “Still too high!”"
+      },
+      {
+        "id": "B",
+        "label": "先不急着降价，用“专业摸底二连问”套出真实差距：询问客户的「目标到岸/FOB 预算区间」及「最看重的 2 项核心参数」，以便判断是否通过调整数量或包装配置来帮他凑近目标价。",
+        "subtext": "把皮球踢回给买家亮底牌，同时展现帮他解决预算问题的合作态度"
+      },
+      {
+        "id": "C",
+        "label": "长篇大论发 500 字哭诉中国工厂房租多贵、工人多难招、利润多微薄。",
+        "subtext": "买家完全不在乎你的内部苦水，只关心自己的采购预算与价值"
+      },
+      {
+        "id": "D",
+        "label": "直接回 “This is already our best price, take it or leave it.”。",
+        "subtext": "态度强硬，直接把对话聊死"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸砍价铁律：**绝不对“没有具体数字的砍价”做第一次让步！** 用一句轻松自然的 “To see how we can close the gap, what target price range are you working with?” 让买家先报出目标价，你才知道差的是 3%（可谈）还是 40%（换款）！",
+    "pitfall": "盲目自降是外贸新手第一大亏钱习惯——你根本不知道对方心里想的是降 2% 还是降 30%，一上来自己砍 8% 纯属白送钱！",
+    "modelResponse": "Appreciate the candid feedback! To see how we can bridge the gap—whether via volume tiers, packaging tweaks, or an alternative model—could you share your target price range and estimated quantity? That way I can put together a realistic option right away."
+  },
+  {
+    "id": "tr-s3-10",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "交期延误与补救",
+    "title": "离原定 ETD 还有 10 天，工厂核心配件断货预计延误 7 天，何时以何方式报备？",
+    "difficulty": "实战",
+    "background": "周三车间紧急通知：一家二级配件厂交料推迟，导致客户这批 2,000 件订单原定 5 月 20 日开船被迫推迟到 5 月 27 日。",
+    "promptQuote": "Production team alert: Sub-supplier component delay pushes completion from May 17 to May 24 (7-day slip).",
+    "question": "作为专业外贸业务，最稳妥保信任的沟通时机与内容组合是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "先瞒着不说，万一车间加班奇迹般赶出来了呢？等 5 月 19 日实在交不出再告诉客户。",
+        "subtext": "外贸头号大忌！临开船前一天爆雷，客户连调整推广和舱位的时间都没了，直接拉黑你"
+      },
+      {
+        "id": "B",
+        "label": "第一时间（提前 10 天）书面坦诚报备，并带齐「4 件套」：①客观说明卡点与已完成进度（80% 壳体已备齐）；②给出锁定后的新船期（ETD May 27）；③说明已采取的加班追赶措施；④主动提议可选备选方案（如先空运首批 200 件急用或改配快船缩回 4 天海运时效）！",
+        "subtext": "提前预警 + 事实透明 + 带着补救方案谈，反而赢得大客高度信赖"
+      },
+      {
+        "id": "C",
+        "label": "编造一个假理由说“海关突然封港检查所以延迟一周”。",
+        "subtext": "客户随便问一下货代就当场穿帮，诚信彻底破产"
+      },
+      {
+        "id": "D",
+        "label": "只发一句 “Sorry, delayed 7 days due to material shortage.” 没有任何新船期与措施。",
+        "subtext": "信息不全引发买家焦虑暴怒"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "欧美买家最痛恨的不是偶尔延误 7 天，而是**「直到最后一秒才被突然通知延误」**！提前 10 天带着「已完成进度 + 锁定新 ETD + 快船/先空运小批补救选项」主动沟通，买家会觉得你靠谱可控！",
+    "pitfall": "新手最易慌乱背锅的做法：抱侥幸心理瞒报拖延，甚至撒谎甩锅海关或船司——一旦穿帮，比延误本身严重十倍！",
+    "modelResponse": "I want to flag a schedule update early so we can plan smoothly: due to a component delay from a sub-supplier, our completion date for PO #[No.] has shifted by 7 days to May 24 (revised ETD May 27). We've already authorized overtime to protect this new date, and if you need bridge stock earlier, we can air-ship 200 pcs on May 18 or upgrade to a faster sailing to recover 4 transit days. Let me know which option works best!"
+  },
+  {
+    "id": "tr-s3-11",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "交期延误与补救",
+    "title": "客户有黑五/商超硬上架日，整单延误 12 天面临巨额滞纳罚金，如何止损？",
+    "difficulty": "高压",
+    "background": "这批 3,000 件季节性产品必须赶上 11 月 15 日商超上架，因我方注塑机故障整批延误 12 天，全走海运铁定迟到，全走空运运费高达 USD 18,000（超整单利润 3 倍）。",
+    "promptQuote": "If we miss the Nov 15 retail shelf deadline, the retailer will fine us USD 10,000 or cancel the entire PO!",
+    "question": "如何用最低成本的物流组合救活客户上架期、保住订单不取消？",
+    "options": [
+      {
+        "id": "A",
+        "label": "自掏腰包把全部 3,000 件改走空运，血亏 USD 18,000。",
+        "subtext": "过度赔付，其实商超首周根本卖不完 3,000 件"
+      },
+      {
+        "id": "B",
+        "label": "回复称机器故障属不可抗力，让客户自己承担商超 USD 10,000 罚款。",
+        "subtext": "机器故障绝非法律意义上的不可抗力，甩锅直接丢大客吃官司"
+      },
+      {
+        "id": "C",
+        "label": "立刻算清“首两周上架需求量”，提出「Split Shipment（空海分批救火方案）」：优先把第一批下线的 500 件（17%）由我方承担/分摊运费走加急空运确保 11 月 10 日前准时铺货上架，其余 2,500 件改走美森快船（Fast Boat）紧随补仓！",
+        "subtext": "用不到 20% 的空运成本保住 100% 上架期，教科书级危机止损！"
+      },
+      {
+        "id": "D",
+        "label": "放弃这单，把 30% 定金退给客户建议取消订单。",
+        "subtext": "定制货已生产一半退单双方血亏，且彻底毁掉商业信誉"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "面对硬上架日延误，全空运太贵、全海运必死——**「先空运首批 15%–20% 铺货保上架 + 余量走快船（如美森 CLX/以星快船）补仓」**是外贸危机公关最经典的救命神方案！",
+    "pitfall": "切忌把工厂设备故障、工人辞职或原材料短缺当成“Force Majeure（不可抗力）”去免责——法律上只有天灾、战争、政府禁令才算不可抗力！",
+    "modelResponse": "We take your Nov 15 shelf deadline very seriously and want to protect your rollout. Rather than delaying all 3,000 pcs, we propose a split rescue plan: we will prioritize 500 pcs off the line first and cover the air freight difference so they land by Nov 8 to fill your shelves on time, while the remaining 2,500 pcs ship via Matson fast sea service right behind to replenish stock smoothly."
+  },
+  {
+    "id": "tr-s3-12",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "交期延误与补救",
+    "title": "客户自己拖了 12 天才确认彩盒印刷稿，反过来指责你为何不能按原定日期交货",
+    "difficulty": "实战",
+    "background": "PI 约定交期为“定金及包装稿双确认后 25 天”。客户 5 月 1 日付定金，但彩盒稿反复修改拖到 5 月 13 日才签批，现在却发怒责怪你把原定 5 月 26 日的交期推到了 6 月 7 日。",
+    "promptQuote": "We paid the deposit on May 1! You promised 25 days—why are you delaying our shipment until June 7?!",
+    "question": "如何不卑不亢亮出时间线证据，既守住交期底线又不激化客户情绪？",
+    "options": [
+      {
+        "id": "A",
+        "label": "被客户一吼就心虚道歉背锅，答应强行压缩质检 13 天赶工交货。",
+        "subtext": "不仅替客户过错背黑锅，盲目赶工极易出重大质量事故"
+      },
+      {
+        "id": "B",
+        "label": "回信指责“全是你们自己拖了 12 天才给包装稿，怨不得我们！”。",
+        "subtext": "虽占理但语气像吵架，破坏长期合作关系"
+      },
+      {
+        "id": "C",
+        "label": "温和冷静列出客观时间轴（5/1 定金到账 → 5/13 最终确认彩盒稿，引述 PI 原条款），强调产品主体早已按时备好仅等彩盒印刷，同时主动展示善意：已加急催印刷厂把 6 月 7 日硬生生抢提前 4 天到 6 月 3 日！",
+        "subtext": "摆事实守条款（不背锅）+ 展示已尽力帮他抢回 4 天（给甜头）"
+      },
+      {
+        "id": "D",
+        "label": "要求客户必须付 USD 1,000 违约滞纳金否则不交货。",
+        "subtext": "过度升级矛盾，得不偿失"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "处理客户自身延误却反咬一口的黄金公式：**「温柔摆客观时间轴（不指责、只陈事实）+ 亮出我方提前做好的努力（主体已备好、已帮你抢回 4 天）」**！既不背黑锅，又让客户心生感激。",
+    "pitfall": "新手面对客户怒火最容易条件反射狂说 “Sorry it's our fault” 替对方拖延背锅，或者忍不住用 “You delayed it!” 怼客户——用被动语态 “since final artwork was approved on May 13” 最客观体面！",
+    "modelResponse": "I completely understand how tight your schedule is! Just to clarify the timeline per our PI terms (25 days from deposit AND artwork sign-off): we started producing the main units right after your May 1 deposit, and packaging printing could only kick off once the final artwork was approved on May 13. The good news is we've pushed our print shop to expedite, pulling completion forward from June 7 to June 3!"
+  },
+  {
+    "id": "tr-s3-13",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "交期延误与补救",
+    "title": "旺季 4 个 SKU 中有 1 个小众配色原料延迟 10 天，整柜要不要等它？",
+    "difficulty": "标准",
+    "background": "客户整单 4 个颜色共 1 个 40'HQ，其中占 85% 的黑/白/灰三个主销色已 100% 完工，仅占 15% 的定制绿色原料晚到 10 天。",
+    "promptQuote": "Factory update: Black/White/Grey (85% of order) are ready today; Custom Green (15%) needs 10 extra days.",
+    "question": "最专业、帮客户利益最大化的方案汇报是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "自作主张先把 3 个颜色装柜发走，绿色的干脆不告诉客户等以后再说。",
+        "subtext": "擅自少货出运严重违约，造成单证与实际装柜不符"
+      },
+      {
+        "id": "B",
+        "label": "死等绿色 10 天再一起发，不提前征询客户意见。",
+        "subtext": "白白耽误占 85% 销量的主推色错失旺季销售窗口"
+      },
+      {
+        "id": "C",
+        "label": "立刻同步进度并给客户清晰 A/B 二选一：①等 10 天凑齐 4 色满柜同发（省运费）；②若主销色急需补库，先发已完工的 85%（3 个主销色，剩余空间可补主销色凑满柜或发 20'GP），绿色 10 天后拼箱/并入下单出运。",
+        "subtext": "把决策主动权和运费/时效账算清交给买家，尽显顾问式服务"
+      },
+      {
+        "id": "D",
+        "label": "偷偷用黑色顶替绿色凑够总数发走。",
+        "subtext": "货不对板属于严重违约，面临全额拒付索赔"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "外贸大忌是「替客户做决定」或「只抛问题不给选项」！把“等 10 天省运费 vs 先发 85% 主销色保销售”两笔账算清楚摆给客户二选一，买家几乎立刻拍板且对你的专业度赞不绝口。",
+    "pitfall": "千万别未经书面确认就擅自 Partial Shipment（分批出运）或替色发货——尤其在 L/C 项下若注明 `Partial Shipment: Prohibited`，擅自分批直接导致银行拒付！",
+    "modelResponse": "Quick status update on PO #[No.]: your 3 core colors (Black/White/Grey, 85% of total qty) are 100% finished and ready, while Custom Green (15%) needs 10 more days for raw resin. Would you prefer to: (A) hold 10 days to ship all 4 colors together in one 40'HQ, or (B) ship the 3 ready colors immediately to keep your best-sellers in stock and send Green via LCL / next order?"
+  },
+  {
+    "id": "tr-s3-14",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "交期延误与补救",
+    "title": "装柜前 3 天质检发现 15% 外观不良，强行出货能赶上船期、返工则晚 5 天",
+    "difficulty": "高压",
+    "background": "内部 OQC 终检发现 15% 外壳喷漆有细微颗粒感。如果睁一只眼闭一只眼照发就能赶上周五船期；如果拦截返工重新喷漆，肯定赶不上本周船期，需顺延 5 天到下周三。",
+    "promptQuote": "QC Manager: 15% of housings have minor surface speckles. Reworking takes 5 days and misses Friday's vessel.",
+    "question": "资深外贸老手面对“赶船期 vs 保质量”的生死抉择，正确处理是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "心存侥幸照常装柜发走，祈祷客户开箱抽检不到那 15%。",
+        "subtext": "15% 不良率远超 AQL 2.5，必然爆雷引发巨额索赔和永久丢客"
+      },
+      {
+        "id": "B",
+        "label": "果断拦截返工保质量红线，立刻发邮件向客户透明汇报：我方内部质检主动拦截了 15% 漆面微瑕品并正在连夜返工，为确保 100% 完美交货需顺延 5 天改配下周三船期，并附合格品与返工对比照！",
+        "subtext": "把“延误 5 天”转化为“严苛品控替客户把关”的顶级加分项！"
+      },
+      {
+        "id": "C",
+        "label": "瞒着质量原因，撒谎说货代甩柜了所以推迟 5 天。",
+        "subtext": "失去展现严谨品控诚意的大好机会，且易被货代拆穿"
+      },
+      {
+        "id": "D",
+        "label": "把那 15% 不良品塞在集装箱最里面，好货放箱门口应付抽检。",
+        "subtext": "蓄意欺诈，一旦曝光行业名声扫地"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸界铁律：**「客户可以原谅你为了守住质量晚发 5 天，但绝不会原谅你为了赶船期发来一堆次品！」** 主动坦白“我们 OQC 替你把关拦截了瑕疵品返工”，反而极大提升客户对你品质体系的死忠度！",
+    "pitfall": "永远不要为了按时交货放行不合格品——跨国售后的赔款和商誉损失是改船费的 100 倍！",
+    "modelResponse": "Wanted to update you transparently before loading: during our strict internal OQC check, our team rejected 15% of housings for minor paint speckles. Rather than risking anything below your standard, we're reworking those units right now, which shifts our ETD by 5 days to next Wednesday. Quality always comes first—thank you for your understanding!"
+  },
+  {
+    "id": "tr-s3-15",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "交期延误与补救",
+    "title": "离春节放假只剩 10 天，客户突然甩来新单要求节前必须装船",
+    "difficulty": "实战",
+    "background": "1 月中旬国内工厂陆续停线放假、卡车运费翻倍且码头爆舱，老客户突然发来 1,500 件急单要求春节前一定开船。",
+    "promptQuote": "Can you rush 1,500 pcs and load before Chinese New Year next week? We're almost out of stock!",
+    "question": "如何既不乱拍胸脯埋雷，又最大限度帮老客度过断货危机？",
+    "options": [
+      {
+        "id": "A",
+        "label": "先满口答应“没问题一定赶得上”，收了定金到时候发不出去再说。",
+        "subtext": "节前停产停运已成定局，盲目承诺必导致客户假期彻底断货翻脸"
+      },
+      {
+        "id": "B",
+        "label": "冷冰冰回复 “Too late, factory is closed, wait until March.”。",
+        "subtext": "毫无解决方案，把老客逼去别家找现货"
+      },
+      {
+        "id": "C",
+        "label": "坦诚说明节前产线与码头截港已满、1,500 件全量赶节前不现实，立刻给出务实应急方案：①查仓库现有半成品/现货，节前先空运/快递发出 300 件顶住 2 月份销量；②剩余 1,200 件今日立刻锁料排在节后开工第 1 位优先发货！",
+        "subtext": "绝不画空饼 + 精准盘活现货空运渡难关 + 锁定节后头班排期"
+      },
+      {
+        "id": "D",
+        "label": "临时去市场买一批杂牌低质货贴标冒充发货。",
+        "subtext": "质量失控直接毁掉多年合作信任"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "节前接单黄金法则：**「绝不承诺做不到的交期（Under-promise, over-deliver）」**！盘点厂里现有通用现货先发一小批走空运替客户救急断货，大头锁死节后第一批开工，老客会感激你的诚实与担当。",
+    "pitfall": "春节前 2 周是外贸交期违约最高发期——除了工厂放假，还要算上上游包材厂、纸箱厂、拖车队早于主机厂 5–7 天停工的连锁反应！",
+    "modelResponse": "To be 100% honest with you, full production of 1,500 pcs before CNY cut-offs next week isn't realistic without risking quality. Here's how we can prevent a stockout: we have 300 finished neutral units in stock that we can air-ship before the break to bridge February, and we'll lock raw materials today so the remaining 1,200 pcs run first on our line right after CNY!"
+  },
+  {
+    "id": "tr-s3-16",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "交期延误与补救",
+    "title": "L/C 信用证订单预计晚交 6 天，将超过最迟装运期（Latest Shipment Date）",
+    "difficulty": "高压",
+    "background": "你手上一笔 USD 80,000 即期信用证规定最迟装运日为 6 月 15 日、有效期 6 月 30 日。目前预计最快 6 月 21 日才能开船。",
+    "promptQuote": "L/C Field 44C Latest Date of Shipment: June 15. Actual earliest vessel ETD: June 21.",
+    "question": "面对信用证铁定晚装，唯一合规保住银行收汇安全的做法是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让货代帮忙把提单装船日偷偷倒签（Anti-dated B/L）成 6 月 15 日蒙混交单。",
+        "subtext": "严重海事欺诈犯罪！一旦查船期记录穿帮，不仅银行拒付还面临巨额法律追责"
+      },
+      {
+        "id": "B",
+        "label": "提前至少 10 天联系客户坦诚说明原因，申请银行正式改证（L/C Amendment）同步顺延「最迟装运期（44C）」与「信用证有效期（31D）」，并主动承担因我方延误产生的改证银行费！",
+        "subtext": "合规改证 + 主动承担改证费展现担当，彻底消除不符点拒付风险"
+      },
+      {
+        "id": "C",
+        "label": "不管它，等 6 月 21 日开船后直接带着“晚装不符点”硬着头皮向银行交单。",
+        "subtext": "一旦产生晚装不符点，开证行自动解除无条件付款义务，彻底沦为看买家脸色"
+      },
+      {
+        "id": "D",
+        "label": "让客户发一封普通邮件说“我同意晚装 6 天”，然后不办银行改证直接交单。",
+        "subtext": "银行只认 SWIFT 正式改证函，不认买卖双方私下邮件！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "信用证晚装绝对严禁倒签提单（Anti-dated B/L）！唯一正道是在超期前向买方申请正式 SWIFT 改证（**注意：顺延 44C 装运期时务必同步检查 31D 有效期是否足够预留 15–21 天交单期！**），且因卖方原因晚装主动承担约 USD 80–150 改证费最显职业操守。",
+    "pitfall": "改证新手常见致命遗漏：只改了最迟装运日（44C）却忘了同步顺延信用证有效期（31D），结果船开了还没来得及备齐单据信用证就过期作废了！",
+    "modelResponse": "Due to a brief production bottleneck, our earliest ETD for PO #[No.] has shifted to June 21. To keep our L/C presentation 100% clean, could you kindly arrange an L/C amendment extending Field 44C (Latest Shipment Date) to June 25 and Field 31D (Expiry Date) to July 15? We will gladly cover the amendment banking fee on our side."
+  },
+  {
+    "id": "tr-s3-17",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "交期延误与补救",
+    "title": "货物已按时进港放行，却遇船公司临时跳港/停航（Blank Sailing）顺延 5 天",
+    "difficulty": "标准",
+    "background": "你司完全按期完工并在截关前将柜子送进码头完成海关放行，但船公司突发通知因港口拥堵本航次跳港，集装箱被自动改配 5 天后的下一班船。",
+    "promptQuote": "Carrier Notice: Original vessel MV OCEAN STAR omitted port (Blank Sailing). Container shifted to next sailing ETD +5 days.",
+    "question": "如何把这则外部延误通知写得专业清晰，避免客户把锅扣到你工厂头上？",
+    "options": [
+      {
+        "id": "A",
+        "label": "连说十遍对不起都是我司的错，顺便承诺赔客户 USD 500 弥补。",
+        "subtext": "工厂完全履约却无端替船司揽责赔钱，逻辑混乱"
+      },
+      {
+        "id": "B",
+        "label": "附上「装柜放行证明 + 船司官方停航通知（Carrier Notice）」，清晰说明我司货物早已按时进港放行、此系船司全局跳港，并同步更新新船名/新 ETD/新 ETA 及持续追踪承诺。",
+        "subtext": "有图有官方通告 + 清晰船期更新，买家完全理解且认可你的透明度"
+      },
+      {
+        "id": "C",
+        "label": "觉得不关工厂的事，干脆不通知客户，等他自己查船期发现。",
+        "subtext": "缺乏服务主动性，客户发现晚了 5 天照样暴怒"
+      },
+      {
+        "id": "D",
+        "label": "骂船公司垃圾，说自己也没办法，让客户自己打电话找船司吵。",
+        "subtext": "极度不专业，CIF 条款下协调承运人是卖方分内职责"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "遇到船司停航（Blank Sailing）或中转拥堵时，**附上船司官方通知截图 + 已按时进港放行记录 + 新船名与修订 ETA**，既能客观证明工厂 100% 准时履约，又能让买家立刻调整目的港仓库接货计划！",
+    "pitfall": "在邮件里切忌空口说“船晚了”，外贸买家见多了拿“船期延误”掩盖工厂没做完货的借口——附上官方 Carrier Notice 和集装箱进港照片才最具说服力！",
+    "modelResponse": "Quick shipping update on PO #[No.]: our factory completed and gated your container into the port on schedule (gate-in receipt attached). However, the carrier just announced a blank sailing on MV OCEAN STAR due to port congestion (official notice attached). Your container is confirmed on the next sailing MV OCEAN WAVE (Revised ETD May 15 / ETA June 8). We'll monitor it closely and keep you posted."
+  },
+  {
+    "id": "tr-s3-18",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "交期延误与补救",
+    "title": "因我方原因交期延误 8 天，老客户气愤要求直接扣除货款 5% 作违约金",
+    "difficulty": "高压",
+    "background": "原合同未约定延迟违约金条款，但确系我方内部排产失误导致延误 8 天，客户要求在 70% 尾款里直接扣掉 USD 2,500（5%）。",
+    "promptQuote": "Your 8-day delay messed up our warehouse plan—we are deducting 5% (USD 2,500) from the balance payment!",
+    "question": "如何先诚恳安抚情绪，再用更有智慧的商业补偿替代硬扣 5% 现金？",
+    "options": [
+      {
+        "id": "A",
+        "label": "死咬合同没写违约金条款，威胁“少付一分钱我就不给你电放提单！”。",
+        "subtext": "彻底撕破脸，即便收完这票钱也永久失去老客户"
+      },
+      {
+        "id": "B",
+        "label": "二话不说直接答应在尾款里扣掉 $2,500，本单净利润直接腰斩。",
+        "subtext": "开了一个“延误就随便大额扣款”的极坏先例"
+      },
+      {
+        "id": "C",
+        "label": "先诚恳致歉承认本次延误造成不便，不与客户争吵合同条文；坦诚告知 5% 远超单票薄利，提出更有建设性的补偿方案：「本票全额结清 + 我司赠送 2% FOC 备品（或下批返单给予 2% Credit Note 折让 + 升级快船追回时效）」！",
+        "subtext": "态度诚恳软化对抗 + 用低成本备品/下单折让既给足面子又锁住下一次返单！"
+      },
+      {
+        "id": "D",
+        "label": "装作没看见扣款要求，继续发原金额尾款发票催款。",
+        "subtext": "逃避问题只会激怒对方拒付全部尾款"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "危机协商核心原则：**「用对我方成本低、对客户感知价值高的东西做补偿！」** 扣 $2,500 现金是你真金白银净利全没；但送 2% 成品备品（你的边际出厂成本远低于客户零售价值）或下票 2% Credit Note，不仅保住现金流还直接锁住了下一票返单！",
+    "pitfall": "处理商业补偿时，尽量避免在本票尾款直接大幅现金折扣，优先争取 `FOC goods` 或 `Credit Note on next PO`！",
+    "modelResponse": "You have every right to be frustrated about the 8-day delay, and I sincerely apologize for disrupting your receiving schedule. Because a 5% cash deduction wipes out our manufacturing margin on this batch, could we make it right by including 2% FOC units on this shipment plus a USD 800 Credit Note applied to your next PO—and prioritizing a faster vessel to recover transit time?"
+  },
+  {
+    "id": "tr-s3-19",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "售后破损与品质纠纷",
+    "title": "客户发来怒气冲冲的邮件称“这批货质量太差要全额退款”，但没附任何照片和数量",
+    "difficulty": "高压",
+    "background": "刚到港 5 天，客户发来一封全是感叹号的投诉邮件，宣称“A lot of units are defective”要求立刻退全款，却只字未提具体坏了几个、怎么坏的。",
+    "promptQuote": "This batch is terrible! Many units are defective. Refund our USD 25,000 immediately or we're done!",
+    "question": "老外贸处理质量客诉的第一步「稳情绪 + 索证据」标准打法是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "被吓懵，立刻回信承认“对不起全是工厂质量问题，马上给您退一半钱”。",
+        "subtext": "未经取证核实盲目认责赔钱，极可能遇到借机敲诈或其实只坏了 3 个！"
+      },
+      {
+        "id": "B",
+        "label": "直接回怼“我们出厂前 100% 全检过不可能坏，你肯定在骗赔偿！”。",
+        "subtext": "火上浇油，把原本可化解的小瑕疵彻底升级成翻脸纠纷"
+      },
+      {
+        "id": "C",
+        "label": "先快速共情降温（表明高度重视且对核实属我方责任的问题定会负责到底），紧接着礼貌引导提供 3 项关键证据：①具体不良数量与批号；②外箱及不良品高清照片/短视频；③具体故障表现——以便 24 小时内由 QC 工程团队出具精准补救方案！",
+        "subtext": "情绪先安抚、事实靠证据、行动有时限（24h），专业控场教科书"
+      },
+      {
+        "id": "D",
+        "label": "故意冷处理晾着客户 5 天，等他自己消气。",
+        "subtext": "售后慢回复最毁信任，客户立刻在社媒/平台发差评纠纷"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "处理客诉铁律：**「情绪先行，证据跟进，切忌在未核实事实前书面认责！」** 要求客户发「外箱照 + 不良品全景及特写视频 + 具体数量」，既能区分运输摔损还是产线不良，又能防止漫天要价！",
+    "pitfall": "新手面对客诉最易慌乱说出 “Sorry for our bad quality”——这句话会被客户截屏当作你已认全责的铁证！正确表达是 “Sorry to hear about the issue—we take this seriously and want to investigate right away.”",
+    "modelResponse": "I'm truly sorry to hear you're running into issues with this batch—we take quality seriously and will stand behind any verified manufacturing defect. To get our QC engineers onto a fast solution within 24 hours, could you kindly share: (1) the exact defective count, (2) clear photos/short videos showing the issue, and (3) photos of the outer cartons and batch labels?"
+  },
+  {
+    "id": "tr-s3-20",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "售后破损与品质纠纷",
+    "title": "客户抱怨大货比他电脑屏幕上的效果图浅（色差争议），但实测与封样完全一致",
+    "difficulty": "实战",
+    "background": "客户开箱抱怨“这批蓝绿色比我 MacBook 屏幕上浅了一点”，你立刻调出封存的签字 Golden Sample 与潘通色卡对比，肉眼和色差仪均在正常公差内。",
+    "promptQuote": "The color looks lighter than the digital mockup on my screen! We want a 20% discount!",
+    "question": "如何有理有据用封样和色卡打消无理砍价，同时优雅维护客情？",
+    "options": [
+      {
+        "id": "A",
+        "label": "怕惹客户不高兴，直接妥协给 15% 折扣了事。",
+        "subtext": "一旦为莫须有的“屏幕色差”赔钱，以后每单客户都会找茬砍价"
+      },
+      {
+        "id": "B",
+        "label": "在自然光下把「签字封样（Golden Sample）+ 大货留底样 + 潘通色卡（Pantone）」三者并排拍高清对比图及短视频发给客户，温和科普 RGB 电子屏发光与实物油墨/注塑的视觉差异，确认本批完全符合其签批标准；同时贴心表示下批若想更深一档，可免费帮他打深一号 Pantone 新样！",
+        "subtext": "三物同框铁证守底线（不赔冤枉钱）+ 给出下批免费调色方案（保客情）"
+      },
+      {
+        "id": "C",
+        "label": "回复称“你的电脑屏幕坏了色准不行，关我什么事”。",
+        "subtext": "语气傲慢，把客户彻底推远"
+      },
+      {
+        "id": "D",
+        "label": "答应把全部 2,000 件退回中国重新喷漆。",
+        "subtext": "来回运费关税和返工成本远超货值，毫无商业理性"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "这就是为什么我们在 Stage 1 反复强调 **Golden Sample（双方签字封样）+ Pantone 色号** 是保命神器！自然光下三物同框实拍视频一发，任何有理性的买家都会瞬间心服口服。",
+    "pitfall": "切忌在暖黄色工厂灯光下拍对比照（会严重偏黄越描越黑）！务必在标准 D65 对色灯箱或自然日光下把封样、大货、色卡摆一起拍！",
+    "modelResponse": "Thank you for flagging this! We immediately pulled our signed Golden Sample and production retain sample under natural daylight alongside Pantone [Code] (comparison photo & video attached)—they match closely within standard tolerance. Because backlit RGB screens often appear slightly deeper than physical finishes, we followed your approved PPS closely. For your next order, we'd be happy to sample one shade darker on the Pantone chart at no extra charge!"
+  },
+  {
+    "id": "tr-s3-21",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "售后破损与品质纠纷",
+    "title": "CIF 条款货物到港发现外箱被压扁浸湿导致 8% 破损，客户找你全额索赔",
+    "difficulty": "实战",
+    "background": "你司以 CIF Hamburg 出口并按 110% 投保了海运险。客户发来照片显示外箱明显被集装箱顶漏水浸透且遭叉车压烂。",
+    "promptQuote": "8% of cartons arrived soaked and crushed! Since we bought CIF, please compensate us USD 4,200.",
+    "question": "如何清晰划清“海运途中风险归保险”的权责，又让客户感受到你的专业支持？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得既然卖的是 CIF 就该卖方兜底，立刻赔给客户 USD 4,200。",
+        "subtext": "不懂 Incoterms CIF 风险装船转移原则，白赔冤枉钱"
+      },
+      {
+        "id": "B",
+        "label": "冷冰冰回一句 “Per CIF terms, risk passed on board—not our problem.”。",
+        "subtext": "法理虽对但态度冰冷，客户立刻换供应商"
+      },
+      {
+        "id": "C",
+        "label": "先共情致歉并附上「起运港完好装柜四连拍」证明出厂包装完好，礼貌说明 per Incoterms 2020 CIF 装船后运输货损由我们已投保的 110% 海运险承保；立刻帮客户整理好理赔文件包（保单、CI/PL、装柜照）并提醒其 3 天内联系目的港保险公估行报案索赔！",
+        "subtext": "用装柜照自证清白 + 厘清 CIF 保险路径 + 贴心协助快速拿到 110% 理赔款！"
+      },
+      {
+        "id": "D",
+        "label": "让客户把水泡坏的箱子赶紧扔掉再说。",
+        "subtext": "毁灭理赔物证，保险公司直接拒赔！"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "CIF 遇海运水渍/压损时，客户能拿到 **110% 货值的保险理赔**（比你自己赔给他还划算）！所以你绝不是在推卸责任，而是在**帮客户走通 110% 保单理赔通道**——同时装柜完好照彻底洗清工厂包装嫌疑！",
+    "pitfall": "若未留存装柜完好照片，客户和保险公司可能会反咬一口说“出厂前纸箱就已经受潮软塌（Inherent Vice/包装不足）”从而拒赔！",
+    "modelResponse": "We're very sorry to see the water and crushing damage! Our origin loading photos (attached) confirm all cartons were dry and intact when sealed on board. Under Incoterms 2020 CIF terms, transit damage is covered by the 110% marine insurance policy we arranged for you. Please keep the damaged cartons intact and notify the destination insurance surveyor listed on the policy immediately—we're ready with all origin docs to help expedite your claim."
+  },
+  {
+    "id": "tr-s3-22",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "售后破损与品质纠纷",
+    "title": "核实确属我方产线焊接不良导致 4% 功能故障（超过 1% FOC 备品），如何善后？",
+    "difficulty": "实战",
+    "background": "客户发来清晰视频与序列号清单，经工厂工程部复测确认：本批 2,000 件中有 80 件（4%）因新员工焊点虚焊无法开机，扣除已赠送的 20 件 FOC 备品，净差 60 件。",
+    "promptQuote": "We verified 80 dead units (4%)—even after using your 20 FOC spares, we are short 60 sellable units.",
+    "question": "确认属实我方品质失误后，最能“化危机为死忠老客”的黄金善后方案是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "死赖账说是客户自己仓库摔坏或电压插错烧坏的。",
+        "subtext": "铁证如山还推诿，瞬间彻底失去客户"
+      },
+      {
+        "id": "B",
+        "label": "迅速大方担责并给出「两步闭环」：①针对净差 60 件，给出 2 个诚意选项（立刻免费补发 60 件随下柜或紧急空运补齐 / 开具等值 Credit Note 抵扣下批货款）；②同步附上一份简短的「8D 根本原因与纠正预防报告（CAPA）」，说明已增加全检老化测试工位杜绝复发！",
+        "subtext": "净额精准赔付（先扣已给 FOC 备品）+ 专业 CAPA 整改报告，老客反更信任你！"
+      },
+      {
+        "id": "C",
+        "label": "直接把整批 2,000 件全额退款给客户。",
+        "subtext": "过度赔偿！明明 1,920 件完好可售，只需负责净不良的 60 件即可"
+      },
+      {
+        "id": "D",
+        "label": "只口头道歉说“下次注意”，一分钱也不补。",
+        "subtext": "违背商业信用与 12 个月质保承诺"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "专业欧美大买家不怕供应商偶尔出 4% 工艺小失误，他们看重的是：**①你是否敢于担当不扯皮；②你是否拿出真整改措施（CAPA — Corrective & Preventive Action）保证下一批绝不再犯！** 并且巧妙提醒已含 20 件 FOC，精准只补净差 60 件！",
+    "pitfall": "很多新手算赔付忘记扣除出货时已经免费送过的 `1% FOC spares`（20 件），白白多赔了 25% 成本！",
+    "modelResponse": "Thank you for the clear videos—our engineering team confirmed a soldering defect on that specific sub-batch, and we take full responsibility. Accounting for the 20 FOC spares already included, we will make good on the net 60 units via your choice of: (1) free replacement units shipped with your next order (or air-shipped if urgent), or (2) a full Credit Note of USD [Amount]. Attached is our brief CAPA report detailing the added 100% burn-in test so this won't happen again."
+  },
+  {
+    "id": "tr-s3-23",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "售后破损与品质纠纷",
+    "title": "客户要求把 150 件不良品空运退回中国工厂维修，并让我方承担往返运费与关税",
+    "difficulty": "实战",
+    "background": "单价 USD 12 的 150 件不良品总货值仅 USD 1,800，但客户坚持要走 DHL 退回中国维修再寄回去——往返国际快递+中国进口退运清关关税高达 USD 2,600（远超货值！）。",
+    "promptQuote": "Please issue an RMA and DHL return label so we can ship all 150 faulty units back to China for repair.",
+    "question": "如何帮客户算清这笔荒唐的运费账，优雅劝停退货并用更低成本解决？",
+    "options": [
+      {
+        "id": "A",
+        "label": "听客户的话立刻安排 DHL 退回中国工厂，白花 $2,600 退运清关费。",
+        "subtext": "退运运费比买新货还贵，且中国海关进境维修退运手续极慢极易卡关"
+      },
+      {
+        "id": "B",
+        "label": "透明算账并给高性价比替代方案：说明跨国退运运费与清关费高达 $2,600（远超货值 $1,800）且耗时 1 个月；提议客户**无需退回**（本地环保销毁或剪线拍照确认即可），我司直接免费补发 150 件全新成品或开具全额 Credit Note！",
+        "subtext": "剪线销毁拍照（Destruction Proof）免退货 + 省下天价退运费，双方双赢！"
+      },
+      {
+        "id": "C",
+        "label": "要求客户必须先把货自费寄回中国检验，否则一分不赔。",
+        "subtext": "逼客户掏比货值还贵的运费，直接激怒客户走纠纷"
+      },
+      {
+        "id": "D",
+        "label": "让客户把货寄给你在美国的亲戚家里修。",
+        "subtext": "业余不规范，无法保障维修品质"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸界处理中低货值跨境不良品的标准做法就是 **Field Destruction + Photo Proof（当地剪线/砸毁拍照留证免退运）**！既省去比货还贵的往返国际运费和中国退运清关噩梦，又防止个别不良买家假报损坏后继续拿去售卖！",
+    "pitfall": "绝对不要盲目答应跨境退运回中国！中国海关对退运货物监管极严，手续不全极易当普通进口征收高额关税甚至退不进来！",
+    "modelResponse": "To save both of us costly return freight and customs delays (round-trip shipping and China import clearance would exceed the USD 1,800 product value), there is no need to ship the 150 units back! Simply share a quick photo showing the power cords cut / units rendered unsellable for our QC archive, and we'll immediately issue 150 brand-new replacements or a full Credit Note."
+  },
+  {
+    "id": "tr-s3-24",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "售后破损与品质纠纷",
+    "title": "货物出运 11 个月后客户反馈一批户外塑胶件发脆老化，要求全部免费换新",
+    "difficulty": "高压",
+    "background": "合同质保期 12 个月，产品原规格定位为室内使用（Standard Indoor ABS），但客户拿去热带户外长期暴晒 11 个月后要求按质保免费全换。",
+    "promptQuote": "Your plastic units turned brittle after 11 months—still within the 12-month warranty! Replace all 1,000 pcs free!",
+    "question": "面对“超出设计使用场景（误用）”的质保索赔，如何专业划清界限又保住客户？",
+    "options": [
+      {
+        "id": "A",
+        "label": "看还在 12 个月内就认栽全赔 1,000 件新品。",
+        "subtext": "客户违规用于户外暴晒导致的损耗由卖方全兜底，血亏且纵容滥用"
+      },
+      {
+        "id": "B",
+        "label": "礼貌调出当初签批的「规格书与说明书（Indoor Use Only, Standard ABS without UV-stabilizer）」，客观说明标准 ABS 长期户外暴晒会产生紫外线降解、不在正常室内质保范围内；同时展现合作诚意：愿以**成本价（或 15% 友情补贴）**提供升级版抗 UV 户外专料（UV-stabilized ASA/PC）帮其彻底解决户外痛点！",
+        "subtext": "依据规格书免责不背锅 + 借机升级高毛利抗 UV 户外新单！"
+      },
+      {
+        "id": "C",
+        "label": "直接冷回复 “Out of warranty due to misuse, claim rejected.”。",
+        "subtext": "虽然合法但彻底断送了把客户升级为户外抗 UV 长期大单的机会"
+      },
+      {
+        "id": "D",
+        "label": "推脱说质保期从出厂日算早就过 12 个月了。",
+        "subtext": "耍文字游戏激怒客户，反而引发法律争执"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "这就是 Spec Sheet 写明使用场景的威力！既礼貌援引原规格书守住不白赔底线，又顺势推出「抗 UV 户外升级版 + 友情成本补贴」，直接把一次赔钱客诉转化成了下一波高附加值新订单！",
+    "pitfall": "在销售合同与产品说明书中，务必注明质保不包含「misuse, improper storage, unauthorized modification, or exposure outside specified operating conditions」！",
+    "modelResponse": "Thanks for sharing the photos—it looks like UV degradation from prolonged outdoor sun exposure. Checking our signed Spec Sheet, this model uses standard indoor ABS (without UV stabilizers), so outdoor exposure falls outside normal indoor warranty coverage. That said, we'd love to help you solve this permanently: we can offer an upgraded UV-stabilized ASA outdoor version and extend a 15% goodwill discount on your replacement batch."
+  },
+  {
+    "id": "tr-s3-25",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "售后破损与品质纠纷",
+    "title": "客户拆柜清点后声称少了 15 箱（Shortage），要求你扣款赔偿",
+    "difficulty": "实战",
+    "background": "提单与箱单均写 420 箱，客户海外仓拆柜邮件声称只清点到 405 箱，质疑你工厂少装了 15 箱。",
+    "promptQuote": "Our warehouse counted only 405 cartons instead of 420! You short-shipped 15 cartons—please credit USD 2,100!",
+    "question": "如何调用装柜证据链有理有据排查真相（厂内漏装 vs 途中被盗 vs 海外仓点错）？",
+    "options": [
+      {
+        "id": "A",
+        "label": "听客户说少了 15 箱就直接认错赔 USD 2,100。",
+        "subtext": "海外仓混垛漏点或目的港拆柜被盗屡见不鲜，不核实直接赔冤枉死"
+      },
+      {
+        "id": "B",
+        "label": "立刻调出四重铁证发给客户共同排查：①装柜点货单及「满柜+封条号照片」；②码头地磅称重 VGM 数据（对比 420 箱 vs 405 箱差 270 kg 一称便知！）；③请客户核实提柜时原封条号是否完好无损（是否被换过海关查验封条）；④请其仓库按箱号（C/NO. 1–420）复盘缺失的是哪几个连续箱号！",
+        "subtext": "VGM 称重 + 封条号 + 箱号追溯三管齐下，真相 10 分钟水落石出！"
+      },
+      {
+        "id": "C",
+        "label": "一口咬定是客户仓库工人偷了 15 箱，拒绝沟通。",
+        "subtext": "直接指控客户偷窃极其冒犯，瞬间翻脸"
+      },
+      {
+        "id": "D",
+        "label": "说我们当时装柜也没拍照也没点清，要不各担一半吧。",
+        "subtext": "暴露管理极其混乱，且若真没少装白赔一半"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "处理少货纠纷（Shortage Claim）的终极法宝：**VGM 码头过磅净重** + **集装箱封条号（Seal No.）** + **逐箱编号（C/NO. 1–420）**！如果码头过磅重量严丝合缝匹配 420 箱且出厂封条完好，要么是海外仓漏点数，要么是途中被换封条盗窃（走海运险理赔），绝不是工厂少装！",
+    "pitfall": "装柜时一定要求仓库把外箱编号（C/NO.）刷清晰、拍清满柜尾排和封条高清号，并留存码头 VGM 过磅单——这三张图每次关键时刻都能救回几千美金！",
+    "modelResponse": "We're looking into this right away! Attached are our loading tally sheet, full-container & intact seal photo (Seal #[No.]), and official port VGM weighbridge ticket matching the exact 420-carton gross weight (8,400 kg). Could your warehouse team check if the original seal was intact upon arrival and let us know which carton numbers (out of C/NO. 1–420) are missing? That will quickly pinpoint whether it's a receiving recount or a transit pilferage claim."
+  },
+  {
+    "id": "tr-s3-26",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "售后破损与品质纠纷",
+    "title": "货到欧洲后发现说明书印错了一个按键说明，客户焦急要下架返工",
+    "difficulty": "实战",
+    "background": "2,000 台小家电产品本身 100% 正常，但随箱说明书里把“长按 3 秒开机”错印成了“短按 1 秒”，客户刚准备上架销售急得跳脚。",
+    "promptQuote": "The manual says 'press 1 second' instead of 'hold 3 seconds'! Customers will think units are broken—how do we fix 2,000 boxes?!",
+    "question": "如何用最小成本、最快速度帮客户化解“纸质说明书勘误”危机？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让客户把 2,000 台机器全退回中国拆箱换说明书。",
+        "subtext": "成本高出天际且完全错过销售期"
+      },
+      {
+        "id": "B",
+        "label": "立刻启动「极速三步急救」：①当天重印 2,000 张新版精简操作贴纸/单页勘误卡（Quick Start Errata Card），由我方自费走 DHL 3 天空运直达客户仓库（成本不到 $200！）；②同步提供高清多语种 PDF 电子说明书及视频链接供其直接放上商品详情页；③合理补贴客户仓库极简贴标人工费。",
+        "subtext": "花小钱（<$300）3 天极速解燃眉之急，客户感动到拍案叫绝！"
+      },
+      {
+        "id": "C",
+        "label": "回复称“这种小错不影响使用，欧洲人自己多按几下就会了”。",
+        "subtext": "敷衍了事，导致客户亚马逊差评爆棚直接退货索赔"
+      },
+      {
+        "id": "D",
+        "label": "只发一份 Word 文档让客户自己花高价在欧洲本地打印店印 2,000 本。",
+        "subtext": "欧洲本地印刷极贵且没主动承担我方失误成本"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "遇到说明书/贴纸/小配件遗漏或印错时，**「国内 24 小时极速印刷补件 + 3 天 DHL 空运直达 + 线上高清视频/PDF 辅助」**是最省钱（几百美金解决几万美金的货！）且响应最快的神级补救！",
+    "pitfall": "切忌因小失大！不解决“按 1 秒不开机”的误导，终端买家会以为买到坏货疯狂退货给 1 星差评，最后索赔金额是补印快递费的 50 倍！",
+    "modelResponse": "So sorry about this printing oversight—we'll fix it fast so your launch stays on track! We are printing 2,000 corrected Quick-Start insert cards today and will DHL-express them at our cost (arriving in 3 days). Meanwhile, attached is a clean PDF manual and 15-second setup video you can post on your listing right away, and we're happy to cover a reasonable local slip-in handling credit."
+  },
+  {
+    "id": "tr-s3-27",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "售后破损与品质纠纷",
+    "title": "核定售后赔偿 USD 1,200，客户拒绝 Credit Note 折让、坚持要求立刻电汇退现",
+    "difficulty": "实战",
+    "background": "确认需赔偿客户 USD 1,200。你想开 Credit Note 在下批订单抵扣，但客户财务坚持要你本周立刻电汇退现金，且目前客户暂无明确返单日期。",
+    "promptQuote": "We don't want a Credit Note for future orders—please wire USD 1,200 cash back to our bank account this week.",
+    "question": "如何聪明权衡“保现金流 + 锁返单 + 不伤诚信”，给出最稳妥的谈判方案？",
+    "options": [
+      {
+        "id": "A",
+        "label": "强硬拒绝退现，称“公司只给 Credit Note，你不下新单就没赔偿！”。",
+        "subtext": "吃相难看，彻底逼走老客户并可能招致法律/平台投诉"
+      },
+      {
+        "id": "B",
+        "label": "「加码激励诱选 Credit Note + 守住兜底承诺」：诚恳表示若客户急需现金我方尊重并可配合走跨境退汇（但双方需白白损耗银行手续费且审批耗时）；同时抛出超级诱饵——如果接受 Credit Note 用于下笔订单，我司额外加赠 15% 诚意加成（即 USD 1,200 升级为 USD 1,380 抵扣额）！若客户仍坚持退现则爽快按流程履约退汇，守住格局。",
+        "subtext": "既给足诚意激励锁住返单，又不耍赖守住商业底线"
+      },
+      {
+        "id": "C",
+        "label": "满口答应退现，然后故意拖延 3 个月不打款想把对方耗走。",
+        "subtext": "失信毁掉公司商誉，极其恶劣"
+      },
+      {
+        "id": "D",
+        "label": "让客户直接找保险公司要钱，彻底甩手不管。",
+        "subtext": "若系我方制造责任保险公司本就不赔，纯粹推诿"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸老手处理退现 vs Credit Note 的神级转化术：**「退现 $1,200（扣电汇费） vs 选 Credit Note 直接升级成 $1,380 抵扣额度」**！只要客户还有意继续合作，80% 会愉快选择多赚 $180 的 Credit Note；即便客户因关停业务真要退现，你爽快履约也赢得了口碑！",
+    "pitfall": "绝对不要拿“不下新单就不赔钱”绑架客户——合法合规的赔付责任不能强行附带再消费条件，只能靠**额外让利激励**去引导客户主动选 Credit Note！",
+    "modelResponse": "We completely respect your preference and stand behind the USD 1,200 settlement either way. Because cross-border refunds incur bank fees and FX deductions, if you'd like to apply it as a Credit Note toward your next PO, we're happy to bump it up by 15% to USD 1,380 as a goodwill gesture. Otherwise, just send your bank details and we'll process the USD 1,200 wire promptly!"
+  },
+  {
+    "id": "tr-s3-28",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "已读不回失联破冰",
+    "title": "发出首份详细报价单 3 天后毫无音讯，第一次跟进该怎么写才不像烦人推销？",
+    "difficulty": "标准",
+    "background": "周一你精心发了带阶梯价的正式报价单，邮件追踪显示客户周二打开看了 2 次，但到周四仍未回复。",
+    "promptQuote": "Email tracker shows: Opened twice on Tuesday, 0 replies by Thursday.",
+    "question": "以下哪条第 1 次跟进邮件最容易让买家立刻开口回复？",
+    "options": [
+      {
+        "id": "A",
+        "label": "只发一句 “Dear Sir, did you receive my quotation? Any update? Waiting for your reply.”。",
+        "subtext": "毫无新价值的催命句，买家看一眼就划过删除"
+      },
+      {
+        "id": "B",
+        "label": "拆穿对方并质问 “I saw you opened my email twice on Tuesday, why didn't you reply to me?”。",
+        "subtext": "极其冒犯隐私，瞬间让买家反感拉黑！"
+      },
+      {
+        "id": "C",
+        "label": "在原邮件线程直接轻快补一条「有价值的小补充」（如附上一张实拍细节图或 15 秒实测视频，或主动补充装柜方数/样品现货状态），结尾用低压力二选一问句：“Is the pricing close to your budget, or would you like to look at an alternative spec?”",
+        "subtext": "提供新价值 + 低压力精准二选一，大幅拉升回复率"
+      },
+      {
+        "id": "D",
+        "label": "立刻主动降价 10% 重新发一份更低报价单过去。",
+        "subtext": "对方还没嫌贵你就自砍 10%，显得极不专业且白亏利润"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "外贸跟进铁律：**每一封跟进邮件都必须带一点新信息/新价值（Value-add Follow-up）**！并且绝不要揭穿你装了邮件追踪器看到对方已读！给一个容易回答的二选一，买家 10 秒就能回复你真实卡点。",
+    "pitfall": "绝对禁止写 “Any update?” 和 “I saw you read my email”! 前者零价值，后者像跟踪狂。",
+    "modelResponse": "Hi [Name], just circling back on our [Product] quote from Monday. I also attached a quick 15-second video showing the finish and quiet motor test so you can see it in action. Is our FOB rate close to your target range, or would you like me to tweak the packaging/spec to hit a tighter budget?"
+  },
+  {
+    "id": "tr-s3-29",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "已读不回失联破冰",
+    "title": "报价后第 10 天仍沉默：如何借“外部市场动态”自然创造紧迫感破冰？",
+    "difficulty": "标准",
+    "background": "第 3 天跟进仍未回，现在到了第 10 天，正好报价 15 天有效期快到，且近期海运费/原料小幅抬头。",
+    "promptQuote": "Day 10 after quotation: Still silent, quote validity expires in 5 days.",
+    "question": "如何借势写出专业、像行业顾问而非推销员的第 2 轮破冰信？",
+    "options": [
+      {
+        "id": "A",
+        "label": "威吓客户 “If you don't order by Friday, price will jump 20% and we won't accept your order!”。",
+        "subtext": "虚假恐吓语气生硬，立刻引起反感"
+      },
+      {
+        "id": "B",
+        "label": "分享一句真实客观的行业风向（如 6 月海运 GRI 调价或铝材/汇率走势 + 报价周五到期），主动提议“即便暂不下单，只要本周内反馈意向，我可以帮你申请延长旧价锁定 2 周或先留 2 个样品”！",
+        "subtext": "用行业情报做饵 + 替客户争取锁价福利，顾问感十足"
+      },
+      {
+        "id": "C",
+        "label": "把 10 天前的报价邮件原封不动再转发一遍，标题写 “PLS REPLY URGENT!!!”。",
+        "subtext": "垃圾感拉满，大概率直接被标为 Spam"
+      },
+      {
+        "id": "D",
+        "label": "觉得没戏了直接把客户从跟进表里彻底删除。",
+        "subtext": "外贸 70% 的订单成交在第 4–7 次有效跟进，第 10 天放弃太早！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "买家不回复往往不是讨厌你，而是**项目优先级排在后面或正在内部走审批**。你主动发一句真实的“行业成本/船期提醒 + 帮他申请延长锁价”，既不施压又帮他记住你的专业靠谱！",
+    "pitfall": "不要天天发邮件轰炸！报价后黄金跟进节奏是：**第 3 天 → 第 10 天 → 第 21 天 → 第 35 天**，每次换不同切入角度。",
+    "modelResponse": "Hi [Name], quick market heads-up: resin costs and ocean freight rates to [Region] have edged up slightly this week, and our quote from May 2 expires Friday. Even if your timeline is still a few weeks out, let me know if this project is still active—I'd be glad to extend our original pricing for you until month-end."
+  },
+  {
+    "id": "tr-s3-30",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "已读不回失联破冰",
+    "title": "报价后第 3 周彻底沉默：怎样“换角度投喂新方案”重新激活对话？",
+    "difficulty": "实战",
+    "background": "前两次跟进都没回音，猜测可能是首推款价格偏高、款式不够契合或 MOQ 卡住了对方。",
+    "promptQuote": "Day 21 after quotation: Zero replies after two follow-ups.",
+    "question": "第 3 次跟进如何彻底跳出“催原报价”，用新饵料钓出回复？",
+    "options": [
+      {
+        "id": "A",
+        "label": "继续发 “Hello, are you still interested in our quotation from last month?”。",
+        "subtext": "重复同一套话术，大概率继续石沉大海"
+      },
+      {
+        "id": "B",
+        "label": "换一个全新的切入点：分享一款**刚出的同品类爆款/更低起订量经济版方案**（带 1 张压缩实拍图 + 清晰对比价），轻描淡写问 “In case the original model wasn't the exact fit, we just launched a leaner version at USD [Lower Price] / MOQ 200—worth a peek?”",
+        "subtext": "换新钩子（新款/低 MOQ/更低门槛），往往精准戳中对方未说出口的顾虑！"
+      },
+      {
+        "id": "C",
+        "label": "发邮件抱怨 “I spent a lot of time preparing this quote, at least tell me yes or no.”。",
+        "subtext": "情绪绑架客户，直接拉黑"
+      },
+      {
+        "id": "D",
+        "label": "把公司所有 200 款产品的 30MB 大目录全部塞进附件轰炸。",
+        "subtext": "附件过大直接被退信或进垃圾箱"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "很多客户不回是因为“第一款有点超预算或 MOQ 偏大，又懒得费口舌跟你砍价”。第 3 周换推一款**更低门槛的同系列款/改良爆款**，经常一句话炸出买家回复“哎，这款正好符合我们预算！”",
+    "pitfall": "附件图片务必压缩到总计 1MB 以内，或直接正文嵌 1 张精简实拍对比图，切忌动辄发几十兆大文件！",
+    "modelResponse": "Hi [Name], in case our original [Model A] wasn't quite the right fit for your budget or MOQ, we just released a streamlined version ([Model B]) at USD [Lower Price] FOB with a 200-pc trial MOQ—same certified core, leaner packaging. Happy to send a 1-page spec if this matches your target better!"
+  },
+  {
+    "id": "tr-s3-31",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "已读不回失联破冰",
+    "title": "客户花钱买了样品、DHL 显示已签收 5 天却音讯全无，如何温和破冰？",
+    "difficulty": "标准",
+    "background": "客户付了 USD 85 样品+运费，DHL 显示周一前台已签收，到周五仍没收到客户的任何反馈。",
+    "promptQuote": "DHL Tracking: Delivered & signed at reception on Monday. Friday: No feedback yet.",
+    "question": "寄样后跟进最怕显得急吼吼催单，最自然专业的破冰切入点是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "直接发邮件问 “You got the sample 5 days ago, when will you place the bulk PO?”。",
+        "subtext": "吃相太急，样品可能还在前台或工程部排队没拆箱呢"
+      },
+      {
+        "id": "B",
+        "label": "先关心包裹状态是否完好到达他本人手上（防被前台遗漏！），顺手附上一条 20 秒操作贴士或常见问题说明，再温和问一句 “How did it hold up in your initial check—anything you'd want tweaked for mass production?”",
+        "subtext": "先确认签收交接 + 附实用贴士 + 用“有没有需要微调”代替“买不买”"
+      },
+      {
+        "id": "C",
+        "label": "觉得既然客户花钱买了样品，测完肯定会主动找我，所以我干脆一个月都不联系。",
+        "subtext": "大错！买家每天测 10 家样品，你不及时跟进解惑，很快就被别的跟进勤快的供应商签走了！"
+      },
+      {
+        "id": "D",
+        "label": "发邮件说“如果觉得样品不好可以把样品费退给你，求你回个消息”。",
+        "subtext": "极其卑微且先入为主暗示自己产品不好"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸真实高频奇闻：很多时候包裹被公司前台签收后在收发室躺了一周，采购本人压根不知道到了！你的第一句 “Just making sure the DHL box made it safely from reception to your desk” 既贴心又极易收获秒回！",
+    "pitfall": "跟进样品时千万别问 “Do you like it?”（很容易收到一句敷衍的 “Looks ok”），要问具体开放问题如 “How did the finish and motor noise compare to what you're looking for?”！",
+    "modelResponse": "Hi [Name], saw DHL delivered our sample box to your reception on Monday—just wanted to make sure it reached your desk safely and intact! Whenever you get a chance to test it, I'd love your honest take on the finish and performance—and let me know if you'd like any tweaks before a trial batch."
+  },
+  {
+    "id": "tr-s3-32",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "已读不回失联破冰",
+    "title": "客户回复“样品不错，但还在等老板/内部团队审批”，后续怎么优雅推进不烦人？",
+    "difficulty": "标准",
+    "background": "这是外贸中最常听到的客套兼实情——客户自己满意，但最终拍板权在老板或采购委员会手里，容易一拖就是两个月。",
+    "promptQuote": "The samples look solid! I've forwarded everything to our director for final sign-off—will let you know.",
+    "question": "如何帮你的联系人“搞定他老板”，加速内部审批又不显得催命？",
+    "options": [
+      {
+        "id": "A",
+        "label": "每两天发一封 “Did your boss approve it yet?” 持续追问。",
+        "subtext": "把联系人惹烦，反而故意拖着不理你"
+      },
+      {
+        "id": "B",
+        "label": "直接绕过联系人，去 LinkedIn 搜他公司 CEO 邮箱私信推销。",
+        "subtext": "职场大忌！跳过对接人越级告状，联系人立刻把你踢出局"
+      },
+      {
+        "id": "C",
+        "label": "立刻化身对接人的「内部神助攻」：发一页超干净的「1-Page Executive Summary（含认证摘要、成本对比、25 天交期与风险保障）」方便他直接转发老板拍板，并温和约定下周二再轻声确认进度！",
+        "subtext": "帮联系人省去整理汇报 PPT 的麻烦，把你的方案直接送进老板眼皮底下！"
+      },
+      {
+        "id": "D",
+        "label": "回复 “Okay, thank you.” 然后被动干等两个月。",
+        "subtext": "没有约定下次跟进节点（Next Step），项目极易悄无声息黄掉"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "B2B 顶级销售心法叫 **Enable Your Champion（武装你的内部支持者）**！采购员也要花时间向老板写汇报对比表——你主动递上一份干净专业的一页决策摘要，老板 30 秒看完就签字通过！",
+    "pitfall": "绝对不要随便绕过（Bypass）仍在积极沟通的对接采购去直接骚扰他老板——那是 B2B 关系瞬间破裂的死穴！",
+    "modelResponse": "Thrilled to hear the samples hit the mark! To make your internal review effortless, I put together a clean 1-page summary sheet (pricing tiers, TÜV/UL compliance, and 25-day turnaround) you can forward straight to your director. I'll lightly check back next Tuesday—just shout if any extra data helps!"
+  },
+  {
+    "id": "tr-s3-33",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "已读不回失联破冰",
+    "title": "客户前面聊得热火朝天，一发完 PI 准备打定金却突然失联 10 天",
+    "difficulty": "实战",
+    "background": "规格、单价、交期全都谈妥了，客户也说“发 PI 过来吧”，结果发完 PI 整整 10 天音讯全无，大概率遇到了突发卡点（内部砍预算 / 竞品最后杀价 / 付款条款犹豫）。",
+    "promptQuote": "10 days after sending PI #[No.]: Complete radio silence right before deposit.",
+    "question": "如何用“心理降压 + 选项探测法”把客户心里藏着的真实顾虑轻松套出来？",
+    "options": [
+      {
+        "id": "A",
+        "label": "发正式警告信催对方必须履约打定金，否则将采取法律措施。",
+        "subtext": "未收定金且未签正式生效合同，发警告信直接把人吓跑"
+      },
+      {
+        "id": "B",
+        "label": "发一封极短、零压力的「1-2-3 快速回数字邮件」：温和问候并列出 3 个常见情况让对方只回一个数字（1. 内部排期延后；2. 付款或价格还想微调；3. 项目暂缓），彻底消除对方不好意思开口拒绝的心理负担！",
+        "subtext": "降低回复门槛到“只打 1 个数字”，80% 临门卡壳的买家会立刻告诉你真话！"
+      },
+      {
+        "id": "C",
+        "label": "立刻发一份降价 8% 的新 PI 过去试图挽回。",
+        "subtext": "万一对方只是财务出差休假，你白白送掉 8% 净利！"
+      },
+      {
+        "id": "D",
+        "label": "一天打 5 个国际长途电话狂轰滥炸。",
+        "subtext": "严重骚扰，彻底破坏商业体面"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "客户临门消失，很多时候是因为「突然遇到内部变更或想改条款，不好意思直接开口说」。你给一个零压力的 **1 / 2 / 3 数字选择题**，帮他把台阶铺平，真话立刻浮出水面，你有机会对症抢救！",
+    "pitfall": "在搞清“为什么消失”之前，绝对不要胡乱猜疑更不要先自降价格！先套出真实卡点再对症下药！",
+    "modelResponse": "Hi [Name], hope all is well! No rush at all—just wanted to check where things stand on PI #[No.] so I can plan our line capacity. Feel free to reply with just a number:\n1. Waiting on internal finance / timing shifted slightly\n2. Need to tweak price, qty, or payment terms\n3. Project is on hold for now\nTotally fine either way—appreciate a quick heads-up!"
+  },
+  {
+    "id": "tr-s3-34",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "已读不回失联破冰",
+    "title": "发了 5 封跟进邮件石沉大海，如何使用经典的「优雅告别信（Break-up Email）」破冰？",
+    "difficulty": "标准",
+    "background": "超过 5 周、5 轮不同角度跟进后依然零回复，你想最后试一次破冰并决定是否归档转冷线索。",
+    "promptQuote": "5 weeks, 5 follow-ups, 0 replies.",
+    "question": "一封高情商、不带怨气却回复率奇高的 Break-up Email 核心写法是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "阴阳怪气写 “Since you never have the courtesy to reply, I will stop wasting my time on you.”。",
+        "subtext": "格局极小，彻底断绝半年后对方回头下单的可能"
+      },
+      {
+        "id": "B",
+        "label": "简短大度收手（40 词以内）：温和表示猜想该项目目前暂缓或已选定其他伙伴，为了不打扰对方邮箱，今天先暂停跟进并归档；同时留下温暖敞开的大门“未来任何时候需要备选工厂或报价，随时回复这封信我都在！”。",
+        "subtext": "运用「损失厌恶心理」+ 极高职业体面感，实测常能触发 25%–35% 惊喜回复！"
+      },
+      {
+        "id": "C",
+        "label": "继续保持每周两封不间断轰炸一整年。",
+        "subtext": "彻底沦为垃圾邮件发件人，域名信誉受损"
+      },
+      {
+        "id": "D",
+        "label": "写 800 字长信深情回顾过去五周的每一次报价细节。",
+        "subtext": "越长越没人看"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸界大名鼎鼎的 **Permission to Close the File（优雅归档告别信）**！当你礼貌收手不再追着他跑时，许多原本确实很忙、一直打算找你下单的买家会突然紧张起来，立刻回复：“Hold on! Don't close it—I've been swamped at trade shows, let's talk Monday!”",
+    "pitfall": "告别信千万不能带一丝丝抱怨或讽刺语气（绝不写 “Why no reply?”），字数越短、越真诚大度，效果越惊人！",
+    "modelResponse": "Hi [Name], since I haven't heard back, I'll assume your [Product] project is either paused or moving ahead with another partner—so I'll close this file for now and stop crowding your inbox. If you ever need a reliable backup factory or fresh pricing down the road, just hit reply anytime. Wishing you a great quarter!"
+  },
+  {
+    "id": "tr-s3-35",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "已读不回失联破冰",
+    "title": "邮件全部石沉大海（可能进了垃圾箱），想通过 WhatsApp / 电话跨渠道破冰，分寸怎么拿捏？",
+    "difficulty": "实战",
+    "background": "这是一位高质量官网采购商，你发了 2 封重要报价邮件毫无反应，名片上有他的 WhatsApp 号码和公司座机。",
+    "promptQuote": "Emails unanswered (possibly caught in corporate spam filter). You have the buyer's WhatsApp & office phone.",
+    "question": "跨渠道触达欧美/拉美买家最礼貌、最高效的礼仪规范是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "直接不打招呼在 WhatsApp 打语音/视频电话过去，且没注意时差在对方凌晨 3 点发消息。",
+        "subtext": "跨国商务头号大忌！半夜骚扰+突袭语音电话直接拉黑"
+      },
+      {
+        "id": "B",
+        "label": "严格核对对方当地时间（选工作日 9:30–11:30 或 14:00–16:30），发一条极简礼貌文字 WhatsApp（或 30 秒简短致电）：“Hi [Name], [Your Name] from [Company]. Sent our [Product] quote via email Tuesday—just checking it didn't land in spam! Happy to send a quick PDF here if easier.”",
+        "subtext": "尊重时差 + 不突袭语音 + 极简文字确认是否进垃圾箱，打开率高达 90%！"
+      },
+      {
+        "id": "C",
+        "label": "在 WhatsApp 一口气连发 20 张产品大图和 10 段 60 秒语音条。",
+        "subtext": "手机屏幕刷屏轰炸，买家 1 秒拉黑举报"
+      },
+      {
+        "id": "D",
+        "label": "只敢死守发邮件，绝不尝试 WhatsApp 或 LinkedIn 等其他渠道。",
+        "subtext": "很多拉美/中东/欧洲中小买家重度依赖 WhatsApp，邮件经常进垃圾箱被漏掉"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸跨渠道破冰三铁律：①**必查当地时差**（工作日白天发）；②**先发极简文字，绝不突袭拨打 WhatsApp 语音/视频电话**；③**以“担心邮件进垃圾箱”为由头**，显得体贴专业而非死缠烂打！",
+    "pitfall": "给中东/欧美客户发 WhatsApp 千万别像国内微商一样刷屏发 9 张图+长语音！2 句话说清来意最显专业。",
+    "modelResponse": "Hi [Name], this is [Your Name] from [Company] in China. I emailed over the FOB quote for [Product] on Tuesday—just wanted to make sure it didn't get caught in your spam filter! Let me know if it's easier to view the 1-page spec right here."
+  },
+  {
+    "id": "tr-s3-36",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "已读不回失联破冰",
+    "title": "跟进良久后客户终于回复：“抱歉，这批单我们先下给另一家老供应商了”",
+    "difficulty": "标准",
+    "background": "你报完价寄完样认真服务了一圈，客户最终礼貌告知这批单还是交给了他合作多年的老供应商。",
+    "promptQuote": "Thanks for your effort, but we decided to stay with our existing supplier for this batch.",
+    "question": "此时如何高情商体面收场，把自己稳稳锁定为对方的「头号备选供应商（Plan B）」？",
+    "options": [
+      {
+        "id": "A",
+        "label": "气呼呼回复 “Why did you waste my time if you already had a supplier?!”。",
+        "subtext": "情绪失控，永久毁掉未来接盘机会"
+      },
+      {
+        "id": "B",
+        "label": "立刻发一封低于成本价的疯狂大降价信求对方毁约换你。",
+        "subtext": "既显得廉价又不尊重商业契约，买家根本不会临时悔单"
+      },
+      {
+        "id": "C",
+        "label": "大度微笑祝贺出货顺利 → 礼貌请教一句改进反馈（是价格、交期还是规格差距？）→ 优雅留个钩子：“如果旺季老供应商爆单排不过来或需要新款式比价，随时把我当作您的 Plan B，我每隔一季度分享一次新品动态打扰最少！”",
+        "subtext": "格局大气 + 拿到真实输单情报 + 稳坐头号备选位（老供应商一旦出事立刻找你接盘！）"
+      },
+      {
+        "id": "D",
+        "label": "彻底不回复对方，默默把联系人拉黑。",
+        "subtext": "格局偏窄，白白丢掉已验证靠谱的精准高意向客户"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "外贸界很多年采几十万美金的大单，都是当年当“Plan B 备选”等来的！老供应商一旦在旺季交期爆雷、涨价或质量翻车，买家第一个翻出来的就是当初**输得最体面、服务最专业的那位业务员**！",
+    "pitfall": "输单时千万别带怨气，也别从此彻底失联——每隔 3 个月发一封极简的新品/市场动态轻触达，静待风来！",
+    "modelResponse": "Totally understand—sticking with a proven partner makes complete sense, and I wish you a super smooth rollout on this batch! If you have 10 seconds, I'd really appreciate knowing whether we missed on price or spec so I can sharpen our side. Either way, keep me in your back pocket as your reliable Plan B whenever peak season gets tight!"
+  },
+  {
+    "id": "tr-s3-37",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "临门改条款与加急插单",
+    "title": "谈好 30/70 T/T，临签 PI 时新客户突然要求首单改成 O/A 60 天赊销",
+    "difficulty": "高压",
+    "background": "这是第一次合作的 USD 42,000 新客户，前期一直按 30% 定金 + 70% 见提单副本谈的，结果临签 PI 突然发邮件称“公司财务规定所有供应商必须做 O/A 60 days（发货后 60 天赊账）”。",
+    "promptQuote": "Our CFO just stepped in—we can't do 30/70 T/T. Sign off on O/A 60 days after B/L date and I'll send the PO today!",
+    "question": "面对首单临门改 O/A 赊销的高风险诱惑，既不白丢大单又守住货款安全的标准解法是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "生怕到嘴的 USD 42,000 订单飞了，咬牙直接同意无保障的 O/A 60 天先发货。",
+        "subtext": "首单毫无信用沉淀裸放 60 天赊账，一旦遇到骗子皮包公司或对方破产直接血本无归！"
+      },
+      {
+        "id": "B",
+        "label": "直接冷硬回绝 “No way, T/T only, take it or leave it.”。",
+        "subtext": "断绝沟通余地，如果对方确实是正规大型零售商的惯例，白白错失转化机会"
+      },
+      {
+        "id": "C",
+        "label": "先礼貌表示理解大公司现金流流程，但坦诚首单无合作记录我司风控与财务红线无法直接裸批 O/A；立即给出「阶梯信任 + 金融兜底」折中路径：①首 1–2 票试单先按 30/70 T/T（或 20/80 T/T）建立信用记录，准时回款后再向中信保（Sinosure）申请授信额度逐步解锁 O/A；②若本票坚持账期，可改走「不可撤销即期/远期信用证（L/C）」或由其配合提交资信资料过中信保限额审批且价格微调覆盖保费与资金成本！",
+        "subtext": "守住“无授信绝不裸赊”铁律 + 给出阶梯试单或中信保/L/C 专业金融替代通道！"
+      },
+      {
+        "id": "D",
+        "label": "答应 O/A 60 天，但要求客户老板个人手写一张欠条发微信过来作担保。",
+        "subtext": "跨国个人手写欠条几乎零执行力，形同虚设"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "外贸风控第一铁律：**「首单绝不裸做 O/A 赊销！」** 真有实力的海外正规大买家完全懂 Sinosure（中国信保）授信流程——如果对方连基本公司注册号和征信审核都推三阻四，却死催你先发货 60 天后给钱，90% 是高危骗货盘！",
+    "pitfall": "很多新手被“今天立刻下 PO”的话术冲昏头脑，心存侥幸裸放 O/A，结果货到港被提走后客户人间蒸发——没过中信保审批且没拿全款前，绝不交出货权！",
+    "modelResponse": "I completely understand your finance team's preference for O/A 60 days, and we're glad to work toward credit terms with long-term partners. Because this is our very first order, our risk policy doesn't allow open account without credit insurance approval. Could we start with 30/70 T/T on this initial batch (or run an irrevocable L/C) while we submit your company details to Sinosure to unlock O/A terms from order #2 onward?"
+  },
+  {
+    "id": "tr-s3-38",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "临门改条款与加急插单",
+    "title": "USD 18,000 小单临门要求从 T/T 改开即期信用证（L/C at sight）",
+    "difficulty": "实战",
+    "background": "原本谈好 USD 18,000 订单走 30/70 T/T，签单前客户突然提出为保险起见想改开 100% 即期 L/C——但一票信用证双边银行通知费、议付费、邮电费及潜在不符点扣费加起来动辄 USD 600–900，直接吃光小单利润！",
+    "promptQuote": "Since it's our first time working together, can we switch this USD 18,000 order to 100% L/C at sight instead of T/T?",
+    "question": "如何替双方算清小额信用证的成本账，优雅把客户劝回 T/T 或守住净利？",
+    "options": [
+      {
+        "id": "A",
+        "label": "想着 L/C 挺安全的，原价一口答应改做 L/C，也没核对银行杂费谁出。",
+        "subtext": "小单光银行各种手续费就吞掉 4%–5% 利润，还白白增加单证不符点拒付风险"
+      },
+      {
+        "id": "B",
+        "label": "透明算账 + 给出安心替代方案：客气说明 L/C 通常适合 USD 50,000+ 大单，因为 USD 18,000 开 L/C 会让双方白白多花 USD 600–800 银行杂费并拉长 1–2 周流程；顺势安抚其信任顾虑（提供第三方验货 SGS/BV 验货合格后付尾款，或 Alibaba Trade Assurance / 20% 定金 + 80% 见提单副本）；若客户仍坚持开 L/C，则明确告知需在总价上加收 USD 450 银行操作费且开证前须先由我方审定 L/C 草稿！",
+        "subtext": "站在帮客户省钱省时间的立场劝回 T/T + 给出第三方验货打消顾虑 + 坚持开证则明码补足费用！"
+      },
+      {
+        "id": "C",
+        "label": "直接嘲讽对方 “USD 18,000 is way too small for an L/C, nobody does that!”。",
+        "subtext": "伤害客户自尊心，哪怕他只是出于初次合作求稳"
+      },
+      {
+        "id": "D",
+        "label": "答应开 L/C，但偷偷把大货里 10% 的配件换成便宜次品把银行费赚回来。",
+        "subtext": "偷工减料毁掉商誉，更易引发质量纠纷拒付"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "小额新客突然要求改 L/C，90% 的真实心理不是故意折腾你，而是**「第一次打钱给你心里不踏实，怕付了钱不发货或货不对板」**！你帮他算清白送给银行的几百美金，再用「出货前支持第三方验货 + 见提单副本付尾款」化解他的不安全感，绝大多数买家都会爽快切回 T/T！",
+    "pitfall": "如果客户因国家外汇管制（如孟加拉、埃及、阿尔及利亚等）必须开 L/C，千万别忘了提前在报价里把**通知费/审单费/快递费/不符点预算**加进去，并在开正本前必须先审 L/C Draft！",
+    "modelResponse": "I totally understand wanting extra peace of mind on our first order! For a USD 18,000 batch, an L/C typically adds USD 600–800 in combined bank fees and extra paperwork time for both sides. To keep your landed cost lean while protecting you, we're happy to stick with 30/70 T/T and welcome a pre-shipment inspection (SGS/Intertek) before you release the balance. If your company still requires an L/C, we can accommodate it with a USD 450 bank-charge adjustment and a quick draft review before issuance."
+  },
+  {
+    "id": "tr-s3-39",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "临门改条款与加急插单",
+    "title": "定金已付、彩盒已开印一半，客户临时要求更换新版 Logo 与条码",
+    "difficulty": "实战",
+    "background": "客户 10 天前已经书面签字确认了彩盒刀版图（Artwork），印刷厂已制版并印完 1,200 个旧版彩盒（成本 USD 540），客户突然发来新文件要求全换成新版 Logo 和新 EAN 条码，还希望按原日期免费交货。",
+    "promptQuote": "Marketing just updated our logo and barcode! Please swap to the new file attached—same delivery date, thanks!",
+    "question": "生产中途遇客户临时改包材，既不自己白背废盒钱又稳住进度的规范流程是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "为了显得服务好，自己悄悄咽下 USD 540 废盒与重新制版费，硬塞给印刷厂加急重印。",
+        "subtext": "白亏成本还让客户养成“随时随便改稿零代价”的致命习惯！"
+      },
+      {
+        "id": "B",
+        "label": "立刻先让印刷厂「暂停后续工序止损（Freeze Production）」并核算精确进度 → 第一时间向客户列出透明明细与二选一方案：①方案 A（用新稿重印）：告知已印完的 1,200 个彩盒废料+新制版费实报实销 USD 540，且交期需相应顺延 5 天；②方案 B（低成本救急）：保留已印彩盒，仅针对新条码/局部做高质量覆膜不干胶贴纸覆盖（成本仅 USD 65，不耽误交期）——明确「书面签字确认变更单（ECO）并付清变更费后立刻复工」！",
+        "subtext": "先叫停止损 + 算清沉没成本 + 给“重印 vs 贴标”两套方案 + 必须书面确认费用与新交期！"
+      },
+      {
+        "id": "C",
+        "label": "一口咬定 “Artwork was already approved, changes are impossible.” 坚决不给改。",
+        "subtext": "条码错印会导致客户进不了亚马逊/商超仓库，死扛不配合等于帮客户制造灾难"
+      },
+      {
+        "id": "D",
+        "label": "先口头答应改新稿重印，等出货收尾款时再突然在发票上多加 USD 540。",
+        "subtext": "事前不报备费用事后突袭加价，客户必然炸锅拒付尾款"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "制造业中途变更（ECO — Engineering/Artwork Change Order）铁律四步曲：**①立刻喊停止损 → ②发已印实物照片证明沉没成本不是乱收费 → ③提供“全重印”与“贴标过渡”双选项 → ④费用与新交期必须书面邮件双确认后再重启！**",
+    "pitfall": "最怕一边心软帮客户重印，一边忘了书面顺延交期——最后既贴了废盒钱，又因晚交货 5 天反被客户追责违约！",
+    "modelResponse": "We've immediately paused the print run to avoid further waste! Based on your signed artwork from May 3, 1,200 boxes are already printed (photo attached). Here are two clean ways forward: (1) Reprint with the new file—actual sunk print/plate cost is USD 540, and ETD shifts by 5 days; or (2) Apply clean matte over-labels for the updated barcode/logo on this batch (USD 65, original ETD intact) and roll the new box into order #2. Please confirm your preferred option in writing so we can resume right away!"
+  },
+  {
+    "id": "tr-s3-40",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "临门改条款与加急插单",
+    "title": "大货产线已投料 40%，客户临时要求将 1,000 件中的 400 件改换机身颜色",
+    "difficulty": "实战",
+    "background": "原订单为 1,000 件哑光黑（Matte Black），目前注塑车间已调好黑色母粒并产出 400 件，剩余 600 件原料已备齐但尚未上机注塑；客户临时发消息想把其中 400 件改成军绿色（Olive Green）。",
+    "promptQuote": "Our retail buyer wants two colors—can we split the 1,000 pcs into 600 Matte Black and 400 Olive Green?",
+    "question": "如何结合车间真实产线进度，既展现高度灵活配合、又不让工厂白赔换色洗机与呆料成本？",
+    "options": [
+      {
+        "id": "A",
+        "label": "不问车间情况就秒回 “No problem, free of charge!”。",
+        "subtext": "注塑换色要清料筒洗机、重配潘通色粉打色板，还会剩 400 件黑色料——车间直接炸毛拒做！"
+      },
+      {
+        "id": "B",
+        "label": "立刻核查车间真实投产比例（400 件已产出、600 件未注塑，恰好满足改 400 件绿色的物理可行性！）→ 专业向客户说明：虽已上线，但我方愿全力协助拆色；需确认 3 项硬边界：①新色粉采购及注塑机换色洗机费（Color Changeover Fee）USD 280；②新色需先寄/视频确认色板（Color Swatch）签批，整体交期顺延 6 天；③未用完的定制黑色色母料保留用于其下批返单。",
+        "subtext": "先核实物理可行性 + 明码算清洗机换色费与色板确认流程 + 锁死新交期！"
+      },
+      {
+        "id": "C",
+        "label": "直接骗客户说 1,000 件已经全部注塑完组装好了，根本改不了。",
+        "subtext": "撒谎一旦被验货员发现信誉破产，且浪费了展示供应链柔性实力的好机会"
+      },
+      {
+        "id": "D",
+        "label": "不确认色号直接凭感觉调一个“差不多”的军绿色立刻上线生产。",
+        "subtext": "没签批色板盲目换色，货到港 100% 触发严重色差索赔！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "专业外贸业务懂工厂产线痛点：**改色 ≠ 动动嘴皮子**，涉及「重配潘通色粉 + 停机清料筒（Purging/Changeover）+ 打色板确认」三大硬成本和时间！你能精准报出“已产 400 件黑、尚有 600 件可切色”并给出清晰的换色费与签色板节点，客户会瞬间觉得你极其靠谱透明！",
+    "pitfall": "中途改新颜色最致命的暗坑是**跳过色板确认（Color Swatch Sign-off）**——千万别因为赶时间凭口头说“Olive Green”就开注塑，必须书面确认具体 Pantone 色号及实拍色板！",
+    "modelResponse": "Good news—we checked the injection line right away: 400 Matte Black housings are already molded, so we still have room to pivot 400 of the remaining units to Olive Green! To make this split cleanly, we'll need: (1) your exact Pantone code for a quick color-swatch sign-off, (2) a one-time color changeover & purging fee of USD 280, and (3) a 6-day ETD extension to cover pigment sourcing and matching. Let me know if that works and I'll lock the line!"
+  },
+  {
+    "id": "tr-s3-41",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "临门改条款与加急插单",
+    "title": "开船前 5 天临时要求由散装（Floor-loaded）改打欧标托盘，装柜量骤减 18%",
+    "difficulty": "高压",
+    "background": "原本按 1×20GP 散装箱（Floor-loaded）满装 500 箱核算报价与订舱；临开船前 5 天，客户欧洲收货仓突然发通知“只收欧标熏蒸托盘（ISPM-15 Euro Pallets）”，一打托盘 20GP 最多只能塞进 410 箱，硬生生多出 90 箱装不进去！",
+    "promptQuote": "Urgent! Our EU warehouse just reminded us they reject floor-loaded cargo—please palletize everything on ISPM-15 Euro pallets before Friday's vessel!",
+    "question": "开船前 5 天突发“散装改打托 + 爆柜甩出 90 箱”，如何专业算清账并给出 3 套立即可执行方案？",
+    "options": [
+      {
+        "id": "A",
+        "label": "硬着头皮把 500 箱死命堆高塞进 20GP，超出欧标仓库 1.8m 限高也不管。",
+        "subtext": "欧洲仓库叉车卸不了直接拒收，滞港费和海外拆托费高达几千欧元！"
+      },
+      {
+        "id": "B",
+        "label": "立刻算清两个硬指标：①10 个熏蒸欧标托盘+缠绕膜人工及 ISPM-15 标识费合计 USD 260；②严格按欧标 1.8m 限高测算，20GP 最多装 410 箱，剩余 90 箱装不下！马上向客户呈现清晰的「三选一极速决策」：方案 A（保本船）：410 箱打托如期上 20GP，剩余 90 箱转 LCL 拼箱或并入下月返单；方案 B（全出不拆）：立刻向货代申请将 20GP 升级换柜为 40GP/40HQ（差价客户承担）；方案 C（维持散装）：确认由目的港清关行在当地拆柜打托再派送！",
+        "subtext": "既守住欧标 ISPM-15 与限高合规红线，又把 90 箱尾货的 3 条出路与费用算得明明白白！"
+      },
+      {
+        "id": "C",
+        "label": "随便在工厂楼下买 10 个没熏蒸的普通木托盘打上去赶紧装柜。",
+        "subtext": "欧盟对无 ISPM-15 IPPC 熏蒸标识实木托盘零容忍，到港直接整柜扣留强制退运或天价销毁！"
+      },
+      {
+        "id": "D",
+        "label": "只装 410 箱走掉，也不告诉客户还有 90 箱留在仓库里，发票照旧按 500 箱开。",
+        "subtext": "单货严重不符，清关查验扣货+客户投诉欺诈"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸老鸟都知道**「散装改打托 = 容积瞬间缩水 15%–22% + 必须带 IPPC 熏蒸/免熏蒸胶合板标识 + 严守目的仓限高」**！你在 1 小时内帮客户把 3 个解决方案（拆 90 箱走拼箱/并下单、升 40GP、目的港打托）连同费用算透，客户只会对你竖大拇指！",
+    "pitfall": "出口欧美澳新用木托盘，绝不能忘 **ISPM-15（IPPC 标识）热处理实木托盘或免熏蒸胶合板/塑料托盘**！一旦用错原木无章托盘，目的港整柜卡死动辄罚几千欧！",
+    "modelResponse": "Got it—we'll make sure your cargo complies with EU warehouse receiving rules! Switching to ISPM-15 Euro pallets (max 1.8m height) adds USD 260 for pallets/wrapping and reduces 20GP capacity from 500 to 410 cartons, leaving 90 cartons over. To keep things moving before Friday's cut-off, which option works best for you: (A) ship 410 palletized cartons now and hold/LCL the remaining 90 cartons, (B) upgrade the booking to a 40GP to ship all 500 palletized together, or (C) keep floor-loaded and palletize at destination?"
+  },
+  {
+    "id": "tr-s3-42",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "临门改条款与加急插单",
+    "title": "客户临门要求把 25 天标准交期砍半成 12 天加急插单，且不肯多付一分钱",
+    "difficulty": "高压",
+    "background": "原本报价基于 25 天正常排产周期，客户签单当天突然说要赶一场突发促销，要求你 12 天内全部交完 3,000 件，还强调“预算锁死了，不能加钱”。",
+    "promptQuote": "Our promo date moved up—we need all 3,000 units ready in 12 days instead of 25, at the exact same price!",
+    "question": "既不能为了赶工砍掉质检出劣质货、又不能白贴工人三倍加班费，最聪明的应对方案是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "为了拿下单子闭着眼睛答应 12 天免费交完，暗地里取消老化测试和出厂 QC 抢工期。",
+        "subtext": "砍掉质检赶出来的货大概率爆不良率，售后赔钱比整单利润还惨！"
+      },
+      {
+        "id": "B",
+        "label": "直接一口回绝 “12 days is impossible, find someone else.”。",
+        "subtext": "没挖掘“客户其实首周活动只需要先到 800 件上架”的真实弹性需求！"
+      },
+      {
+        "id": "C",
+        "label": "守住「质检绝不缩水 + 成本真实透明」两大底线，给出「分批交付 vs 加急费」双选项：①免费保价方案（推荐）：第 12 天优先插单交付首批 1,000 件确保促销准时开卖（不收加急费，质量 100% 全检），剩余 2,000 件按原定第 25 天交齐；②全量加急方案：若 3,000 件必须第 12 天全齐，我方需周末开双班加班与空运调急料，需分摊 USD 950 加急费（Rush Order Surcharge），且须今天立刻打定金锁产线！",
+        "subtext": "拆分首批应急（保活动不加钱）+ 全量加急明码收加班费，死守 QC 质量底线！"
+      },
+      {
+        "id": "D",
+        "label": "嘴上先答应 12 天交货，骗客户打了定金之后到了第 11 天再发邮件说延期到第 25 天。",
+        "subtext": "蓄意欺骗交期导致客户大促开天窗，彻底毁掉合作并遭索赔"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "项目管理经典「铁三角定律」：**Fast（快）、Cheap（省）、Good（好）三者不可兼得！** 质量（Good）是绝对不能碰的红线，所以客户要极速（Fast），要么**加钱（加急加班费）**，要么**缩小首批交付范围（先交 1/3 保大促开场）**！",
+    "pitfall": "绝对禁止为了迎合不合理加急交期而悄悄省掉老化测试、跌落测试或 AQL 抽检——赶出来的次品毁掉的不仅是促销，更是你整家工厂的声誉！",
+    "modelResponse": "We'd love to help you hit that promo date without ever cutting corners on QC! Because pulling 3,000 units from 25 days to 12 requires weekend overtime and expedited raw materials, here are two realistic options: (1) Same-price split delivery—we prioritize 1,000 units ready by Day 12 so your launch opens on time, and finish the remaining 2,000 units by Day 25 at zero rush fee; or (2) Full 3,000 units in 12 days with a USD 950 rush overtime surcharge, provided the deposit clears today."
+  },
+  {
+    "id": "tr-s3-43",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "临门改条款与加急插单",
+    "title": "货到目的港前，客户临时请求“先电放提货，卖一半 15 天后再结 70% 尾款”",
+    "difficulty": "高压",
+    "background": "合作到第 2 票单（货值 USD 36,000），合同明确写明 30% 定金 + 70% 见提单副本付清后安排电放（Telex Release）。船还有 3 天到港，客户突然以“近期旺季资金周转略紧”为由，求你先电放提单让他提走货，承诺 15 天后一定付尾款。",
+    "promptQuote": "Cash flow is a bit tight this week—please do Telex Release first so we can clear customs, and I promise to wire the 70% balance in 15 days!",
+    "question": "货已漂在目的港外海、对方尚未付 70% 尾款，既守住货权不翻船又给客户留周转余地的专业打法是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "念在合作过一票觉得人挺客气，直接让货代发了电放保函，把货全放给对方。",
+        "subtext": "外贸界头号杀猪盘/呆账高发雷区！第 1 单准时付款培养信任、第 2 单大额骗电放跑路的案例数不胜数！"
+      },
+      {
+        "id": "B",
+        "label": "死守「不见尾款绝不无条件放全部货权」红线：语气温和表达理解其周转压力，坦诚公司财务与审计红线严禁未收清尾款签发电放；同时展现诚意给「不丢货权的解套方案」：①先帮忙向船司申请目的港延长免用箱/免堆期（14 天 Free Detention/Demurrage）帮其多争取 2 周回款时间不产生滞港费；②若对方能先付部分尾款（如再付 40%，累计 70%），可协商改做银行 D/P 托收或等全额到账（凭银行真实入账而非伪造水单）第一时间秒放！",
+        "subtext": "死守电放底线 + 帮忙申请目的港免箱期缓解对方焦虑 + 杜绝“口头承诺换放货”！"
+      },
+      {
+        "id": "C",
+        "label": "骂客户没信用，立刻让货代把整柜货退运回中国。",
+        "subtext": "尚未沟通就盲目退运会产生天价双程运费与滞港费，情绪化过激"
+      },
+      {
+        "id": "D",
+        "label": "要求客户发一张“已提交网银转账申请”的截图就立刻安排电放。",
+        "subtext": "网银转账提交后几分钟内就能撤销，且 PS 假水单遍地都是——必须等银行实际入账！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸行业血泪金句：**「一纸电放保函发出，货权瞬间归零！」** 哪怕合作过 2–3 单，只要没有银行授信或中信保核准额度，绝不能凭口头承诺或网银截图提前放货！主动帮客户向船司申请延长目的港 7–14 天免箱期（Free Time），既显得极有温度，又牢牢把提单握在自己手里！",
+    "pitfall": "绝对不要轻信客户发来的「Pending Transfer / Scheduled Payment」截图就放单——跨国电汇在银行扣账前可随时撤单，必须看到**我方银行账户实际到账（Cleared Funds）**再签发电放！",
+    "modelResponse": "I totally understand seasonal cash-flow crunches and want to support you however we can. Our finance and audit policy strictly prohibits issuing a Telex Release before the full balance clears—so to buy you extra breathing room without port charges, let me request extended destination free time (up to 14 days) from the carrier right away. As soon as the cleared balance hits our bank account, we'll release the B/L within 2 hours!"
+  },
+  {
+    "id": "tr-s3-44",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "临门改条款与加急插单",
+    "title": "客户临时要求由毫不相干的第三人/离岸个人账号代付 USD 28,000 货款",
+    "difficulty": "高压",
+    "background": "签合同的买方是西班牙注册公司 ABC S.L.，但临打款时客户发消息说“西班牙公司外汇手续慢，我让一位在迪拜的朋友用他个人/陌生离岸贸易账号替我把 USD 28,000 打到你们公户行不行？”。",
+    "promptQuote": "To save time, my friend in Dubai will wire the USD 28,000 from his personal/offshore account on our behalf—is that fine?",
+    "question": "面对陌生的第三方/个人代付大额货款，外贸合规与防冻卡的标准风控动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得“管他谁付的钱，只要到账就是好钱”，直接给公户或自己私人银行卡收款。",
+        "subtext": "极高危！一旦混入电信诈骗/洗钱黑钱导致公司账户冻结，且出口报关主体与收汇主体不一致直接卡死退税和银行入账审核！"
+      },
+      {
+        "id": "B",
+        "label": "立刻拉响反洗钱与外汇合规警报，礼貌向客户说明中国银行外汇监管与出口退税严禁接收来源不明的个人代付款；给出清晰合规双路径：①**优先强烈建议**直接由签约买方公司（ABC S.L.）同名对公账户电汇；②若确需合法关联贸易公司代付，必须在打款前由买方与付款方共同签署正式盖章的**「三方代付授权声明（Third-Party Payment Authorization Letter）」**并提前报备我司开户银行反洗钱审核，通过后再打款（坚决拒收陌生个人私人账号代付）！",
+        "subtext": "既守住防冻卡/防洗钱与退税合规红线，又给出正规三方代付报备路径！"
+      },
+      {
+        "id": "C",
+        "label": "让客户把 USD 28,000 换成虚拟币 USDT 转到你个人钱包里。",
+        "subtext": "严重违反中国外汇与加密资产监管法规，极高涉刑与冻卡风险！"
+      },
+      {
+        "id": "D",
+        "label": "要求那个迪拜朋友直接带 28,000 美金现钞坐飞机送来工厂。",
+        "subtext": "不现实且无法完成正规出口收汇核销"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "近年来外贸圈因收受陌生第三方/地下钱庄代付款导致的**「银行公私卡全线冻结、涉案退赔、税务局拒退税」**惨案极多！正规外贸必须坚持**「签约方、收货方、付款方三流一致」**；如确属集团母子公司代付，必须先拿银行审核通过的正式三方代付协议再入账！",
+    "pitfall": "绝对不要为了省事拿自己或老板的个人银行卡替海外客户通过地下钱庄收人民币代付！一旦上游资金涉诈，不仅冻卡还可能被警方跨省传唤要求全额退赔！",
+    "modelResponse": "Thanks for checking with us first! Under our bank's strict AML (anti-money laundering) and export-compliance rules, we cannot accept wires from unrelated personal accounts—they often get frozen or rejected by the bank. The smoothest path is a direct corporate wire from ABC S.L. If a verified affiliated company must pay on your behalf, please share their corporate details first so our bank can pre-approve a signed Third-Party Payment Authorization Letter before you wire."
+  },
+  {
+    "id": "tr-s3-45",
+    "module": "en-trade",
+    "stage": 3,
+    "depth": "practical",
+    "kind": "scenario",
+    "category": "临门改条款与加急插单",
+    "title": "出货前一天，客户临时要求把清关商业发票（CI）金额低报 60% 以逃避关税",
+    "difficulty": "高压",
+    "background": "实际成交并电汇收款金额为 USD 40,000，装柜前一天客户发来邮件要求你做一份“清关专用假发票”，把总货值改成 USD 16,000（低报 60%）好帮他在目的港少交进口关税和 VAT。",
+    "promptQuote": "For customs clearance, please issue a separate Commercial Invoice showing USD 16,000 instead of USD 40,000 so we pay less import duty!",
+    "question": "面对客户要求大幅低报清关发票（Under-invoicing）的违法红线请求，专业且不伤和气的拒绝话术是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "为了讨好客户，爽快盖上自己公司公章做一份 USD 16,000 的假发票发过去。",
+        "subtext": "触碰海关走私/协助偷逃税红线！不仅欧美海关大数据秒核价扣货罚款，更会连累你司被拉入目的国海关黑名单，且电汇 USD 40,000 与发票对不上还会引发审计风暴！"
+      },
+      {
+        "id": "B",
+        "label": "直接用说教语气怒斥对方 “That's illegal tax evasion! We don't work with criminals!”。",
+        "subtext": "虽占法理但过于攻击性，把本来可正常合规合作的客户直接骂跑"
+      },
+      {
+        "id": "C",
+        "label": "坚决守住「不造假、不低报」的合规底线，语气专业克制地把风险讲透：①明确我司出口报关、银行结汇（USD 40,000）与正式发票必须严格一致，无法出具失实低报发票；②善意提醒客户：目前目的港海关系统已全面联网比对历史均价与电汇记录，大幅低报 60% 极易触发查验扣柜、滞港罚金（罚款远超省下的关税）并导致其进口商资质被标红；③顺势提供「合法节税替代建议」——核实是否可凭中国官方原产地证（如 Form E/RCEP 等）或最精准匹配的 HS Code 合法享受减免税率！",
+        "subtext": "态度坚定守红线 + 客观科普目的港核价查验风险 + 用原产地证/精准 HS Code 提供合法降税思路！"
+      },
+      {
+        "id": "D",
+        "label": "说“低报 60% 太明显了，我帮你偷偷低报 30% 吧”。",
+        "subtext": "本质仍是故意伪造单证协助逃税，同样违法且毫无底线"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "外贸合规铁律：**「可以帮客户合法节税（如办 RCEP/Form E 原产地证、优化精准 HS 归类、合理拆分设计费/运费），但绝不签发虚假低报商业发票！」** 欧美与越来越多新兴市场已打通单证比对系统，一旦因为你盖章的假发票被目的港海关查扣，货款纠纷与黑名单反噬全会砸回卖方！",
+    "pitfall": "很多新手误以为“目的港清关发票随便帮客户改个数字反正中国海关看不见”——大错特错！一旦涉案或客户借此在银行拒付（L/C）或遇保险理赔（保险只按发票金额赔！），假发票会把你坑到万劫不复！",
+    "modelResponse": "I completely understand wanting to keep landed duties lean, but our export compliance and bank-settlement audit strictly require the Commercial Invoice to match the actual USD 40,000 transaction value—so we aren't able to issue an under-valued invoice. Beyond compliance, a 60% valuation drop is an instant red flag for customs valuation audits and often triggers costly holds, penalties, and insurance gaps. Let's look at legal ways to optimize duty instead, such as verifying the most accurate HS code or checking if a Certificate of Origin applies!"
+  }
+]

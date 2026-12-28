@@ -1,0 +1,2082 @@
+[
+  {
+    "id": "fr-s1-01",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "FCL (Full Container Load)",
+    "frontSubtitle": "海运整箱运输（门到门 / 堆场到堆场 CY-CY）",
+    "difficulty": "核心",
+    "coreLogic": "FCL 指单一托运人独占整个集装箱（20GP/40GP/40HQ 等）的国际海运模式，通常按 CY-CY（Container Yard to Container Yard）交接：工厂拖空柜装箱封铅封还重柜至码头，目的港整柜提走拆箱，货损低、时效稳、不受同柜他人查验牵连。",
+    "mnemonic": "独享一柜走整箱（FCL），CY 到 CY 封铅封；货满 15 方比拼箱，防查防损最省心。",
+    "pitfall": "很多新手觉得“不满 28 方就该走拼箱”，结果 17 CBM 走 LCL 在目的港被收 USD 2,500+ 天价拆箱/目的港杂费，反而比直接包一个 20GP 整柜贵出一大截！只要货量超过 14–15 CBM，OP 必须主动给客户算 FCL vs LCL 总落地价对比！",
+    "examples": [
+      {
+        "text": "Since your shipment totals 18 CBM, moving it as 1x20'GP FCL is both faster and cheaper at destination than LCL.",
+        "translation": "鉴于您这批货总方数达 18 立方米，走 1 个 20 尺整柜在目的港既更快又比拼箱更便宜。",
+        "note": "帮客户算总账是专业货代客服的核心加分项"
+      },
+      {
+        "text": "FCL CY-CY means the shipper loads and seals the container at origin, and the consignee unloads it at destination.",
+        "translation": "整箱 CY-CY 意味着发货人在起运港装箱封铅封，收货人在目的港拆箱提货。",
+        "note": "CY = Container Yard（集装箱堆场）"
+      }
+    ],
+    "tags": ["FCL整箱", "CY-CY", "方案比价"]
+  },
+  {
+    "id": "fr-s1-02",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "LCL (Less than Container Load)",
+    "frontSubtitle": "海运拼箱散货（CFS-CFS 集装箱货运站交接）",
+    "difficulty": "核心",
+    "coreLogic": "LCL 指货量不足整柜（通常 1–13 CBM）时，由拼箱庄家（Consolidator / Co-loader）在起运港 CFS 散货仓将多家货主的货物拼装入同一集装箱，运抵目的港 CFS 拆箱后各凭分单（HBL）清关提货。",
+    "mnemonic": "散货不够塞一柜，进 CFS 仓走拼箱（LCL）；一票查验全柜等，目的港收费要盯紧。",
+    "pitfall": "LCL 两大深坑：①「一票被查，全柜连坐」——同柜只要有别家混入夹带/仿牌被海关扣查，整柜延迟放行且掏箱查验费按方分摊；②「零海运费陷阱」——部分起运港报 $0 甚至负海运费（退佣），目的港向收货人狂收高额 CISF/拆箱费引发收货人弃货投诉！",
+    "examples": [
+      {
+        "text": "Please deliver the 4.5 CBM LCL cargo to our designated CFS warehouse before Tuesday 16:00 cut-off.",
+        "translation": "请于周二下午 4 点截仓前将这批 4.5 方的拼箱货送至我司指定 CFS 散货仓。",
+        "note": "CFS = Container Freight Station（集装箱货运站/拼箱仓）"
+      },
+      {
+        "text": "Please note LCL destination charges are billed per CBM/RT at the destination CFS upon deconsolidation.",
+        "translation": "请注意拼箱目的港费用将在目的港拆箱站按方/计费吨实收。",
+        "note": "报价前务必向客户列明目的港收费标准（Destination Local Charges）"
+      }
+    ],
+    "tags": ["LCL拼箱", "CFS散货仓", "目的港杂费"]
+  },
+  {
+    "id": "fr-s1-03",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "20'GP / 20'DC (20ft General Purpose)",
+    "frontSubtitle": "20 尺标准小柜（重货主力柜型）",
+    "difficulty": "核心",
+    "coreLogic": "20 尺干货普柜内部净尺寸约 **5.89m(长) × 2.35m(宽) × 2.39m(高)**，理论容积 33.2 CBM，实际受纸箱缝隙影响通常装 **26–28 CBM**；标箱载重上限约 21–28 吨（视船司配载与目的港道路限重，实际常控在 **17.5–21 吨**以内）。最适合五金、石材、化工、紧固件等高密度重货。",
+    "mnemonic": "20 小柜长五九、宽高二三五；实装二八方，重货最拿手。",
+    "pitfall": "算装柜千万别拿理论容积 33.2 CBM 满打满算！客户报 31 CBM 货你说一个 20GP 装得下，装柜当天剩 40 箱塞不进柜门，亏舱改配或甩尾货全算 OP 背锅！此外美线 20GP 货重超 17.3 吨需用三轴车架（Tri-axle）加收高额超重费！",
+    "examples": [
+      {
+        "text": "A standard 20'GP holds roughly 28 CBM of cartoned cargo; for 30 CBM, we'll need to upgrade to a 40'GP.",
+        "translation": "一个标准 20 尺小柜大约实装 28 方纸箱货；30 方需要升级订 40 尺平柜。",
+        "note": "纸箱货永远按 28 CBM 为 20GP 安全上限测算"
+      },
+      {
+        "text": "Because the steel parts weigh 22 MT, please verify the carrier's 20'GP heavy-weight limit and overweight surcharge.",
+        "translation": "由于这批钢件重达 22 吨，请核实船司 20 尺小柜的限重标准及超重附加费。",
+        "note": "重货订舱必须提前向船司报重货申请（Heavy Weight Approval）"
+      }
+    ],
+    "tags": ["20GP", "柜型尺寸", "重货限重"]
+  },
+  {
+    "id": "fr-s1-04",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "40'GP (40ft General Purpose)",
+    "frontSubtitle": "40 尺标准平柜",
+    "difficulty": "核心",
+    "coreLogic": "40 尺标准干货平柜内部净尺寸约 **12.03m(长) × 2.35m(宽) × 2.39m(高)**，理论容积 67.7 CBM，实际可装 **56–58 CBM**，常规限重约 26–28 吨（并非 20GP 限重的两倍！）。因为 40HQ 与 40GP 海运费经常同价或只贵 $50–$100，目前市场使用率已被 40HQ 大幅替代。",
+    "mnemonic": "40 平柜十二米，实装五八方；运价贴近高柜价，能上高柜不上平。",
+    "pitfall": "新手极易犯「40GP 能装 20GP 两倍重量（44 吨）」的致命幻觉！实际上 40GP 和 20GP 的集装箱结构最大总重（Max Gross Weight）都在 30.48 吨左右，扣除 40GP 更重的箱皮（约 3.8 吨），40GP 允许装的货重有时甚至比 20GP 重柜还低！",
+    "examples": [
+      {
+        "text": "A 40'GP fits around 58 CBM, but since 40'HQ costs almost the same on this lane, upgrading gives you 10 extra CBM.",
+        "translation": "40 尺平柜大约装 58 方，但这条航线 40 高柜几乎同价，升级能多装 10 个方。",
+        "note": "主动提醒客户换 40HQ 可大幅拉低单件海运成本"
+      },
+      {
+        "text": "Please double-check gross weight—a 40'GP cannot legally carry double the payload of a 20'GP.",
+        "translation": "请务必复核毛重——40 尺平柜法律上绝不能装载 20 尺小柜两倍的货重。",
+        "note": "公路底盘与箱体钢架均有约 26–28 MT 物理承重上限"
+      }
+    ],
+    "tags": ["40GP", "柜型对比", "载重误区"]
+  },
+  {
+    "id": "fr-s1-05",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "40'HQ / 40'HC (40ft High Cube)",
+    "frontSubtitle": "40 尺超高柜（全球海运性价比之王）",
+    "difficulty": "核心",
+    "coreLogic": "40 尺高柜比 40GP 高出整整 1 英尺（约 30 cm），内部净尺寸约 **12.03m(长) × 2.35m(宽) × 2.69m(高)**（注意门框净高约 2.58m！），理论容积 76.3 CBM，实际可装 **66–68 CBM**，最大载货量约 26–28 吨。适用于家具、服装、家电、电商泡货等绝大多数出口整柜。",
+    "mnemonic": "40 高柜高二米七，实装六八方；门框二五八要记住，超高叉车别撞框。",
+    "pitfall": "OP 和仓库最容易踩的「门框高度坑」：40HQ 箱内净高 2.69m，但**集装箱门框净高只有 2.58m**！客户按 2.65m 做了一体木箱或打托高度，拉到门前死活塞不进柜门，现场拆木箱返工直接误船！",
+    "examples": [
+      {
+        "text": "Your 65 CBM furniture shipment fits neatly into 1x40'HQ, just keep single crate height under 2.55m to clear the door frame.",
+        "translation": "您 65 方的家具刚好装 1 个 40 高柜，只要单件木箱高度控制在 2.55 米以内过门框即可。",
+        "note": "门高 2.58m 留 3cm 操作余量 = 2.55m 安全线"
+      },
+      {
+        "text": "40'HQ equipment is tight at Yantian this week—please confirm booking early to secure container release.",
+        "translation": "本周盐田港 40 高柜缺箱较紧，请尽早确认订舱以便提前提空柜。",
+        "note": "旺季 40HQ 常出现提柜难（Equipment Shortage）"
+      }
+    ],
+    "tags": ["40HQ", "门框净高", "实装68方"]
+  },
+  {
+    "id": "fr-s1-06",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "45'HQ (45ft High Cube)",
+    "frontSubtitle": "45 尺加长超高柜（美线轻泡货利器）",
+    "difficulty": "高频",
+    "coreLogic": "45 尺高柜内部净尺寸约 **13.55m(长) × 2.35m(宽) × 2.69m(高)**，理论容积 86 CBM，实际可装 **76–78 CBM**，比 40HQ 多出约 10 CBM 空间。在美西/美东快船及亚马逊 FBA 轻泡货航线中非常受欢迎，运费通常约为 40HQ 的 1.25 倍。",
+    "mnemonic": "45 高柜十三米半，实装七八方；美线轻泡最划算，偏港拖车先核查。",
+    "pitfall": "不是所有港口和船司都支持 45HQ！且很多国家（尤其欧洲部分内陆城镇和南美）对 45 尺超长车架有严格公路通行限制，盲目接 45HQ 订舱却没核实目的港拖车行能否派送，货到港直接卡在码头拖不出去！",
+    "examples": [
+      {
+        "text": "For 76 CBM of lightweight plush toys to Los Angeles, 1x45'HQ saves significant cost compared to 1x40'HQ + LCL.",
+        "translation": "发往洛杉矶的 76 方轻泡毛绒玩具，订 1 个 45 高柜比“1 个 40 高柜 + 拼箱”省钱得多。",
+        "note": "70–78 CBM 的美线泡货是 45HQ 黄金区间"
+      },
+      {
+        "text": "Let's confirm 45'HQ equipment availability and destination chassis access before locking the booking.",
+        "translation": "在锁定订舱前，我们先核实一下 45 高柜的空箱库存及目的港拖车车架通行权限。",
+        "note": "45HQ 缺箱率远高于 40HQ，务必先查空箱池"
+      }
+    ],
+    "tags": ["45HQ", "美线轻泡", "拖车限制"]
+  },
+  {
+    "id": "fr-s1-07",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "RF / RH (Reefer Container)",
+    "frontSubtitle": "20RF / 40RH 冷藏/冷冻温控柜",
+    "difficulty": "高频",
+    "coreLogic": "冷柜内置制冷机组，温控范围通常在 **-25°C 至 +25°C**，用于海鲜冻肉、水果蔬菜、药品及精密温敏化工品。因箱体加厚保温层且前端含制冷机，内部容积略小于普柜（40RH 实装约 58–60 CBM）。订舱必须写死三大参数：**设定温度（Temp）、通风口开度（Ventilation，如 25% Open）、湿度（Humidity）**。",
+    "mnemonic": "冷柜三参不能漏（温度/通风/湿度）；装货严禁超红线，预冷进港盯插电。",
+    "pitfall": "冷柜两大毁货赔穿红线：①装货高度**绝对不可超过箱壁顶部红色装货线（Red Load Line）**，堵死冷风回风循环会导致全柜水果熟烂！②冷柜属于自带温控但**靠码头/船上插电（Plug-in）维持制冷**，进港前务必确认是否需提前预冷（Pre-cooling）及拖车带发电机（Genset）！",
+    "examples": [
+      {
+        "text": "Please confirm exact reefer settings: temperature -18°C, vents closed (0%), and no pre-cooling required.",
+        "translation": "请确认准确冷柜参数：设定温度零下 18 度、通风口关闭（0%），无需提前预冷。",
+        "note": "冷冻货通风口通常关闭，鲜活果蔬需按比例开启通风"
+      },
+      {
+        "text": "Remind the factory never to stack cartons above the red load line inside the 40'RH, or airflow will be blocked.",
+        "translation": "务必提醒工厂装 40 高冷柜时绝不能超过红色装货线，否则会堵死冷风循环。",
+        "note": "货损理赔时船司调取装箱照一旦见超红线直接免责拒赔"
+      }
+    ],
+    "tags": ["冷柜RF/RH", "温控通风", "红色装货线"]
+  },
+  {
+    "id": "fr-s1-08",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "OT (Open Top Container)",
+    "frontSubtitle": "开顶柜（超高件 / 顶部吊装专用特种柜）",
+    "difficulty": "高频",
+    "coreLogic": "20OT / 40OT 顶部取消固定钢顶，改用可拆卸活动顶梁 + 防水篷布（Tarpaulin）覆盖，专门装载**高度超过 2.58m 的超高件（Over-Height OOG）**或重型机械、玻璃板等必须从顶部用行车吊装（Top-loading）的货物。",
+    "mnemonic": "超高吊装选开顶（OT），分为超限（OOG）与不超限（In-Gauge）；订舱必交三视图，绑扎加固莫马虎。",
+    "pitfall": "开顶柜订舱时，OP 必须区分 **In-Gauge（虽顶吊但货高未超出箱顶，可盖篷布不占上方舱位）** 与 **Out-of-Gauge / OOG（超高顶出箱外，必须向船司买死上方空舱位 Slot Loss，运价翻倍甚至三倍！）**；未如实报超高尺寸拉到码头直接拒收！",
+    "examples": [
+      {
+        "text": "The CNC machine is 2.95m tall, so we need a 40'OT (Out-of-Gauge) with detailed dimension drawings for carrier approval.",
+        "translation": "这台数控机床高 2.95 米，需要申请 40 尺超高开顶柜（OOG），请提供详细尺寸三视图供船司审批。",
+        "note": "特种柜报价和批舱必须附准确长宽高、单重及重心图"
+      },
+      {
+        "text": "If the cargo height stays under 2.28m inside a 20'OT, it qualifies as In-Gauge—much cheaper than OOG.",
+        "translation": "若 20 尺开顶柜内货高控制在 2.28 米以内，即属于不超限（In-Gauge），运费远低于超限价。",
+        "note": "开顶柜顶梁和门楣略低于普柜，需精确核算是否触顶"
+      }
+    ],
+    "tags": ["开顶柜OT", "OOG超限", "特种柜审批"]
+  },
+  {
+    "id": "fr-s1-09",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "FR (Flat Rack Container)",
+    "frontSubtitle": "框架柜（超宽/超高/超重特大件专用）",
+    "difficulty": "高频",
+    "coreLogic": "20FR / 40FR 无顶壁、无两侧侧壁，仅保留极高强度的加厚钢底板和两端可折叠/固定端壁，专为**超宽（>2.35m）、超高、超重（可达 35–45 吨）**的挖掘机、游艇、变压器、大型钢结构等超大件设计。",
+    "mnemonic": "超宽超高超大件，四面通风框架柜（FR）；算清左右前超尺，绑扎证明必配齐。",
+    "pitfall": "框架柜三大巨坑：①**底板极厚**（40FR 钢底板厚达约 60cm！），箱面离地极高，核超高时务必扣除底板厚度！②**必须提前确认绑扎方案与绑扎证书（Lashing Certificate）**；③超宽/超高可能占用船上 2–6 个普通集装箱舱位（Lost Slots），漏报 5 厘米宽就可能多赔一整排空箱舱位费！",
+    "examples": [
+      {
+        "text": "The excavator is 3.1m wide and 28 MT—we must quote a 40'FR OOG including port lashing and securing fees.",
+        "translation": "这台挖掘机宽 3.1 米、重 28 吨，必须报 40 尺超限框架柜，并把码头绑扎加固费含进去。",
+        "note": "Lashing & Securing（绑扎加固）及吊机费是框架柜核心成本项"
+      },
+      {
+        "text": "Please verify the exact overhang on left, right, and top so the carrier can calculate exact lost slots.",
+        "translation": "请核准左、右及顶部精确超限尺寸，以便船司核算准确亏舱位数量。",
+        "note": "Overhang / Over-width / Over-height 必须精确到厘米"
+      }
+    ],
+    "tags": ["框架柜FR", "OOG大件", "绑扎加固"]
+  },
+  {
+    "id": "fr-s1-10",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "ISO Tank Container",
+    "frontSubtitle": "罐式集装箱（散装液体 / 液体危险品专用）",
+    "difficulty": "进阶",
+    "coreLogic": "ISO Tank 是在标准 20 尺集装箱钢框架内嵌入不锈钢压力罐体（常见容积 21,000–26,000 升），专门用于散装液体化工品、食品级食用油/红酒及液体危险品海运，单罐装载量比桶装 20GP 多出 45% 且免包装废桶。",
+    "mnemonic": "散液化工选罐箱（ISO Tank），装液严守八到九五满；清洁证明加危包，免箱租金要谈好。",
+    "pitfall": "ISO Tank 装液死红线：**绝不能装得太满（通常 ≤95% 留热胀冷缩空间），也绝不能装在 20%–80% 的半满危险区间**——液体在海浪中剧烈晃动产生「自由液面效应（Sloshing）」会导致集装箱拖车侧翻或船体失衡，码头直接拒装！",
+    "examples": [
+      {
+        "text": "Ensure the ISO Tank is filled between 80% and 95% capacity to prevent hazardous liquid sloshing during transit.",
+        "translation": "请确保罐箱充装率控制在 80% 至 95% 之间，以防海运途中液体剧烈晃动引发危险。",
+        "note": "充装率低于 80% 极易引发重车拐弯侧翻事故"
+      },
+      {
+        "text": "A valid Tank Cleaning Certificate and IMDG Dangerous Goods Declaration are mandatory prior to loading.",
+        "translation": "装货前必须提供有效的洗箱证明及海运危品申报单（IMDG DGD）。",
+        "note": "ISO Tank 多为租箱（SOC），还空前必须按规定清洗"
+      }
+    ],
+    "tags": ["ISOTank", "液体化工", "充装红线"]
+  },
+  {
+    "id": "fr-s1-11",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "SOC vs COC Container",
+    "frontSubtitle": "货主自备箱（SOC）vs 船东箱（COC）",
+    "difficulty": "高频",
+    "coreLogic": "COC（Carrier Owned Container）指使用船公司提供的集装箱，目的港拆空后必须按期还空否则收高额滞箱费（Detention）；SOC（Shipper Owned Container）指由发货人/收货人或租箱公司自带的合规集装箱，只向船司买舱位（Slot），目的港不产生船东滞箱费（但仍可能产生码头滞港费 Demurrage！）。",
+    "mnemonic": "船东箱叫 COC，超期还空罚 Detention；自备箱叫 SOC，免滞箱但查 CSC 安全牌！",
+    "pitfall": "SOC 两大隐形坑：①不是随便买个二手旧箱就能上船！SOC 集装箱门上必须贴有有效期内的 **CSC 国际安全铭牌（Container Safety Convention Plate）** 且经检验适货，否则码头直接拒装；②SOC 免的是船司滞箱费（Detention），但重柜堆在码头超期一样照收码头堆存费（Demurrage/Storage）！",
+    "examples": [
+      {
+        "text": "For remote African inland destinations with long transit times, using an SOC avoids sky-high carrier detention fees.",
+        "translation": "发往非洲内陆偏远点且周转极慢的货物，使用自备箱（SOC）可避免天价船东滞箱费。",
+        "note": "中亚铁路、俄罗斯、偏远非洲工程项目极常用 SOC"
+      },
+      {
+        "text": "Please provide the SOC container's valid CSC safety plate photo and ownership certificate when booking.",
+        "translation": "订舱时请提供该自备箱有效的 CSC 安全铭牌照片及箱主证明。",
+        "note": "无有效 CSC 牌照的 SOC 船司绝不接载"
+      }
+    ],
+    "tags": ["SOC自备箱", "COC船东箱", "CSC铭牌"]
+  },
+  {
+    "id": "fr-s1-12",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "TEU & FEU (Container Units)",
+    "frontSubtitle": "20 尺标准箱（TEU）与 40 尺标准箱（FEU）",
+    "difficulty": "核心",
+    "coreLogic": "TEU（Twenty-foot Equivalent Unit）即国际航运最通用的 20 尺标准箱统计单位（1×20GP = 1 TEU）；FEU（Forty-foot Equivalent Unit）指 40 尺标准箱（1×40GP/40HQ = 1 FEU = 2 TEU）。船司运力、合约货量（MQC）和航线运价表普遍以 `/TEU` 或 `/FEU` 表达。",
+    "mnemonic": "20 尺叫 1 TEU，40 尺叫 1 FEU（等于 2 TEU）；看清附加费按柜（per CNTR）还是按 TEU 算！",
+    "pitfall": "看船司海运费与附加费报价表（尤其是 BAF、GRI、PSS、EBS）时，务必瞪大眼睛看单位是 **`per TEU`** 还是 **`per Container / per B/L`**！如果附加费写着 `GRI USD 500/TEU`，那你订一个 40HQ 就要乘以 2 收 USD 1,000——算漏直接亏掉 USD 500！",
+    "examples": [
+      {
+        "text": "Our annual carrier contract commits to an MQC of 500 TEU across Asia–Europe lanes.",
+        "translation": "我司与船司的年度合约承诺亚欧航线最低货量（MQC）为 500 个标准箱。",
+        "note": "MQC = Minimum Quantity Commitment（合约最低承运箱量）"
+      },
+      {
+        "text": "Watch out: the new PSS is USD 300 per TEU, which means USD 600 for your 40'HQ.",
+        "translation": "注意：新旺季附加费是每 TEU 300 美金，也就是说你这个 40 高柜要收 600 美金。",
+        "note": "PSS = Peak Season Surcharge（旺季附加费）"
+      }
+    ],
+    "tags": ["TEU/FEU", "附加费核算", "航运运价"]
+  },
+  {
+    "id": "fr-s1-13",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "LCL 计费吨 RT & W/M (Weight or Measurement)",
+    "frontSubtitle": "海运拼箱体积与重量择大计费法则",
+    "difficulty": "核心",
+    "coreLogic": "海运拼箱普遍按 **RT（Revenue Ton，计费吨）** 计价，遵循 **W/M（Weight or Measurement，择大计费）** 原则：常规航线 1 CBM = 1,000 kg（1 MT），分别算出货物的体积方数（CBM）和毛重吨数（MT），**哪个数值大就按哪个收钱**！例如：2.5 CBM、毛重 3.8 MT 的重货，计费吨 = **3.8 RT**。",
+    "mnemonic": "海运拼箱看 W/M，体积吨与重量吨谁大按谁算（RT）；毛重超方按吨算，别光看方数算漏钱！",
+    "pitfall": "新人报拼箱价最常犯的错就是只问客户“有几方”，没问毛重！客户报 2 CBM 报价按 2 RT 报了 $120，进仓过磅发现是 4.6 吨铸铁件（4.6 RT），实际成本翻倍直接倒贴！问拼箱询价永远同时要 **`Dimensions + Gross Weight`**！",
+    "examples": [
+      {
+        "text": "LCL freight is billed on a W/M basis (1 CBM = 1,000 kg): since 3.8 MT exceeds 2.5 CBM, chargeable volume is 3.8 RT.",
+        "translation": "拼箱运费按 W/M 择大计费（1 方 = 1 吨）：由于 3.8 吨大于 2.5 方，计费吨为 3.8 RT。",
+        "note": "RT = Revenue Ton（运费吨/计费吨）"
+      },
+      {
+        "text": "Always confirm both gross weight and carton dimensions before quoting LCL rates.",
+        "translation": "报拼箱价前务必同时确认货物的毛重和外箱尺寸。",
+        "note": "不规则散货或打托货还需按外接最大长宽高计方"
+      }
+    ],
+    "tags": ["W/M择大", "RT计费吨", "拼箱核价"]
+  },
+  {
+    "id": "fr-s1-14",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "LCL 重泡比差异（1:1000 vs 1:500 / 1:363）与最低计费",
+    "frontSubtitle": "欧线/美线拼箱重货换算比例暗坑",
+    "difficulty": "高频",
+    "coreLogic": "虽然教科书写海运 1 CBM = 1,000 kg，但真实国际货代一线各航线重泡比大不相同：**东南亚/日韩/基础欧港多为 1:1000**；**欧洲内陆点与部分欧线拼箱庄家常用 1:500 或 1:750**；**美国内陆点（IPI/美线拼箱）普遍采用 1:363 kg（即每 363 kg 折算 1 CBM！）**。同时拼箱普遍设最低计费（Min. 1 CBM / Min. 2 CBM）。",
+    "mnemonic": "海拼并非全千比，欧线常按五百起；美线内陆 1:363，不足一方按一计！",
+    "pitfall": "巨坑预警：发往美国芝加哥的 1.5 CBM、毛重 900 kg 拼箱货，新手按 1:1000 算成 1.5 RT 报价，结果美线庄家按 `1:363` 折算成 `900 ÷ 363 = 2.48 RT`（进位 2.5 RT 或 3 RT）账单直接暴涨 65%！问庄家拼箱价必须顺口问一句 **`What's the W/M ratio?`**！",
+    "examples": [
+      {
+        "text": "Watch the US inland LCL ratio: at 1 CBM = 363 kg, a 900 kg shipment bills at 2.48 RT even if it only measures 1.5 CBM.",
+        "translation": "注意美国内陆拼箱比例：按 1 方 = 363 公斤算，900 公斤的货哪怕只有 1.5 方也要按 2.48 计费吨收费。",
+        "note": "美线 IPI（内陆转运）因为公路限重，重泡比极其严格"
+      },
+      {
+        "text": "Our LCL tariff carries a minimum charge of 1 CBM (Min. 1 RT), even for a 0.4 CBM parcel.",
+        "translation": "我司拼箱运价最低起收 1 个方（Min. 1 RT），哪怕只有 0.4 方的散货也按 1 方计费。",
+        "note": "部分偏港拼箱最低起收甚至为 Min. 2 CBM 或 Min. 3 CBM"
+      }
+    ],
+    "tags": ["1:363美线", "最低计费", "拼箱暗坑"]
+  },
+  {
+    "id": "fr-s1-15",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "VGM (Verified Gross Mass)",
+    "frontSubtitle": "SOLAS 公约集装箱经核实总重（货重 + 箱皮重）",
+    "difficulty": "核心",
+    "coreLogic": "根据国际海事组织 SOLAS 公约，所有海运出口重柜装船前必须申报精确的 **VGM = 货物毛重（含托盘/垫料/包装）+ 集装箱自身皮重（Tare Weight）**。称重分两种合法方式：**方法一（整体过地磅，重柜总重减车头车架）** 或 **方法二（累加所有货重包装后再加箱门标注的皮重）**。",
+    "mnemonic": "VGM 等于货毛重加箱皮重，无 VGM 坚决不装船（No VGM, No Load）；误差超限罚改单！",
+    "pitfall": "OP 最容易犯的两种 VGM 低级惨案：①**忘加集装箱皮重（Tare Weight，20GP 约 2.2 吨、40HQ 约 3.8 吨）**，直接把提单货重当 VGM 提交，触发港口核查超差（±5% 或 ±1 吨）被扣柜罚款！②漏过 VGM 截单时间导致整柜被直接甩船！",
+    "examples": [
+      {
+        "text": "Remember: VGM equals cargo gross weight plus container tare weight (printed on the container door)—never submit cargo weight alone!",
+        "translation": "切记：VGM 等于货物毛重加上印在柜门上的集装箱皮重——绝不要只填货重！",
+        "note": "装箱时务必让车队拍清晰柜门上的 Tare Weight 数字"
+      },
+      {
+        "text": "Per SOLAS rules, 'No VGM, No Load' is strictly enforced—please submit VGM before Friday 12:00 cut-off.",
+        "translation": "依据 SOLAS 公约，码头严执行“无 VGM 不装船”——请于周五中午 12 点截重前提交。",
+        "note": "晚提交或改 VGM 船司常收 USD 50–100/柜改单费"
+      }
+    ],
+    "tags": ["VGM", "SOLAS公约", "柜门皮重"]
+  },
+  {
+    "id": "fr-s1-16",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "Tare Weight / Payload / Max Gross Weight",
+    "frontSubtitle": "集装箱门板三大重量铭牌指标",
+    "difficulty": "高频",
+    "coreLogic": "打开任何集装箱右箱门都能看到三组核心数字：**MAX. GROSS（最大总重，如 30,480 kg）**、**TARE（空箱自重/皮重，如 3,750 kg）**、**MAX. PAYLOAD / NET（最大允许装货净重 = MAX. GROSS − TARE，如 26,730 kg）**。三者构成严丝合缝的物理承重公式。",
+    "mnemonic": "箱门三数记心间：最大总重（Max Gross）减皮重（Tare），剩下才是能装货（Payload）！",
+    "pitfall": "别以为 `MAX. PAYLOAD` 写着 28 吨你就能随便装 28 吨！除了集装箱本身承重，还要同时满足**起运港公路治超限重 + 船司航线配载限重 + 目的港公路桥梁限重**（取四者最小值），否则货拉出厂就被交警扣车罚款或目的港根本上不了高速！",
+    "examples": [
+      {
+        "text": "Although the container door lists a 26.7 MT Max Payload, US highway regulations cap standard 40'HQ cargo weight near 19.9 MT.",
+        "translation": "虽然柜门标明最大载重 26.7 吨，但美国公路法规通常将标准 40 高柜货重限制在 19.9 吨左右。",
+        "note": "出口欧美内陆点（Door/IPI）必须先核查当地公路限重"
+      },
+      {
+        "text": "Please send us a clear photo of the container door showing the container number and Tare Weight for VGM filing.",
+        "translation": "请发一张清晰的柜门照，拍清箱号和空箱皮重以便我们申报 VGM。",
+        "note": "同是 40HQ 不同批次皮重在 3,600–4,000 kg 间浮动，必须以实拍为准"
+      }
+    ],
+    "tags": ["箱门铭牌", "皮重Tare", "公路限重"]
+  },
+  {
+    "id": "fr-s1-17",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "空运体积重（÷6000 / 1:167）与计费重 CW",
+    "frontSubtitle": "国际空运泡重比与 Chargeable Weight 核心算法",
+    "difficulty": "核心",
+    "coreLogic": "国际普货空运统一标准泡重比为 **1 CBM = 166.67 kg（简称 1:167）**，核心公式：**体积重（Volumetric Weight, kg）= 长(cm) × 宽(cm) × 高(cm) ÷ 6000**（或 `总方数 CBM × 166.67`）。**计费重（Chargeable Weight, CW）= Max（实际毛重 Gross Weight，体积重 Volumetric Weight）**，择大计费！",
+    "mnemonic": "普货空运除六千（1 方等于 167 公斤），实重泡重比大小，谁大按谁算 CW！（国际商业快递多除 5000 别搞混！）",
+    "pitfall": "空运 OP 最易栽跟头的两大细节：①把**普货空运（Air Freight，除 6000 / 1:167）**与**国际商业快递（DHL/UPS/FedEx，除 5000 / 1:200）**公式搞混，算差整整 20% 运费！②单件尺寸进位误差——航空公司安检过机激光测量往往按单箱最大凸出鼓包边进位，软纸箱涨箱 2cm 整票计费重可能暴涨 10%！",
+    "examples": [
+      {
+        "text": "For air freight, volumetric weight is L×W×H (cm) / 6000 (1 CBM = 167 kg); chargeable weight is the greater of actual or volumetric weight.",
+        "translation": "国际空运体积重按长宽高（厘米）除以 6000（即 1 方 = 167 公斤）算，计费重取实重与体积重较大者。",
+        "note": "进位规则：国际空运计费重通常以 0.5 kg 或 1 kg 向上进位"
+      },
+      {
+        "text": "Your cargo weighs 320 kg actual but measures 3.0 CBM (500 kg volumetric), so the airline bills on 500 kg CW.",
+        "translation": "您的货实重 320 公斤但体积 3 方（体积重 500 公斤），因此航司按 500 公斤计费重（CW）收费。",
+        "note": "泡重高于实重的货称为泡货（Volumetric / Bulky Cargo）"
+      }
+    ],
+    "tags": ["空运除6000", "1:167", "计费重CW"]
+  },
+  {
+    "id": "fr-s1-18",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "空运等级运价（M/N/+45/+100/+300/+500/+1000）与“靠级省钱”",
+    "frontSubtitle": "国际空运阶梯重量段及靠级计费实操技巧",
+    "difficulty": "高频",
+    "coreLogic": "航空公司运价按计费重分等级：**M（最低运费）**、**N（45kg 以下标准价）**、**+45kg**、**+100kg**、**+300kg**、**+500kg**、**+1000kg**，重量越重单价越便宜。**「靠级计费（Break-even Weight）」**：当实重接近下一更低单价门槛时，直接按下一档最低重量虚报计费重反而总价更便宜！",
+    "mnemonic": "四五一百三五千，阶梯越重价越低；临门差重巧“靠级”，多算公斤反省钱！",
+    "pitfall": "算个真账你就秒懂：假设 `+100kg` 单价 RMB 32/kg，`+300kg` 单价 RMB 25/kg。客户计费重 **260 kg**，新手直接按 `260 × 32 = RMB 8,320` 报出；老手立刻触发靠级：`300 × 25 = RMB 7,500`！整整省下 RMB 820！不懂靠级不仅报价输给同行，还会被专业客户笑话不专业！",
+    "examples": [
+      {
+        "text": "Although your chargeable weight is 260 kg, rating it at the +300 kg break-even tier actually lowers your total air freight by RMB 820!",
+        "translation": "虽然您的计费重是 260 公斤，但靠级按 +300 公斤档位计费反而能帮您总空运费直省 820 元！",
+        "note": "帮客户主动靠级计费，极易瞬间建立信任拿单"
+      },
+      {
+        "text": "Below 45 kg, air freight is billed at the 'N' rate or Minimum charge (M), so small shipments often cost less via courier.",
+        "translation": "45 公斤以下空运按 N 级价或最低起收费（M）计算，因此极小件走商业快递往往更划算。",
+        "note": "常规普货通常超过 45 kg 后走传统空运才比商业快递有价格优势"
+      }
+    ],
+    "tags": ["空运等级价", "靠级省钱", "Break-even"]
+  },
+  {
+    "id": "fr-s1-19",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "空运分泡（Split Volume / 吃泡配载）",
+    "frontSubtitle": "泡货与重货混搭打板时的利润与省钱黑话",
+    "difficulty": "进阶",
+    "coreLogic": "航空包板庄家收货时，若能把客户的高密度重货（如金属件，1 方 400 kg）和轻泡货（如羽绒服，1 方 80 kg）混打在同一块航空集装板（ULD）上，就能把轻泡货多余的“泡重”消化掉！庄家为了吸引泡货，常让利给客户**「分泡」**（如“五五分泡”：体积重减实重的差额只收一半，或按 1:300 计泡）。",
+    "mnemonic": "重泡混打上航空板，多出泡重可让利；五五分泡算差额，实重加半泡即 CW！",
+    "pitfall": "算分泡千万别把公式算反！例：实重 200 kg，体积 3 CBM（标准泡重 500 kg，泡差 = 300 kg）。**五五分泡（50/50 split）**的计费重 = `200 + 300 × 50% = 350 kg`（不是 500 ÷ 2 = 250 kg！）。另外**旺季爆仓时庄家通常取消分泡**，报价前必须先跟空运庄家确认当天是否收分泡！",
+    "examples": [
+      {
+        "text": "Our air consolidator offers a 50/50 volume split on this flight, reducing your chargeable weight from 500 kg down to 350 kg.",
+        "translation": "我们空运包板庄家在这个航班给到五五分泡，能把您的计费重从 500 公斤降到 350 公斤。",
+        "note": "分泡是空运货代拿下大批量泡货客户的核心杀手锏"
+      },
+      {
+        "text": "During Q4 peak season when space is tight, airlines and co-loaders suspend volume-splitting—all cargo bills at full 1:167.",
+        "translation": "第四季度旺季爆仓时，航司和包板庄家会暂停分泡，所有货物均按足额 1:167 计费。",
+        "note": "旺季切忌未经确认就按淡季分泡价给客户报价"
+      }
+    ],
+    "tags": ["空运分泡", "吃泡打板", "ULD配载"]
+  },
+  {
+    "id": "fr-s1-20",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "运输模式与箱型计费",
+    "frontTitle": "美线内陆限重与 Tri-axle Chassis（三轴超重车架）",
+    "frontSubtitle": "国际海运目的港门点派送（IPI/Door）的隐藏超重雷区",
+    "difficulty": "进阶",
+    "coreLogic": "出口美国的整柜哪怕完全符合海运船司限重（如 20GP 装了 21 吨），但美国联邦及各州公路法规对普通两轴标准车架（Standard Chassis）有严格轴重上限（通常 20GP 货重超 **17.3–17.5 MT**、40HQ 货重超 **19.5–20 MT** 即属公路超重！），必须加钱调配**三轴超重车架（Tri-axle Chassis）**并申请超重通行证（Overweight Permit）。",
+    "mnemonic": "海运能装不代表目的港公路能跑！美线小柜超 17.3 吨、高柜超 19.9 吨，必加三轴车架费！",
+    "pitfall": "做美国 DDP/DDU 门到门或 IPI 内陆点时，如果 OP 没提前拦住客户往 20GP 里狂塞 22 吨瓷砖/钢材，柜子到了洛杉矶港口后普通卡车根本拉不出码头！临时调三轴车架+超重证+港口掏箱倒柜费动辄 USD 1,500–3,500，利润瞬间灰飞烟灭！",
+    "examples": [
+      {
+        "text": "For US door delivery, keeping 20'GP cargo weight under 17.3 MT avoids tri-axle chassis fees and overweight permits.",
+        "translation": "做美国门到门派送时，将 20 尺小柜货重控制在 17.3 吨以内可避免三轴车架费和超重许可证费。",
+        "note": "美线内陆拖车行对货重极其敏感，订舱前必先预警工厂"
+      },
+      {
+        "text": "Since this 20'GP weighs 20.5 MT, we've quoted a tri-axle chassis and state overweight permit for Los Angeles drayage.",
+        "translation": "由于这个 20 尺小柜货重达 20.5 吨，我们在洛杉矶拖车报价中已加上三轴车架及州超重通行证费用。",
+        "note": "Drayage = 码头至附近仓库的短途集装箱卡车拖运"
+      }
+    ],
+    "tags": ["美线限重", "Tri-axle三轴", "Drayage拖车"]
+  },
+  {
+    "id": "fr-s1-21",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "B/L (Bill of Lading) 海运提单三大职能",
+    "frontSubtitle": "货物收据 · 运输契约证明 · 物权凭证（Document of Title）",
+    "difficulty": "核心",
+    "coreLogic": "正本海运提单（Ocean B/L）之所以被称为“海运里的现金支票”，是因为它同时具备三大法定职能：**①货物收据（Receipt of Goods）**证明承运人已按表面状况收到货物；**②运输契约证明（Evidence of Contract of Carriage）**；**③最核心的物权凭证（Document of Title）**——谁合法持有正本提单，谁就拥有整柜货物的所有权与提货权，且可背书转让！",
+    "mnemonic": "海运提单三职能：收据、契约、物权证！物权凭证最金贵，丢了正本赔穿底！",
+    "pitfall": "正本提单绝不能当普通快递单随手乱放！一旦正本提单在邮寄或办公桌上遗失，补签新提单通常需要向船司提交**高达货值 150%–200% 的银行担保函（Bank Guarantee）并登报公示压款 1–2 年**，手续极其惨痛！寄送正本必须走可追踪国际专递（DHL/FedEx）并拍照留存全套扫描件！",
+    "examples": [
+      {
+        "text": "Unlike an Air Waybill, an Original Ocean Bill of Lading is a negotiable document of title controlling cargo ownership.",
+        "translation": "与空运单不同，正本海运提单是控制货物所有权的可转让物权凭证。",
+        "note": "Document of Title（物权凭证）是海运提单区别于 SWB/AWB 的根本分水岭"
+      },
+      {
+        "text": "Never lose a full set of Original B/Ls—re-issuance requires a bank guarantee worth up to 200% of cargo value.",
+        "translation": "绝不能遗失全套正本提单——补签需要高达货值 200% 的银行保函。",
+        "note": "OP 签收和寄出正本提单必须双人核对快递单号"
+      }
+    ],
+    "tags": ["海运提单B/L", "物权凭证", "丢单风险"]
+  },
+  {
+    "id": "fr-s1-22",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "MBL (Master Bill of Lading)",
+    "frontSubtitle": "船东主单（船公司直接签发的母单）",
+    "difficulty": "核心",
+    "coreLogic": "MBL 由实际承运船公司（如 Maersk、MSC、COSCO、CMA、ONE 等）签发。整箱直单时，Shipper/Consignee 可直接显示实际买卖双方；若涉及拼箱、套单、FOB 指定货代或目的港代理清关时，MBL 的 Shipper 是起运港货代、Consignee 是目的港代理（Agent），再由货代另行签发 HBL 给实际货主。",
+    "mnemonic": "船东签发叫 MBL，直接去船司换提货单（D/O）；整箱控货最硬气，省掉目的港代理换单费！",
+    "pitfall": "当 MBL 收货人是**实际买方**时，一旦船司放单或电放，收货人直接凭 MBL 去船公司换 D/O 提货，货代将彻底失去控制权！因此若客户还欠你海运费/港杂费，OP 在没收清费用前绝不能把 MBL 正本寄走或通知船司电放！",
+    "examples": [
+      {
+        "text": "For this FCL shipment, we will issue a direct MBL from COSCO so your consignee can collect the D/O straight from the carrier.",
+        "translation": "这票整箱货我们出中远海运的船东直单（MBL），贵司收货人可直接向船司换提货单。",
+        "note": "整箱出直单 MBL 通常比出 HBL 省掉一笔目的港代理换单费"
+      },
+      {
+        "text": "Under consolidation, the MBL lists our origin office as Shipper and our Hamburg agent as Consignee.",
+        "translation": "拼箱或代理套单模式下，船东主单发货人填我司起运港公司，收货人填汉堡代理。",
+        "note": "此时实际买卖双方信息体现在 HBL（货代分单）上"
+      }
+    ],
+    "tags": ["MBL船东单", "船司放货", "控货权"]
+  },
+  {
+    "id": "fr-s1-23",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "HBL (House Bill of Lading)",
+    "frontSubtitle": "货代分单（无船承运人 NVOCC 签发的子单）",
+    "difficulty": "核心",
+    "coreLogic": "HBL 是具备 **NVOCC 无船承运人资质**的货代签发给实际发货人的提单，必须配套一张 MBL 使用（俗称「套单」）。常见四大用途：①**LCL 拼箱**（一票 MBL 下拆出十几张 HBL 给不同货主）；②**指定货代/目的港收款**（货代凭 MBL 控制大柜，收齐目的港费用后再凭 HBL 放货）；③**三角贸易隐藏真实工厂/运价**；④**信用证灵活出单**（如船司不肯显示的特殊条款由 HBL 配合满足）。",
+    "mnemonic": "货代签发叫 HBL，一主多分配拼箱；目的港先找代理换小提单，确认信用证收不收货代单！",
+    "pitfall": "HBL 两大致命雷区：①如果客户信用证 47A 写着 **`Freight Forwarder's B/L Not Acceptable`**，千万别自作主张出 HBL，否则银行直接拒付！②在部分国家（如某些拉美/非洲港口），海关或收货人清关时对无备案野鸡货代 HBL 极易卡关，发 HBL 前务必核实目的港代理实力与清关资质！",
+    "examples": [
+      {
+        "text": "For LCL shipments, we issue an NVOCC HBL under our consolidated MBL; your buyer clears customs via our destination agent.",
+        "translation": "拼箱货我们在拼箱主单下签发无船承运人货代分单（HBL），您买家通过我司目的港代理换单清关。",
+        "note": "LCL 拼箱必然出 HBL，船公司绝不会为拼箱单票散货直接出 MBL"
+      },
+      {
+        "text": "Before issuing an HBL under an L/C, verify Field 47A doesn't prohibit freight forwarder's B/Ls.",
+        "translation": "信用证项下签发 HBL 前，务必核查 47A 条款没有禁止货代提单。",
+        "note": "按 UCP 600，只要 HBL 以承运人身份签署且 L/C 未明文禁止，银行通常接受"
+      }
+    ],
+    "tags": ["HBL货代单", "NVOCC", "套单操作"]
+  },
+  {
+    "id": "fr-s1-24",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "OBL (Original Bill of Lading)",
+    "frontSubtitle": "全套正本提单（通常三正三副 3/3 Originals）",
+    "difficulty": "核心",
+    "coreLogic": "OBL 是船司或 NVOCC 用防伪专用纸张印制盖章签发的正本海运提单，国际惯例一式 **3 份正本 + 3 份副本（3 Originals + 3 Non-negotiable Copies）**。**「一单提货，余单失效」**：目的港收货人只需交回任意 1 份合法背书的正本提单即可换 D/O 提货，其余 2 份自动作废；但信用证交单或申请改单/电放时，必须交齐全部 **3/3 全套正本**！",
+    "mnemonic": "三正三副印防伪，任一正本可提货；改单电放或交证，三份正本缺一不可！",
+    "pitfall": "OP 最常踩的「只收回两份正本就同意改单/电放」惨案：发货人手滑寄了 1 份正本给买家，又拿着剩下 2 份来找你改 Consignee 或做电放——绝对禁止！只要少收哪怕 1 份正本，流落在外的那 1 份照样能合法提走整柜货，你货代立刻面临全额赔付！",
+    "examples": [
+      {
+        "text": "To switch from Original B/L to Telex Release, all 3/3 original B/Ls must be returned to our counter first.",
+        "translation": "若需从正本提单改为电放，必须先把全部 3/3 全套正本提单退回我司柜台。",
+        "note": "退回全套正本（Full Set Surrender）是改单/电放的绝对铁律"
+      },
+      {
+        "text": "We dispatched the full set of 3/3 Original B/Ls via DHL today—tracking number attached.",
+        "translation": "今日已通过 DHL 寄出全套 3/3 正本提单，追踪单号详见附件。",
+        "note": "信用证项下通常要求 3/3 全套正本经银行流转"
+      }
+    ],
+    "tags": ["正本OBL", "三正三副", "全套收回"]
+  },
+  {
+    "id": "fr-s1-25",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "Telex Release / Surrendered B/L（电放提单）",
+    "frontSubtitle": "起运港收回正本、电报指令目的港凭副本放货",
+    "difficulty": "核心",
+    "coreLogic": "Telex Release（船司常在提单盖 `SURRENDERED` 章）指开船后无需把纸质正本邮寄到国外，发货人向起运港船司/货代结清费用、退回已出正本（如有）并提交**盖公章的书面电放保函（Telex Release LOI）**，起运港即发电子电放指令（及电放号）通知目的港代理凭副本提单放货，完美解决日韩/东南亚近洋航线“船比快递快”的滞港痛点。",
+    "mnemonic": "近洋防滞选电放，收齐费用加公章保函（LOI）；指令一发不可逆，绝不口头批电放！",
+    "pitfall": "OP 保命死红线：**电放指令一旦发往目的港代理/船司，法律上几乎不可逆转！** 绝不能听发货人业务员在微信说“老板同意了你先电放，公章保函明天补”——明天货被提走后客户老板翻脸说没收齐货款没授权电放，货代公司 100% 赔穿底！必须见**真实公司公章扫描件+费用结清**再按发送键！",
+    "examples": [
+      {
+        "text": "Please send back the stamped Telex Release LOI and settle the ocean freight so we can release cargo at Tokyo.",
+        "translation": "请回传盖章电放保函并结清海运费，以便我们通知东京港放货。",
+        "note": "LOI = Letter of Indemnity（保函）"
+      },
+      {
+        "text": "Telex release is completed—attached is the Surrendered B/L copy; consignee can arrange D/O pick-up now.",
+        "translation": "电放已完成，附上盖有 Surrendered 章的电放件，收货人现在即可安排换单提货。",
+        "note": "船司电放通常会收取 USD 35–60/票电放费（Telex Release Fee）"
+      }
+    ],
+    "tags": ["电放Telex", "Surrendered", "公章保函LOI"]
+  },
+  {
+    "id": "fr-s1-26",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "SWB (Sea Waybill) 海运单",
+    "frontSubtitle": "不可转让海运单（凭身份直接提货，零控货功能）",
+    "difficulty": "核心",
+    "coreLogic": "SWB（Non-Negotiable Sea Waybill）只是货物收据和运输合同证明，**绝非物权凭证，不可背书转让**！船一到港，船公司直接通知单上列明的收货人，收货人**无需任何正本单据、无需等发货人电放指令**，仅凭公司身份证明即可直接换单提货！且免邮寄费和电放费，非常适合**100% 预付全款、关联母子公司调拨、长期铁杆大客户**。",
+    "mnemonic": "海运单（SWB）不是物权证，省钱省事不邮寄；到港认人不认单，未收全款坚决拒！",
+    "pitfall": "OP 千万级赔款红线：**一旦客户做 30/70 见提单副本付尾款（还没收到尾款！），OP 却为了省事或省 $45 电放费私自帮客户签了 SWB！** 货一到港买方不付尾款直接合法把货拉走，发货人转头起诉你货代擅自剥夺其控货权，一赔就是整柜货值！签发 SWB 前必须让发货人书面明确确认 **`Confirm to issue SWB`**！",
+    "examples": [
+      {
+        "text": "Warning: A Sea Waybill offers zero cargo-hold control—only select SWB if you have received 100% full payment.",
+        "translation": "风险提示：海运单没有任何控货能力——只有在您已收到 100% 全款时才建议选用 SWB。",
+        "note": "专业 OP 在发 SWB 前主动书面提醒风险，能救命！"
+      },
+      {
+        "text": "For intra-company shipments to your German subsidiary, issuing a Sea Waybill saves courier fees and speeds up D/O release.",
+        "translation": "发往您德国子公司的内部调拨货，出海运单（SWB）可省快递费并加快目的港换单放行。",
+        "note": "SWB 是全球跨国集团内部调拨和电商头程最爱用的单证"
+      }
+    ],
+    "tags": ["海运单SWB", "无物权凭证", "控货红线"]
+  },
+  {
+    "id": "fr-s1-27",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "Straight B/L（记名提单）",
+    "frontSubtitle": "收货人栏写死特定公司名、不可背书转让的海运提单",
+    "difficulty": "高频",
+    "coreLogic": "记名提单在 Consignee（收货人）栏直接填写具体收货人公司全称（如 `ABC Imports GmbH`），**没有 `To Order` 字样**。它**只能由该特定收货人提货，不能通过背书转让给第三方**（所以一旦买方拒收弃货，卖方极难在海上中途转卖给其他买家！）。",
+    "mnemonic": "记名提单写死名，不可背书转他人；欧美部分法域可无单提，未清尾款慎记名！",
+    "pitfall": "国际海商法暗坑：在美国《波美伦法（Pomerene Act）》及部分英美法系地区，**记名提单（Straight B/L）在特定情况下承运人只要把货交给了提单上记名的收货人，即便没收回正本提单也不承担无单放货责任！** 因此高风险赊销或信用证项下，老手 OP 会提醒客户优先用 `TO ORDER` 指示提单！",
+    "examples": [
+      {
+        "text": "A Straight B/L cannot be endorsed to a third buyer if your consignee rejects the shipment at destination.",
+        "translation": "若收货人在目的港拒收货物，记名提单无法背书转卖给第三方买家。",
+        "note": "中途改收货人不仅要退回全套正本，往往还需原记名收货人书面弃货证明！"
+      },
+      {
+        "text": "Under US law, Straight B/Ls carry weaker hold protection than 'To Order' negotiable B/Ls.",
+        "translation": "在美国法律体系下，记名提单的控货效力弱于可转让的指示提单（To Order B/L）。",
+        "note": "出口美国未收清尾款时强烈建议做 To Order B/L"
+      }
+    ],
+    "tags": ["记名提单", "不可背书", "美国法律坑"]
+  },
+  {
+    "id": "fr-s1-28",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "To Order B/L（指示提单）& 空白背书",
+    "frontSubtitle": "可背书转让、控货力最强的国际贸易主力提单",
+    "difficulty": "核心",
+    "coreLogic": "指示提单在 Consignee 栏填写 **`TO ORDER`**（凭托运人指示）或 **`TO ORDER OF [ISSUING BANK]`**（凭开证行指示），实际买家联系方式则写在 `Notify Party`（通知人）栏。通过发货人在正本提单背面加盖公章签名（**Blank Endorsement 空白背书**），物权即可合法自由转让，也是大宗商品转卖与信用证结算的最标准提单形式！",
+    "mnemonic": "收货人写 TO ORDER，通知人填真买家；收钱背面盖章背书（Endorse），物权牢攥稳如山！",
+    "pitfall": "新手常见低级失误：①出了 `TO ORDER` 提单寄给客户，却**忘了让发货人在正本提单背面加盖公章签字（空白背书）**——结果正本寄到国外目的港，船司拒绝放货，只能紧急把正本跨国寄回中国补盖章再寄出去，白白产生一周天价滞港费！②切记：发往**巴西、委内瑞拉**等强制要求收货人税号（CNPJ）的国家，通常不接受纯 `TO ORDER`！",
+    "examples": [
+      {
+        "text": "Since the B/L is consigned 'TO ORDER', make sure the shipper blank-endorses (stamps & signs) the back of all 3 originals before couriering!",
+        "translation": "由于提单收货人是 TO ORDER，寄出前务必让发货人在全部 3 份正本背面空白背书（盖章签字）！",
+        "note": "OP 寄正本前提醒发货人背书，能避免 90% 的退单补章惨案"
+      },
+      {
+        "text": "Under L/C terms, the B/L Consignee is typically made out 'TO ORDER OF [ISSUING BANK]' with the buyer as Notify Party.",
+        "translation": "信用证项下，提单收货人通常填“凭开证行指示”，买家填在通知人栏。",
+        "note": "开证行以此牢牢控制货物作为开证融资质押物"
+      }
+    ],
+    "tags": ["ToOrder提单", "空白背书", "控货王者"]
+  },
+  {
+    "id": "fr-s1-29",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "Clean B/L（清洁提单）vs Claused / Foul B/L",
+    "frontSubtitle": "表面状况良好无破损批注 vs 含瑕疵批注的不清洁提单",
+    "difficulty": "高频",
+    "coreLogic": "Clean B/L 指船司/大副收货装船时，货物及外包装表面状况良好，提单上**没有任何注明货损、包装破烂、渗漏、生锈等不良批注**的提单（哪怕没印 `Clean` 这个词，只要无不良批注即属清洁提单）。反之，若大副批注了 `5 cartons crushed / wet stained` 则变成 **Claused / Foul B/L（不清洁提单）**。",
+    "mnemonic": "无破损批注即清洁（Clean B/L），带破损批注是不清洁（Claused）；信用证死认清洁单，破箱进仓立刻换！",
+    "pitfall": "在 LCL 拼箱进仓或散杂货装船时，如果仓库收货单（Warehouse Receipt）发现 3 个纸箱淋雨压破，千万别硬着头皮放行装柜！一旦提单被批注成不清洁提单，**信用证 100% 遭银行铁板拒付**！正确做法是在进仓截关前立刻通知客户换好纸箱重新打包，保住 Clean B/L！",
+    "examples": [
+      {
+        "text": "Under UCP 600, banks strictly require a Clean On Board B/L—any damage remark renders the B/L discrepant.",
+        "translation": "依据 UCP 600，银行严格要求清洁已装船提单——任何破损批注都会导致单证不符拒付。",
+        "note": "银行绝不接受不清洁提单，除非信用证特别明文允许特定批注"
+      },
+      {
+        "text": "Our CFS warehouse spotted 4 wet cartons upon arrival; please repack them before stuffing so we can keep the B/L clean.",
+        "translation": "我司拼箱仓收货时发现 4 个受潮纸箱，请在装箱前更换包装以确保签发清洁提单。",
+        "note": "拼箱仓进仓拍照反馈破损是 OP 避免后续货损索赔的关键动作"
+      }
+    ],
+    "tags": ["清洁提单", "不清洁批注", "拼箱验箱"]
+  },
+  {
+    "id": "fr-s1-30",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "On Board B/L（已装船提单）vs Received for Shipment B/L",
+    "frontSubtitle": "确认货物已真正装上船 vs 仅在堆场/仓库收妥待装",
+    "difficulty": "高频",
+    "coreLogic": "On Board B/L（Shipped on Board B/L）证明货物已实际吊装上指定船名航次并注明确切装船日期（**On Board Date**，即计算交货期和信用证交单期的唯一基准日！）；Received for Shipment B/L（备运提单）仅证明承运人在码头堆场/仓库收到了货，尚未真正装船。",
+    "mnemonic": "备运只证进堆场，已装才证上船舱；银行只认 On Board 日，装船批注切莫忘！",
+    "pitfall": "信用证及绝大多数国际贸易合同都严格要求 **Shipped on Board B/L**！如果拿到的是备运提单（Received for Shipment），必须等货物真正装船后由船司加盖 **`SHIPPED ON BOARD + 确切日期 + 船名`** 批注（On Board Notation），否则去银行交单 100% 拒付！",
+    "examples": [
+      {
+        "text": "The L/C requires a 'Shipped on Board' B/L dated no later than June 20—a 'Received for Shipment' B/L will be rejected.",
+        "translation": "信用证要求最晚 6 月 20 日的已装船提单——备运提单会被银行直接拒付。",
+        "note": "On Board Date 才是法律意义上的真正开船装运日期"
+      },
+      {
+        "text": "Please ensure the On Board Notation clearly shows both the actual vessel name and the loading date.",
+        "translation": "请确保已装船批注清晰注明实际船名及装船日期。",
+        "note": "若提单带 Intended Vessel（预期船名），On Board 批注里必须重申实际装船船名！"
+      }
+    ],
+    "tags": ["已装船提单", "OnBoardDate", "备运提单"]
+  },
+  {
+    "id": "fr-s1-31",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "Switch B/L（转换提单 / 换单）",
+    "frontSubtitle": "三角贸易中间商隐藏真实工厂与赚取差价的核心操作",
+    "difficulty": "进阶",
+    "coreLogic": "三角贸易（如中国工厂 → 香港/新加坡贸易商 → 欧美终端买家）中，为防止欧美买家跳过中间商直接找中国工厂，中间商让货代/船司先签发第一套提单（发货人=中国工厂、收货人=中间商），收清工厂货款并**收回全部第一套正本提单**后，在第三地或起运港换签第二套 **Switch B/L**（发货人改成中间商、收货人改成欧美终端买家）供最终清关！",
+    "mnemonic": "三角贸易怕跳单，中间商靠换提单（Switch B/L）；收齐第一套全正本，绝不改品名重件数！",
+    "pitfall": "OP 操作 Switch B/L 的两条铁红线：①**必须 100% 收齐第一套全部正本提单（3/3）并作废后，才能签发第二套**——两套正本同时流落在外必酿双倍提货赔案！②换单通常只允许换 Shipper/Consignee/Notify，**严禁应客户要求篡改装船日期、起运港（洗产地绕反倾销）或篡改箱数毛重！**",
+    "examples": [
+      {
+        "text": "To process the Switch B/L in Hong Kong, we must first collect and cancel all 3/3 originals of the first-leg B/L.",
+        "translation": "要在香港办理转换提单，我们必须先收回并作废全部 3/3 第一程正本提单。",
+        "note": "Switch B/L 船司和代理会收取专门的 Switch B/L Fee（通常 USD 150–300）"
+      },
+      {
+        "text": "Switch B/L can update Shipper and Consignee for trading confidentiality, but vessel, sailing date, and cargo weights cannot be altered.",
+        "translation": "转换提单可为商业保密更换发货人与收货人，但船名、开船日及货重绝不可篡改。",
+        "note": "篡改原产港或品名涉及走私/反倾销规避，货代切勿触碰"
+      }
+    ],
+    "tags": ["SwitchBL换单", "三角贸易", "防跳单"]
+  },
+  {
+    "id": "fr-s1-32",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "Split B/L（分单）& Combined B/L（并单）",
+    "frontSubtitle": "一柜拆多单 / 多单合一单的灵活出单实操",
+    "difficulty": "高频",
+    "coreLogic": "**分单（Split B/L）**指同一集装箱内的货物因卖给不同收货人或需分批核销退税，拆分成 2 份或以上提单；**并单（Combined B/L）**指同一航次多票同收发货人的货物合并到 1 份提单以省去多份文件费（DOC）和目的港清关换单费。",
+    "mnemonic": "分批清关用分单，省文件费靠并单；分单整柜拆不出船东单，记得问清改单费！",
+    "pitfall": "分单有一个超级隐形巨坑：如果 1 个整柜（FCL）里拼了两个不同收货人的货物并做了分单（Split B/L），**目的港必须由其中一个收货人整柜提走后拆箱，或进码头/保税仓掏箱分拨**（码头绝不可能把半个集装箱锯开给你！），且若任意一张分单没付清费用或卡海关，整柜都会被锁死连累另一位收货人！",
+    "examples": [
+      {
+        "text": "If we split 1x40'HQ into two HBLs for different consignees, please note destination deconsolidation fees will apply.",
+        "translation": "若把 1 个 40 高柜分成两票货代单给不同收货人，请注意目的港将产生拆箱分拨费。",
+        "note": "同一个整柜做 MBL 分单时，船司通常会强制要求同一收货人才能一起提柜"
+      },
+      {
+        "text": "Combining these 3 containers onto one MBL saves USD 120 in extra documentation and destination D/O fees.",
+        "translation": "将这 3 个柜合并出一份船东单，可省下 120 美金的额外文件费和目的港换单费。",
+        "note": "同船名航次、同起运/目的港、同收发货人即可并单"
+      }
+    ],
+    "tags": ["分单Split", "并单Combine", "换单费优化"]
+  },
+  {
+    "id": "fr-s1-33",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "Back-dated B/L（倒签提单）& Anti-dated B/L（预借提单）",
+    "frontSubtitle": "海运提单签发日期的两大绝对违法红线",
+    "difficulty": "进阶",
+    "coreLogic": "**倒签提单（Back-dated B/L）**指货物实际晚于信用证最晚装运期才装船，应托运人要求把提单装船日伪造提前写成合规日期；**预借提单（Advanced / Anti-dated B/L）**指货根本还没装上船，就提前签发已装船提单让发货人拿去银行骗结汇。两者在海商法中均定性为**恶意欺诈（Fraud）**！",
+    "mnemonic": "晚开写成早开叫倒签，未装写成已装叫预借；一经查出属欺诈，保函无效全赔光！",
+    "pitfall": "很多发货人拍胸脯说“你帮我倒签 3 天，我给你签份免责保函（LOI）！”——**大错特错！** 全球海事法院公认：**明知欺诈而倒签提单所签的保函（LOI）因违反公序良俗法律上绝对无效！** 买家只要查一下 AIS 船讯网实际离港时间立刻抓包起诉，货代与船司连带承担 100% 巨额赔偿且无法享受海事赔偿责任限制！",
+    "examples": [
+      {
+        "text": "Sorry, back-dating the B/L violates maritime law and constitutes fraud—we cannot alter the actual sailing date even with an LOI.",
+        "translation": "抱歉，倒签提单违反海商法且构成欺诈——即使提供保函我们也不能篡改实际开船日期。",
+        "note": "船讯网、船司官网船期全网公开，倒签提单如今一秒即穿帮！"
+      },
+      {
+        "text": "Instead of requesting a back-dated B/L, ask your buyer for an L/C shipment extension amendment.",
+        "translation": "与其冒险要求倒签提单，不如请买方办理信用证装运期展期修证。",
+        "note": "引导客户走合规修证才是专业 OP 的底线担当"
+      }
+    ],
+    "tags": ["倒签提单", "预借提单", "海事欺诈红线"]
+  },
+  {
+    "id": "fr-s1-34",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "Stale B/L（过期提单）",
+    "frontSubtitle": "错过银行规定交单期或晚于船到港才寄达的提单",
+    "difficulty": "高频",
+    "coreLogic": "Stale B/L 有两层常见含义：**①信用证交单语境**：根据 UCP 600 第 14 条 c 款，正本海运提单必须在**装船日（On Board Date）后 21 个自然日内**（或信用证 48 栏规定的更短天数内）提交银行，超期交单即成过期提单遭拒付；**②实务清关语境**：近洋航线船都到目的港了，纸质正本提单还在快递路上没寄到，收货人无法提货产生高额滞港费！",
+    "mnemonic": "开船廿一不交单，银行直拒 Stale B/L；近洋航线防过期，提早确认做电放！",
+    "pitfall": "若出口日本、韩国、东南亚等航程仅 3–7 天的近洋港口做信用证，因为等银行寄单流转肯定晚于船到港，OP 在审单/订舱时要提醒发货人提前确认信用证 47A 是否允许 **`Stale B/L Acceptable`** 或能否缩短出单时间抢寄正本！",
+    "examples": [
+      {
+        "text": "Per UCP 600, the B/L becomes stale if presented more than 21 calendar days after the on-board date.",
+        "translation": "依据 UCP 600，提单若在装船日后超过 21 个自然日交单即成为过期提单。",
+        "note": "务必同时看信用证 48 栏（可能只给了 10 天或 14 天）"
+      },
+      {
+        "text": "On short-sea lanes like Shanghai to Busan (2 days transit), Original B/Ls almost always arrive after the vessel—consider Telex Release.",
+        "translation": "像上海到釜山（航程 2 天）这种短途航线，纸质正本提单几乎必定晚于船到港，建议改电放。",
+        "note": "主动给短途客户推荐电放或 SWB，避免产生目的港滞港投诉"
+      }
+    ],
+    "tags": ["过期提单", "UCP600-21天", "近洋防滞港"]
+  },
+  {
+    "id": "fr-s1-35",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "Third Party B/L（第三方提单）",
+    "frontSubtitle": "提单发货人与信用证受益人/实际发票抬头不一致的提单",
+    "difficulty": "高频",
+    "coreLogic": "当外贸公司借用工厂/代理出口抬头报关，或香港离岸公司收汇由内地工厂直接发运时，提单上的 Shipper（发货人）显示的不是信用证受益人/收款人，而是第三方公司名称，这种提单即 **Third Party B/L（第三方提单）**。",
+    "mnemonic": "提单发货不是受益人，这种就叫第三方（Third Party B/L）；信用证默认可接受，唯独怕写禁止条！",
+    "pitfall": "虽然 UCP 600 默认允许除发票/汇票外的单据由第三方出具，但部分信用证会在 47A 特意加一条 **`Third Party Documents Not Acceptable`**！OP 接单做补料（SI）前，务必向客户核实：**提单 Shipper 究竟要写香港离岸公司抬头，还是写内地实际报关工厂抬头**，写错一套重改单动辄 USD 80–150 甚至致信用证拒付！",
+    "examples": [
+      {
+        "text": "Please confirm whether the B/L Shipper should show your Hong Kong trading entity or the Mainland exporting factory.",
+        "translation": "请确认提单发货人应显示贵司香港贸易公司抬头，还是内地出口工厂抬头。",
+        "note": "离岸贸易/买单出口客户最容易在 Shipper 抬头处出乌龙"
+      },
+      {
+        "text": "Since Field 47A prohibits third-party documents, the B/L Shipper must match the L/C Beneficiary exactly.",
+        "translation": "鉴于 47A 禁止第三方单据，提单发货人必须与信用证受益人完全一致。",
+        "note": "核对 SI 补料时把 L/C 受益人与 Shipper 逐字比对"
+      }
+    ],
+    "tags": ["第三方提单", "离岸抬头", "SI核对"]
+  },
+  {
+    "id": "fr-s1-36",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "D/O (Delivery Order) 目的港换单与提货单",
+    "frontSubtitle": "凭提单交费换取去码头实际提柜的“通行证”",
+    "difficulty": "核心",
+    "coreLogic": "货船到目的港后，收货人**不能直接拿着海运提单冲进码头拉柜子**！必须先收到船司/目的港代理发来的**到货通知（Arrival Notice, A/N）**，结清所有目的港费用（THC/DOC/拆箱费/到付海运费）并交回正本提单（或核验电放/SWB），换取船司或代理签发的 **D/O（Delivery Order，提货单/俗称“小提单”）**，清关行与车队凭 D/O + 海关放行条才能进码头提货！",
+    "mnemonic": "先收 A/N 到货通知，交钱交单换 D/O（小提单）；有 D/O 加海关放行，拖车才能进港拉柜！",
+    "pitfall": "很多出口方以为“我昨天已经做完电放了，怎么买家还说提不到货骂我？”——真相往往是：**①买方清关行还没去付目的港杂费换 D/O；②若出的是 HBL，需先去货代目的港代理换一道代理 D/O，再去船司换箱单（两道换单流程）！** OP 遇到投诉立刻查清卡在“起运港未放单”还是“目的港未换 D/O”！",
+    "examples": [
+      {
+        "text": "Our destination agent has issued the Arrival Notice; once your broker settles destination charges, the D/O will be released immediately.",
+        "translation": "我司目的港代理已发出到货通知，贵司清关行结清目的港费用后即可立刻签发提货单（D/O）。",
+        "note": "A/N = Arrival Notice（到货通知，通常到港前 3–5 天发出）"
+      },
+      {
+        "text": "The cargo is cleared by customs, but the trucker still needs the carrier's Delivery Order (D/O) to pull the container from the terminal.",
+        "translation": "货物已完成海关清关，但车队仍需船司签发的提货单（D/O）才能进码头提柜。",
+        "note": "清关放行（Customs Release）与船司放单（Freight/D/O Release）双绿灯齐亮才能提柜"
+      }
+    ],
+    "tags": ["换单DO", "到货通知AN", "目的港提柜"]
+  },
+  {
+    "id": "fr-s1-37",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "AWB (Air Waybill) 国际空运单核心属性",
+    "frontSubtitle": "非物权凭证 · 不可转让 · 随货同行（空运极难控货！）",
+    "difficulty": "核心",
+    "coreLogic": "AWB 是国际航空货物运输的核心单据，**与海运正本提单有天壤之别**：①**不是物权凭证（Non-Negotiable）**，不可背书转让；②**无需邮寄纸质正本给买家**（通常正本随飞机货舱一起飞往目的港，或全程电子化 e-AWB）；③飞机落地后，机场货站通知运单上的收货人，收货人**直接凭身份证明即可清关提货**！",
+    "mnemonic": "空运单不是物权证，随货直飞不可转；落地认人不认单，想控货权必发分单（HAWB）！",
+    "pitfall": "外贸与货代新手最惨痛的翻车之一：客户还没付清尾款，发空运时却直接把 **MAWB 主单收货人写成了实际买方**！飞机飞了 12 小时落地德国，买方没给尾款直接凭护照/公司信去机场货站把高价值空运货全提走了——货主欲哭无泪！**未收清货款走空运，绝不可把直单收货人写成买方！**",
+    "examples": [
+      {
+        "text": "An Air Waybill is non-negotiable and not a document of title—once the flight lands, the named consignee can collect cargo directly.",
+        "translation": "空运单不可转让且非物权凭证——航班落地后，运单列明的收货人可直接提货。",
+        "note": "这也是为什么空运极少做“见空运单副本付尾款”的原因"
+      },
+      {
+        "text": "Since balance payment isn't cleared yet, let's route via our destination agent under MAWB + HAWB so we can hold release until paid.",
+        "translation": "鉴于尾款尚未结清，我们通过目的港代理做主分单（MAWB+HAWB），收清款后再通知代理放货。",
+        "note": "空运控货的唯一实操办法：MAWB 打给自家可靠目的港代理！"
+      }
+    ],
+    "tags": ["空运单AWB", "非物权凭证", "空运控货"]
+  },
+  {
+    "id": "fr-s1-38",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "MAWB (Master Air Waybill) 航空主单",
+    "frontSubtitle": "航空公司签发（3 位航司前缀 + 8 位号），一票直单或包板总单",
+    "difficulty": "核心",
+    "coreLogic": "MAWB 是由实际承运航空公司（如国航 `999-`、东航 `781-`、南航 `784-`、阿联酋 `176-`、汉莎 `020-`、国泰 `160-`）签发的航空主运单，拥有全球唯一的 **11 位标准编号（3 位航司代码 + 8 位运单号）**，用于直接追踪航班轨迹、机场安检交仓及货代与航空公司运费结算。",
+    "mnemonic": "航司主单叫 MAWB，三位前缀加八位号（国航 999 汉莎 020）；凭主单号网查航班全动态！",
+    "pitfall": "记清常用航司 3 位前缀是资深空运 OP 的基本功！另注意：**MAWB 上标注的运费往往是航司公开公布运价（Published Rate）或 `As Agreed`（按合约协议价）**，切勿直接把底价结算主单随便暴露给不需要知道包板底价的终端直客！",
+    "examples": [
+      {
+        "text": "Your shipment is booked on Emirates flight EK9835 under MAWB 176-84920135—you can track live flight status on SkyCargo.",
+        "translation": "您的货物已订阿联酋航空 EK9835 航班，主单号 176-84920135，可在阿航货运官网实时查询航班动态。",
+        "note": "176 = 阿联酋航空（Emirates），020 = 汉莎（LH），999 = 国航（CA）"
+      },
+      {
+        "text": "On the MAWB, freight charges are shown as 'As Agreed' to keep our carrier contract rates confidential.",
+        "translation": "主单上的运费栏填“As Agreed”，以保密我司与航司的包板合约底价。",
+        "note": "As Agreed 是航空主单最常用的运价保密填法"
+      }
+    ],
+    "tags": ["MAWB主单", "三位航司前缀", "航班追踪"]
+  },
+  {
+    "id": "fr-s1-39",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "HAWB (House Air Waybill) 航空分单与 Consol 集中托运",
+    "frontSubtitle": "空运货代集中托运（1 主单带多票分单）与控货利器",
+    "difficulty": "核心",
+    "coreLogic": "HAWB 是空运货代（IATA 代理）签发给实际托运人的航空分运单。在**集中托运（Consolidation / Consol）**中，货代把多位货主发往同一机场的散货拼在一张 MAWB 主单下，享受航司 `+1000kg` 极低大货包板价（省钱！），同时给每位货主签发各自独立的 HAWB 分单，目的港由货代海外代理凭主单清出总货再按分单逐一放行！",
+    "mnemonic": "集中托运（Consol）靠分单（HAWB），拼齐大货拿低价；主单写代理控货权，收齐尾款再放行！",
+    "pitfall": "空运走 MAWB + HAWB 集中托运时，目的港代理一定会向收货人收取一笔 **Break-bulk Fee / Handling Fee（拆板分拨换单费，欧美通常 USD 60–150/票）**！如果客户买的是普通小批量直客，报价前没把目的港换单费说清楚，收货人去机场提货被收 $120 立刻回头找发货人吵架！",
+    "examples": [
+      {
+        "text": "By consolidating your 120 kg cargo under our weekly Consol MAWB with an individual HAWB, you get our +1000 kg tier rate.",
+        "translation": "将您这批 120 公斤货物并入我司每周集中托运主单并出独立分单（HAWB），您即可享受 +1000 公斤大货价。",
+        "note": "Consol = Consolidation（空运集中托运/拼板）"
+      },
+      {
+        "text": "Please advise the consignee that our Frankfurt agent will collect a standard EUR 85 HAWB handover/handling fee upon arrival.",
+        "translation": "请提前告知收货人，我司法兰克福代理到港后将按标准收取 85 欧元分单换单操作费。",
+        "note": "提前透明告知目的港代理费，能杜绝 90% 的空运目的港纠纷"
+      }
+    ],
+    "tags": ["HAWB分单", "空运拼板Consol", "换单操作费"]
+  },
+  {
+    "id": "fr-s1-40",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "提单与运单家族",
+    "frontTitle": "e-AWB（电子空运单）& CCA（空运改单/紧急扣货）",
+    "frontSubtitle": "IATA 无纸化电子运单与航班起飞后紧急改单止损",
+    "difficulty": "高频",
+    "coreLogic": "**e-AWB** 是 IATA 全面推行的无纸化电子空运单，数据通过 EDI（FWB/FHL 报文）直接传给航空公司与目的港海关，无需再打印一式十二联纸质空运单。**CCA（Cargo Charges Correction Advice / 空运改单）**指航班起飞后若发现重量算错、运费预付/到付（PP/CC）填反、或发货人紧急要求改收货人扣货，必须向航空公司发起正式 CCA 改单（会产生高额航司改单费，通常 USD 80–150/次！）。",
+    "mnemonic": "空运全面 e-AWB，数据直传省纸单；起飞后改单叫 CCA，既费钱来又抢时！",
+    "pitfall": "空运速度极快（中欧/中美直飞仅 10–14 小时！），如果发货人临时喊“买家没打款快帮我扣货（Hold Cargo）！”，一旦出的是直单 MAWB，**必须在飞机落地前火速向航司申请 CCA 更改收货人或发紧急 Hold 指令**——晚 2 小时等收货人清完关提走货，神仙也追不回来！",
+    "examples": [
+      {
+        "text": "This lane runs full e-AWB—please submit accurate FWB/FHL electronic data before warehouse cut-off to avoid CCA penalties.",
+        "translation": "该航线全程推行电子空运单（e-AWB）——请在截仓前提交准确电子运单数据，以免产生高额 CCA 改单费。",
+        "note": "FWB = 主单电子报文；FHL = 分单电子报文"
+      },
+      {
+        "text": "Urgent: Shipper requested an immediate cargo hold—please issue a CCA to amend the consignee before flight landing at LAX!",
+        "translation": "紧急：发货人要求立刻扣货——请在航班降落洛杉矶前马上向航司申请 CCA 更改收货人！",
+        "note": "若本身走的是主分单（MAWB 给自家代理），只需一封邮件指令代理 Hold Cargo 即可，零 CCA 费用！"
+      }
+    ],
+    "tags": ["e-AWB电子单", "CCA改单", "紧急扣货"]
+  },
+  {
+    "id": "fr-s1-41",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "SO / S/O (Shipping Order) 下货纸与入仓单",
+    "frontSubtitle": "整箱提空柜 & 拼箱送货进仓的唯一“放行通行证”",
+    "difficulty": "核心",
+    "coreLogic": "SO 是船司或拼箱庄家放舱后签发的订舱确认与交货凭证：整箱（FCL）叫**下货纸/放箱单**，车队凭 SO 号打单提空柜、工厂装箱后还重柜进码头；拼箱（LCL）叫**进仓单/入仓通知书**，明确标注指定 CFS 仓库地址、进仓编号（Ref. No.）及截仓时间。",
+    "mnemonic": "放舱发 SO（下货纸），整箱凭它提空柜，拼箱凭它进散仓；下发前先核五项信息莫出错！",
+    "pitfall": "OP 收到船司/庄家 SO 切忌看都不看直接转发客户！必须逐项核对**起运港/目的港、柜型柜量、船名航次、截单/截重/截关时间、特殊要求（免箱期/冷柜温度）**——一旦船司把 40HQ 错放成 40GP 或卸货港写错，等拖车把柜拉到工厂才发现，退空柜费+改订舱直接赔几千块！",
+    "examples": [
+      {
+        "text": "The carrier has released your Shipping Order (SO)—please double-check vessel, container type, and all cut-off times immediately.",
+        "translation": "船司已下发下货纸（SO），请立即核对船名、箱型及各项截单截关时间。",
+        "note": "放 SO 后 2 小时内务必核对完毕并下发车队/工厂"
+      },
+      {
+        "text": "For LCL delivery, make sure your trucker writes the exact SO warehouse reference number on every carton.",
+        "translation": "拼箱送货进仓时，请确保司机在每个外箱上写清准确的 SO 进仓编号。",
+        "note": "不写进仓编号极易被 CFS 仓库拒收或混入他人货堆"
+      }
+    ],
+    "tags": ["SO下货纸", "入仓单", "核单防错"]
+  },
+  {
+    "id": "fr-s1-42",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "SI (Shipping Instruction) 提单补料 & SI Cut-off",
+    "frontSubtitle": "制作提单草本的原始数据与截补料红线",
+    "difficulty": "核心",
+    "coreLogic": "SI（又称提单样本/补料）是发货人提交给货代/船司用来缮制提单的核心资料，涵盖：**Shipper、Consignee、Notify Party、品名、HS Code、件数、毛重、体积、唛头、运费条款（Prepaid/Collect）及放单方式**。船司规定的最晚提交时点称 **SI Cut-off（截单/截补料时间）**。",
+    "mnemonic": "SI 就是提单补料单，收发通件重尺莫填歪；错过 SI 截单点，既罚晚报又怕甩！",
+    "pitfall": "SI Cut-off 往往比截港截关**早 1–2 天**（尤其美线/欧线需提前 24 小时报 AMS/ENS！）。如果工厂拖到截单后才发 SI，船司轻则收 **Late SI Fee（晚补料费 USD 50–100/票）**，重则舱单传不上目的港海关直接触发整柜甩船！OP 必须把内部给客户的 SI 截止时间设在**船司截单前 6–12 小时**留缓冲！",
+    "examples": [
+      {
+        "text": "SI Cut-off is Wednesday 12:00—please send complete Shipping Instructions today to avoid late SI penalties.",
+        "translation": "截补料时间是周三中午 12 点，请今天发送完整提单补料以免产生晚补料罚金。",
+        "note": "Late SI Fee / Amendment Fee 船司收得极狠且绝不减免"
+      },
+      {
+        "text": "Once we receive your SI, we'll issue the B/L draft within 2 hours for your line-by-line confirmation.",
+        "translation": "收到您的补料后，我们会在 2 小时内出提单草本供您逐行核对确认。",
+        "note": "务必让客户书面回复 OK 后再正式向船司确认提单（Confirm B/L）"
+      }
+    ],
+    "tags": ["SI补料", "截单红线", "LateSI罚金"]
+  },
+  {
+    "id": "fr-s1-43",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "VGM Cut-off（截重节点）与改重实操",
+    "frontSubtitle": "核实总重提交死线与开船前改重避坑",
+    "difficulty": "核心",
+    "coreLogic": "VGM Cut-off 是船司和码头接收 SOLAS 集装箱核实总重申报的最后截止时间（通常早于或同步于截港时间）。码头配载计划（Stowage Plan）完全依赖所有在场重柜的 VGM 重量排列船舱配重——未在 VGM Cut-off 前成功回执的柜子，系统自动锁定禁止吊装上船！",
+    "mnemonic": "截重（VGM Cut-off）红线死死盯，装完重柜立马上报莫拖延；截后改重罚百刀，漏报直接甩码头！",
+    "pitfall": "很多工厂装完柜晚上才发磅单，OP 第二天早上想起来报 VGM 时系统已经关闭！哪怕只晚 10 分钟，不仅要付 USD 50–100/柜的 Late VGM / Amendment Fee，旺季码头甚至拒绝补录直接把柜子甩去下周船，连带产生 7 天港区堆存费和改配费！",
+    "examples": [
+      {
+        "text": "VGM Cut-off closes at 17:00 today—please send the weighbridge ticket right after factory stuffing finishes.",
+        "translation": "今日下午 5 点截 VGM，请工厂装柜结束后第一时间发来地磅单。",
+        "note": "Weighbridge Ticket = 地磅过磅单"
+      },
+      {
+        "text": "Submitting VGM after cut-off triggers a USD 80 late fee and high roll-over risk under port 'No VGM, No Load' rules.",
+        "translation": "截重后提交 VGM 会触发 80 美金晚报费，并在码头“无 VGM 不装船”铁律下面临极高甩柜风险。",
+        "note": "装完车立刻发柜门照+过磅单，当天提交 VGM 最稳妥"
+      }
+    ],
+    "tags": ["VGM截重", "NoVGMNoLoad", "甩柜预警"]
+  },
+  {
+    "id": "fr-s1-44",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "EIR (Equipment Interchange Receipt) 设备交接单",
+    "frontSubtitle": "集装箱提空、还重、拆空还箱全程责任划分的“验车单”",
+    "difficulty": "高频",
+    "coreLogic": "EIR 是堆场/码头与拖车司机交接集装箱时共同签署的法定状态记录单，详细记录**箱号、封条号、交接时间、箱体有无破洞/凹陷/油污/异味**。出口提空柜签一次、还重柜进港签一次；目的港提重柜与拆空还空柜也各签一次，是界定“箱体破损由谁赔修箱费”的唯一铁证！",
+    "mnemonic": "提箱还箱签 EIR，箱体好坏白纸黑字记；提空不验箱破洞，进水货损修箱全背锅！",
+    "pitfall": "拖车司机在堆场提空柜时如果图省事**没检查箱内漏光/底板油污就直接签了干净 EIR 拉走**，装完货出口到港不仅货被雨水泡烂，还箱时堆场还要反手向你收 USD 500–1,500 高额洗箱/修箱费（Container Repair Fee）！OP 必须叮嘱车队提空柜执行“进箱关门查漏光 + 拍空箱照 + 破损当场标注在 EIR 上或立刻换箱”！",
+    "examples": [
+      {
+        "text": "Instruct the driver to inspect the empty container thoroughly before signing the EIR—reject any box with roof pinholes or odor.",
+        "translation": "请叮嘱司机签设备交接单（EIR）前彻底检查空柜——箱顶漏光或有异味一律拒提换箱。",
+        "note": "关门看顶缝是否透光（Light Test）是验空箱防海水/雨水渗漏的绝招"
+      },
+      {
+        "text": "Please keep the stamped empty-return EIR copy to prove the container was returned clean and stop Detention billing.",
+        "translation": "请保留盖章的还空柜 EIR 副本，以证明空柜完好归还并正式停止计算滞箱费。",
+        "note": "目的港还空箱一定要保留还箱单（Empty Return EIR）防船司误扣滞箱费"
+      }
+    ],
+    "tags": ["EIR交接单", "空箱验箱", "修箱费免责"]
+  },
+  {
+    "id": "fr-s1-45",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "ETD vs ATD（预计离港日 vs 实际开船日）",
+    "frontSubtitle": "船期表排程基准与真实开船节点",
+    "difficulty": "核心",
+    "coreLogic": "**ETD（Estimated Time of Departure）**指船司订舱确认书上预估的预计开船/起飞日期，受天气、上一港塞港影响经常微调 1–3 天；**ATD（Actual Time of Departure）**指大船真正解缆离泊（或航班实际起飞）的真实日期，直接决定正本提单的 **On Board Date** 与信用证是否晚装船！",
+    "mnemonic": "E 是预计（Estimated），A 是实际（Actual）；ETD 常随塞港变，提单装船认 ATD！",
+    "pitfall": "做信用证（L/C）最怕卡着最晚装运日当天订舱！比如 44C 最晚装运期是 6 月 20 日，客户订了一水 ETD 6 月 19 日的船——只要台风或前港晚靠 2 天，实际 ATD 变成 6 月 21 日，立刻酿成无法挽回的晚装船不符点！做 L/C 订舱至少比 44C 提前 **5–7 天**留安全垫！",
+    "examples": [
+      {
+        "text": "Due to Ningbo port fog, ETD has slipped from May 10 to May 12—we'll confirm ATD and issue the B/L once the vessel sails.",
+        "translation": "因宁波港大雾，预计开船日（ETD）由 5 月 10 日推迟至 5 月 12 日，大船离港后我们将确认实际开船日（ATD）并签发提单。",
+        "note": "主动提前通报 ETD 延误，比等客户自己查船期暴怒专业得多"
+      },
+      {
+        "text": "For L/C orders, always book an ETD at least 5–7 days before Field 44C Latest Shipment Date to cushion port delays.",
+        "translation": "信用证订单务必订比 44C 最晚装运日至少早 5–7 天的 ETD，以缓冲塞港延误。",
+        "note": "船期延误船司免责，绝不会为你倒签提单"
+      }
+    ],
+    "tags": ["ETD/ATD", "船期缓冲", "L/C装运期"]
+  },
+  {
+    "id": "fr-s1-46",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "ETA vs ATA（预计到港日 vs 实际抵港靠泊日）",
+    "frontSubtitle": "目的港清关筹备与免箱期起算的关键节点",
+    "difficulty": "核心",
+    "coreLogic": "**ETA（Estimated Time of Arrival）**指船司预估抵达目的港卸货的日期，目的港代理通常在 **ETA 前 3–5 天**发送 Arrival Notice（到货通知）；**ATA（Actual Time of Arrival）**指船舶实际靠泊目的港码头卸船的时间，**目的港免费滞港期（Free Demurrage）通常自柜子卸船落地次日起算！**",
+    "mnemonic": "ETA 前五发预报，清关单据早备好；大船靠岸成 ATA，免堆倒计时立刻跑！",
+    "pitfall": "很多发货人和收货人等船实际靠港（ATA）了才慢悠悠开始找清关行、寄正本提单或办原产地证——结果欧美港口清关遇查验或单证卡壳 5 天，免费期瞬间耗光，天天按 USD 250/柜交滞港费！专业 OP 必须在 **ETA 前 7 天**就检查正本/电放与清关资料是否齐备！",
+    "examples": [
+      {
+        "text": "Revised ETA Rotterdam is June 14; please confirm your customs broker has all docs ready ahead of arrival.",
+        "translation": "更新后的鹿特丹预计到港日（ETA）为 6 月 14 日，请确认贵司清关行在到港前已备齐所有单据。",
+        "note": "到港前 5–7 天做预清关（Pre-clearance）能把滞港费降到零"
+      },
+      {
+        "text": "The vessel achieved ATA on June 15 and discharged your container on June 16—your 7-day free demurrage starts June 17.",
+        "translation": "船舶已于 6 月 15 日实际靠泊、16 日卸柜落地，您的 7 天免费滞港期将自 6 月 17 日起算。",
+        "note": "具体起算日以船司到货通知与码头实际卸柜（Discharged）时间为准"
+      }
+    ],
+    "tags": ["ETA/ATA", "预清关", "免堆起算"]
+  },
+  {
+    "id": "fr-s1-47",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "CY Cut-off / Port Cut-off（截港/截重柜进港）",
+    "frontSubtitle": "整箱重柜还回指定码头堆场的最后大门关闭时间",
+    "difficulty": "核心",
+    "coreLogic": "CY Cut-off（又称重柜截进港 / 截还柜）指装完货并封好铅封的出口重柜必须驶入码头堆场（Container Yard）闸口的最后截止时刻。一旦超过 CY Cut-off，码头闸口电脑系统直接拒绝该船名航次重柜进场！",
+    "mnemonic": "CY 截港锁大门，重柜早进莫卡点；装柜拖延两小时，滞留压车加甩船！",
+    "pitfall": "拖车行排队进港常遇码头爆拥堵（尤其周五晚/节前，排长龙 3–5 小时是家常便饭！）。工厂以为“截港是今晚 22:00，我 19:00 装完柜开车 1.5 小时肯定赶得上”，结果在港口高速堵死 3 小时直接超时关闸——不仅甩船，还要赔司机**过夜费 + 落箱费 + 下水船改配费**！OP 必须要求工厂最晚在截港前 **6–8 小时**装完放车！",
+    "examples": [
+      {
+        "text": "CY Cut-off at Yantian is Friday 23:00—please finish factory loading by 15:00 to leave buffer for terminal gate queues.",
+        "translation": "盐田港截港时间为周五晚 23 点，请工厂最晚下午 3 点前装完放车，为码头进港排队留出缓冲。",
+        "note": "盐田/宁波/上海旺季常需预约进港时段（EIR/飞单预约）"
+      },
+      {
+        "text": "If the loaded container misses CY Cut-off, the terminal gate auto-rejects it and we must pay drop-off storage plus roll to next week's sailing.",
+        "translation": "若重柜错过截港，码头闸口会自动拒收，我们不得不付落箱费并改配下周船期。",
+        "note": "Drop-off / Pre-pull Storage = 落箱费（无船可进只能先落外堆场）"
+      }
+    ],
+    "tags": ["CY截港", "重柜进港", "留足缓冲"]
+  },
+  {
+    "id": "fr-s1-48",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "Customs Cut-off（截关 / 截放行条时间）",
+    "frontSubtitle": "海关出口报关放行并把放行条交到船代/码头的最后死线",
+    "difficulty": "核心",
+    "coreLogic": "光把重柜拉进码头（进港）还不算完！必须在 **Customs Cut-off（截关/截放行条）**前完成中国海关出口申报、拿到**电子海关放行信息（Customs Release）**并核对无纸化配载放行，码头理货才允许把这个重柜吊装上大船！",
+    "mnemonic": "进港不等于能上船，截关之前必放行；报关资料提前备，遇上查验才不慌！",
+    "pitfall": "工厂最容易坑死 OP 的动作就是“截关前 2 小时才发来报关箱单发票”，结果申报时突然中了海关随机布控查验（Customs Inspection）！查验调柜排队至少要 1–2 个工作日，直接错过截关被甩船！老手 OP 永远在**重柜进港前（甚至装柜当天）提前预录入报关资料**，一进港秒申报，万一查验还能抢救！",
+    "examples": [
+      {
+        "text": "Customs Cut-off is Thursday 16:00—please send full customs docs (CI, PL, declaration elements) 48 hours ahead in case of customs inspection.",
+        "translation": "截关时间为周四下午 4 点，请提前 48 小时发来完整报关资料（发票、箱单、申报要素），以防抽中海关查验。",
+        "note": "提前申领无纸化签约及核对规范申报要素，可把查验与删改单率压到最低"
+      },
+      {
+        "text": "Even though the container gated in before CY Cut-off, without Customs Release before Customs Cut-off it cannot load on board.",
+        "translation": "即便重柜在截港前已进码头，若在截关前没拿到海关放行信息，照样无法装船。",
+        "note": "无放行条甩船还会额外产生改船名航次删改报关单费！"
+      }
+    ],
+    "tags": ["截关时间", "海关放行", "预申报防查验"]
+  },
+  {
+    "id": "fr-s1-49",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "CFS Cut-off（拼箱截仓时间）与进仓尺寸实测",
+    "frontSubtitle": "海运拼箱散货送抵集装箱货运站的最晚时限",
+    "difficulty": "高频",
+    "coreLogic": "LCL 拼箱因为庄家需要把十几家货主的散货集中理货、丈量复尺、报关并统一装入一个大柜，因此 **CFS Cut-off（截仓时间）通常比大船开船日（ETD）早 5–7 天！** 货进 CFS 仓后仓库会出具**《进仓测量数据单（Warehouse Receipt）》**，正式运费与提单方数一律以仓库实测尺寸过磅为准！",
+    "mnemonic": "拼箱截仓早一周，送货认准进仓号；方数毛重看实测，进仓账单早核对！",
+    "pitfall": "拼箱进仓最常撕逼的坑叫**「进仓胀尺」**：工厂自己报 3.2 CBM，货送到 CFS 仓用红外激光一量变成 4.1 CBM（因为纸箱鼓包、托盘突出或按每箱最大边长进位），费用多出 28%！OP 收到仓库进仓数据单（Warehouse Receipt）后，**2 小时内若发现差异超过 5%，必须立刻要求仓库复尺并拍照发客户确认**，装完柜开完船再吵就死无对证了！",
+    "examples": [
+      {
+        "text": "LCL CFS Cut-off is 6 days prior to ETD—our warehouse measured your cargo at 4.12 CBM (vs 3.5 CBM estimated); please verify the tally sheet attached.",
+        "translation": "拼箱截仓比开船早 6 天——我司仓库实测您的货为 4.12 方（原预估 3.5 方），请立刻核对附上的入仓测量单。",
+        "note": "及时复尺（Re-measurement）能避免 95% 的拼箱方数账单纠纷"
+      },
+      {
+        "text": "Late arrival after CFS Cut-off rolls your LCL shipment to next week's consolidation container automatically.",
+        "translation": "错过截仓送达，您的拼箱货会自动顺延至下周的拼箱大柜。",
+        "note": "拼箱大柜不会为了单一小票散货推迟装箱报关"
+      }
+    ],
+    "tags": ["CFS截仓", "拼箱复尺", "进仓单"]
+  },
+  {
+    "id": "fr-s1-50",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "Direct vs T/S (Transshipment) 直航船 vs 中转船",
+    "frontSubtitle": "直达干线 vs 中转港换船（头程驳船 Feeder + 二程母船 Mother Vessel）",
+    "difficulty": "核心",
+    "coreLogic": "**Direct（直航）**指货物在起运港装上大船后一路直达目的港卸船，时效最快、货损/甩柜风险最低；**T/S（Transshipment，中转）**指起运港装驳船（Feeder）或一程船运至枢纽中转港（如新加坡、巴生、釜山、鹿特丹、杰贝阿里），卸下后再换装二程母船（Mother Vessel）运往目的港，运费通常更便宜但多出 5–12 天航程。",
+    "mnemonic": "直航快稳价略高，中转省钱换大船；信用证看 43T 栏，禁转绝不订中转！",
+    "pitfall": "中转船两大雷区：①接信用证订单时，务必先看 **43T（Transshipment）**——虽然 UCP 600 第 20 条对集装箱海运中转较宽松，但如果信用证特别声明严格禁止中转且排除条款，误订中转船直接遭拒付！②旺季东南亚/釜山中转港塞港时，中转柜常在转运港趴窝 1–3 周赶不上二程船，给赶促销的客户切勿为了省 $150 偷偷订中转船！",
+    "examples": [
+      {
+        "text": "We have two options to Hamburg: Direct service (32 days transit) or via Singapore transshipment (41 days, USD 350/40'HQ lower).",
+        "translation": "到汉堡有两套方案：直航船（航程 32 天），或新加坡中转船（航程 41 天，40 高柜便宜 350 美金）。",
+        "note": "同时给客户报“快直航 + 省钱中转”两个方案，让客户自己做取舍！"
+      },
+      {
+        "text": "Your container arrived at Port Klang via feeder and is scheduled to connect onto the mother vessel this Sunday.",
+        "translation": "您的柜子已由驳船抵达巴生中转港，计划本周日衔接二程母船继续启运。",
+        "note": "Feeder = 驳船/支线船；Mother Vessel = 远洋干线母船"
+      }
+    ],
+    "tags": ["直航Direct", "中转T/S", "驳船母船"]
+  },
+  {
+    "id": "fr-s1-51",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "POL / POD / FPOD（起运港 / 卸货港 / 最终交货地）",
+    "frontSubtitle": "提单与海运订舱四大港口栏位的精准区分",
+    "difficulty": "核心",
+    "coreLogic": "提单与订舱单上常见三个易混地点栏：**POL（Port of Loading，起运港/装货港**，如 Ningbo）；**POD（Port of Discharge，海运卸货港**，如 Los Angeles / Hamburg）；**FPOD / Place of Delivery（最终交货地**，如美国内陆芝加哥 Chicago 或德国慕尼黑 Munich，由船司负责海铁/海卡联运送达）。",
+    "mnemonic": "POL 是装船起运港，POD 是大船卸货港，FPOD 才是内陆终点站！报美线 IPI 别只看 POD！",
+    "pitfall": "新人报美线/欧线内陆点（如 Chicago, Dallas, Memphis）时，最常错把 **POD（洛杉矶/纽约港口）**的纯海运费当成到 **FPOD（芝加哥内陆铁路堆场 IPI）**的总价报给客户——直接漏算 USD 1,800–2,800/柜的美国海铁联运内陆费！询价必看清终点是沿海港口（POD）还是内陆点（Place of Delivery / IPI）！",
+    "examples": [
+      {
+        "text": "Please verify: POL is Shanghai, POD is Los Angeles, and Final Place of Delivery (IPI) is Chicago rail ramp.",
+        "translation": "请核实：起运港上海、卸货港洛杉矶，最终交货地（IPI 海铁联运）为芝加哥铁路堆场。",
+        "note": "IPI = Interior Point Intermodal（美国内陆海铁联运）"
+      },
+      {
+        "text": "Don't mix up POD and Place of Delivery—inland rail/trucking from POD to FPOD adds significant carrier haulage cost.",
+        "translation": "别把卸货港和最终交货地混为一谈——从卸货港到内陆交货地的海铁/卡车联运费非常可观。",
+        "note": "提单上如果只运到港口，Place of Delivery 留空或与 POD 一致"
+      }
+    ],
+    "tags": ["POL/POD/FPOD", "IPI内陆联运", "防漏算内陆费"]
+  },
+  {
+    "id": "fr-s1-52",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "Pre-alert（预报单据包）",
+    "frontSubtitle": "开船/起飞后发往目的港代理或客户清关行的全套电子单证包",
+    "difficulty": "高频",
+    "coreLogic": "Pre-alert 是出口货代 OP 在大船开船后 **24–48 小时内**（空运必须在**飞机起飞后立刻、落地前至少 4–6 小时**！）发给目的港海外代理（或指定清关行）的全套电子单据邮件包，通常含：**MBL/HBL（或 MAWB/HAWB）扫描件、商业发票 CI、装箱单 PL、原产地证/熏蒸证、代理对账单（Debit/Credit Note）及放货指示**。",
+    "mnemonic": "海运开船两天发预报，空运起飞秒发 Pre-alert；预报发晚代理瞎，清关滞港全骂 OP！",
+    "pitfall": "空运最致命的操作事故叫「飞机落地了，目的港代理还没收到 Pre-alert」！欧美机场货站免租期通常只有 **24–48 小时（甚至仅 1 天）**，晚发半天 Pre-alert 导致代理来不及做预清关，高额机场冷酷仓租（Airline Storage）一顿狂扣直接由漏发预报的出口 OP 买单！",
+    "examples": [
+      {
+        "text": "Full Pre-alert (MBL, HBL, CI, PL, and Debit Note) has been sent to our Rotterdam agent—please confirm safe receipt.",
+        "translation": "全套预报单据（船东单、货代单、发票、箱单及对账单）已发送至鹿特丹代理，请确认收妥。",
+        "note": "养成发完 Pre-alert 要求目的港代理回复 Confirmed 的闭环习惯"
+      },
+      {
+        "text": "For air freight, always dispatch the Pre-alert immediately upon flight departure so destination broker can pre-clear before landing.",
+        "translation": "空运货物务必在航班起飞后立刻发送预报单，以便目的港清关行在落地前完成预清关。",
+        "note": "机场仓租远比海运码头滞港费昂贵得多"
+      }
+    ],
+    "tags": ["Pre-alert预报", "代理交接", "防机场仓租"]
+  },
+  {
+    "id": "fr-s1-53",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "Booking Confirmation（订舱确认书 / BKG Confirm）",
+    "frontSubtitle": "船司/航司批舱后核对舱位、运价约号与免箱期的核心契约文件",
+    "difficulty": "核心",
+    "coreLogic": "货代向船司提交托书（Booking Request）后，船司审核放舱返回 Booking Confirmation（含 Booking No.、船名航次、箱型箱量、提空箱点、三截时间、合约号 Contract No. 及特批条款如 Free Time）。它是锁定舱位与特批条件的第一道法律凭证。",
+    "mnemonic": "拿到 BKG 确认书，先核约号免箱期；箱型港口若批错，立刻纠偏别等提！",
+    "pitfall": "实务高频巨坑：订舱时向船司业务员口头申请了「14 天目的港免滞箱滞港期（14 Days Combined Free Time）」，但船司操作放舱出来的 Booking Confirmation 上**忘了打上该特批条款（还是默认的 4 天！）**。OP 若没检查出来直接出运，到港产生 10 天超期费船司系统只认 BKG/提单条款，绝不认口头承诺！",
+    "examples": [
+      {
+        "text": "Booking is confirmed under BKG #COSU639281740—I've verified our 14-day combined destination free time is explicitly printed on the confirmation.",
+        "translation": "订舱已确认（订舱号 COSU639281740），我已核实特批的 14 天目的港合并免箱期清楚印在确认书上。",
+        "note": "任何特批免箱期/特价约号必须白纸黑字落在 BKG Confirmation 上"
+      },
+      {
+        "text": "Always cross-check the Vessel/Voyage and Port of Discharge on the Booking Confirmation against the shipper's booking request.",
+        "translation": "务必把订舱确认书上的船名航次与卸货港和客户托书逐一交叉核对。",
+        "note": "防船司打错同名异国港口（如 Portland US vs Portland AU / San Antonio CL vs TX）"
+      }
+    ],
+    "tags": ["订舱确认书", "核对特批条款", "防同名错港"]
+  },
+  {
+    "id": "fr-s1-54",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "流程与节点缩写",
+    "frontTitle": "空运交仓安检节点与磁检 / 化工鉴定书（DGM）",
+    "frontSubtitle": "国际空运带电、带磁、粉末液体货物的进仓前置红线",
+    "difficulty": "高频",
+    "coreLogic": "国际空运货物进机场监管仓后必须通过严苛 X 光安检，凡涉及**内置锂电池（UN3481/UN3480）、含喇叭/电机/磁铁的带磁货、粉末/液体/膏状化工品**，交仓前必须提前备齐有效年度的**《航空运输条件鉴别报告书》（化工鉴定/DGM）、《磁检报告》及锂电 UN38.3 / MSDS**，否则机场安检直接扣货退仓导致甩航班！",
+    "mnemonic": "空运安检严如铁，带电带磁粉液必鉴定；无 DGM / UN38.3 别盲进仓，扣货误机罚死人！",
+    "pitfall": "很多工厂觉得“一个小蓝牙音箱/电动牙刷哪算危险品”，瞒报或漏报直接送进机场货站！X 光机一扫出锂电池或磁性电机，立刻触发**机场安检扣货、强制补做磁检/退仓费（RMB 500–1,500）且整票甩航班违约**！空运接单第一句必问：**「货里有没有电池、磁铁、液体、粉末、膏体？」**",
+    "examples": [
+      {
+        "text": "Since these smartwatches contain built-in lithium batteries (UN3481), please send the UN38.3 report, MSDS, and air transport appraisal before booking.",
+        "translation": "鉴于这批智能手表含内置锂电池（UN3481），订舱前请提供 UN38.3 报告、MSDS 及航空运输鉴定书。",
+        "note": "航空鉴定书按自然年有效，每年 1 月 1 日必须换新年度报告！"
+      },
+      {
+        "text": "Speakers contain strong magnets—we must arrange a Magnetic Inspection (磁检) at the airport before X-ray security screening.",
+        "translation": "音箱含强磁铁，过机场 X 光安检前必须安排磁检（Magnetic Inspection）。",
+        "note": "未做消磁包装或无磁检报告的强磁货会干扰飞机罗盘，严禁上机"
+      }
+    ],
+    "tags": ["空运安检", "UN38.3/DGM", "带电带磁红线"]
+  },
+  {
+    "id": "fr-s1-55",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "欧美日预申报代码",
+    "frontTitle": "美国 AMS (Automated Manifest System)",
+    "frontSubtitle": "美国 24 小时反恐舱单预申报系统与 SCAC 代码",
+    "difficulty": "核心",
+    "coreLogic": "AMS 是美国海关（CBP）强制执行的反恐舱单申报制度：所有运往美国或经美国中转的海运货物，必须在**起运港装船前至少 24 小时**（实际货代常提前 48 小时截单！）由船司（MBL 级别）及具备美国 FMC 备案 **SCAC 代码**的 NVOCC 货代（HBL 级别）向美国海关电子发送准确舱单数据。",
+    "mnemonic": "出口美国必报 AMS，装船前 24 小时传海关；必须填写真实收发货人，晚报改单罚美元！",
+    "pitfall": "AMS 两大死红线：①严禁在 AMS 里只填泛泛大类品名（如 `Auto Parts`、`General Merchandise`、`Electronics`），美国海关系统会自动退单触发查验罚款，必须写具体品名；②若发 HBL，货代必须具备自己的 **SCAC Code（4 位字母承运人代码）**才能自报 AMS 并与船司 MBL 精准匹配，匹配失败直接下发 **DNL（Do Not Load 禁止装船令）**！",
+    "examples": [
+      {
+        "text": "AMS must be transmitted to US CBP at least 24 hours prior to vessel loading—vague descriptions like 'General Cargo' will be rejected.",
+        "translation": "AMS 必须在装船前至少 24 小时发给美国海关——像“普货”这类笼统品名会被直接驳回。",
+        "note": "AMS 申报费通常 USD 25–35/票，截单后改单费通常 USD 40–80/次"
+      },
+      {
+        "text": "Please confirm our NVOCC SCAC code matches the carrier's MBL filing so US Customs clears AMS smoothly.",
+        "translation": "请确认我司无船承运人 SCAC 代码与船司主单申报精准匹配，以便美国海关顺利通过 AMS。",
+        "note": "SCAC = Standard Carrier Alpha Code（4 位字母承运人代码）"
+      }
+    ],
+    "tags": ["美国AMS", "SCAC代码", "24小时反恐"]
+  },
+  {
+    "id": "fr-s1-56",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "欧美日预申报代码",
+    "frontTitle": "美国 ISF 10+2 (Importer Security Filing)",
+    "frontSubtitle": "美国进口商安全申报（与 AMS 区别及 USD 5,000 天价罚单！）",
+    "difficulty": "核心",
+    "coreLogic": "ISF 俗称 **10+2**：其中 **10 项数据由美国进口商（或其美国清关行）在起运港装船前 24 小时内申报**（含卖方、买方、真实制造工厂、装箱地点、拼箱商、10 位美国 HTS 编码、原产国等），另外 **2 项**由船公司报（船舱配载图与箱态）。**最关键区别：AMS 由承运人/货代报，ISF 法律责任主体是美国进口商（买方）！**",
+    "mnemonic": "AMS 货代船司报，ISF 10+2 买方清关行报；两者皆须装船前 24 小时传，漏报 ISF 罚五千刀！",
+    "pitfall": "美线新手最容易搞混 AMS 和 ISF 导致赔大钱：客户以为“你货代不是已经收了我 $30 AMS 费吗，怎么到美国还被海关罚了 **USD 5,000**？！”——因为 **ISF 必须由买方用其美国海关 Bond 在装船前 24 小时申报**！出口 OP 在截单前 3 天必须主动发一份 **ISF Data Sheet（含工厂名址、装箱地址、AMS HBL/MBL 单号）**给发货人转交美国买家火速申报！",
+    "examples": [
+      {
+        "text": "Important: We handle AMS, while your US buyer's broker must file ISF (10+2) at least 24 hours before loading to avoid CBP's USD 5,000 penalty!",
+        "translation": "重要提醒：我司负责申报 AMS，而贵司美国买家的清关行必须在装船前 24 小时申报 ISF（10+2），以免遭美国海关 5,000 美金天价罚款！",
+        "note": "美国 CBP 对晚报/漏报/错报 ISF 的标准罚金高达 USD 5,000/票！"
+      },
+      {
+        "text": "Attached is the AMS B/L number and manufacturer/stuffing details your US broker needs to transmit ISF right away.",
+        "translation": "附上美国清关行立刻申报 ISF 所需的 AMS 提单号及工厂/装箱地点详情。",
+        "note": "发给买方 ISF 的提单号必须是最终已申报 AMS 的最低一级提单号（出 HBL 则给带 SCAC 的 HBL 号！）"
+      }
+    ],
+    "tags": ["美国ISF10+2", "5000刀罚金", "AMS与ISF区别"]
+  },
+  {
+    "id": "fr-s1-57",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "欧美日预申报代码",
+    "frontTitle": "欧盟 ENS & ICS2（欧盟入境摘要申报升级版）",
+    "frontSubtitle": "欧线 24 小时预申报 + 强制 6 位 HS Code 与 EORI 号",
+    "difficulty": "核心",
+    "coreLogic": "ENS（Entry Summary Declaration）是欧盟强制执行的入境安全预申报制度（覆盖海运所有运往欧盟及挂靠欧盟中转港的货物，装船前 24 小时发送）。随着欧盟最新 **ICS2（Import Control System 2）**全面落地海空运，现强制要求提供：**①精准 6 位国际 HS Code；②详细具体货描；③欧盟收货人有效 EORI 号码；④真实买卖双方完整地址！**",
+    "mnemonic": "进出欧洲报 ENS，如今升级 ICS2；六位 HS 加 EORI，装船前廿四小时传！",
+    "pitfall": "ICS2 时代最容易触发欧线甩柜的两个低级错误：①收货人栏漏填欧盟 **EORI 号码**（Economic Operators Registration and Identification）；②只写 4 位 HS Code 或笼统写 `Plastic Parts`——欧盟 ICS2 系统现在直接自动亮红灯发 **RFI（补充信息请求）甚至 DNL（禁止装船令）**！",
+    "examples": [
+      {
+        "text": "Under EU ICS2 rules, ENS filing strictly requires an accurate 6-digit HS code, detailed cargo description, and consignee's EORI number.",
+        "translation": "依据欧盟 ICS2 新规，ENS 申报严格要求精准 6 位 HS 编码、详细货描及收货人 EORI 号。",
+        "note": "哪怕大船只是在鹿特丹/安特卫普中转（FROB 船上留货），一样必须报欧盟 ENS！"
+      },
+      {
+        "text": "Missing or invalid EORI numbers will trigger an EU Customs hold or DNL prior to loading.",
+        "translation": "缺失或无效的 EORI 号码将在装船前直接触发欧盟海关扣查或禁止装船令。",
+        "note": "OP 可上欧盟官网免费秒查客户给的 EORI 号是否真实有效"
+      }
+    ],
+    "tags": ["欧盟ENS", "ICS2新规", "EORI号"]
+  },
+  {
+    "id": "fr-s1-58",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "欧美日预申报代码",
+    "frontTitle": "日本 AFR (Advance Filing Rules)",
+    "frontSubtitle": "日本海关 24 小时出港前反恐舱单预申报（又称 JP24）",
+    "difficulty": "高频",
+    "coreLogic": "AFR（日本提前舱单申报规则，业内俗称 JP24）要求所有海运发往日本港口（或经日本中转）的集装箱货物，必须在**起运港离港前至少 24 小时**由船司及货代分别向日本海关系统（NACCS）发送主单与分单舱单数据（含精准 6 位 HS Code、具体品名、真实收发货人及电话）。",
+    "mnemonic": "海运日本报 AFR（JP24），开船前廿四传 NACCS；上海宁波航程短，截单极早莫迟延！",
+    "pitfall": "中日航线（如上海→东京/大阪）海上仅跑 2–3 天，因为 AFR 必须在开船前 24 小时完成申报并等日本海关风险评估回执，**日本线实际截 SI 补料往往比很多人想象中早得多！** 晚报、漏报或胡填品名最高可面临日本海关 **50 万日元罚款或禁止卸船（DNU）**！",
+    "examples": [
+      {
+        "text": "Japan AFR requires filing to NACCS at least 24 hours before vessel departure—please provide 6-digit HS codes and phone numbers on the SI.",
+        "translation": "日本 AFR 要求在开船前至少 24 小时向 NACCS 系统申报，请在补料上提供 6 位 HS 编码及收发货人电话。",
+        "note": "日本 AFR 对收发货人详细地址和联系电话核验极严"
+      },
+      {
+        "text": "Late AFR filing can lead to a Japanese Customs Do-Not-Unload (DNU) order and fines up to JPY 500,000.",
+        "translation": "日本 AFR 晚报可能导致日本海关下达禁止卸船令（DNU）及最高 50 万日元罚金。",
+        "note": "DNU = Do Not Unload（船到日本港不准卸柜，惨痛至极）"
+      }
+    ],
+    "tags": ["日本AFR", "JP24", "NACCS申报"]
+  },
+  {
+    "id": "fr-s1-59",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "欧美日预申报代码",
+    "frontTitle": "加拿大 ACI / eManifest（加线 24 小时预申报）",
+    "frontSubtitle": "加拿大边境局（CBSA）强制海运舱单预申报与 8000 代码",
+    "difficulty": "高频",
+    "coreLogic": "ACI（Advance Commercial Information，现全面升级为 eManifest）是加拿大边境服务局（CBSA）的强制预申报规则：所有海运至加拿大（温哥华/多伦多/蒙特利尔）或经加中转的货物，必须在**装船前 24 小时**由船司和持加拿大 **8000 系列承运人代码（4 位以 8 开头的 Carrier Code）**的 NVOCC 货代分别完成主分单电子申报（eHBL）。",
+    "mnemonic": "海运加国报 ACI，装船前廿四传 CBSA；货代分单用 8000 码，加线绝不能漏报！",
+    "pitfall": "很多新手以为“加拿大和美国都在北美，报了美国 AMS 就不用报加拿大 ACI”——大错特错！两国海关完全独立！而且如果走温哥华转运美国内陆或反之，**有时需要同时报 ACI + AMS**！漏报加拿大 eHBL 每次罚款高达 CAD 2,000 起步且货物扣港！",
+    "examples": [
+      {
+        "text": "For Vancouver shipments, ACI/eManifest eHBL must be filed with CBSA 24 hours prior to loading using an approved 8000-series carrier code.",
+        "translation": "发往温哥华的货物须使用核准的 8000 系列代码，在装船前 24 小时向加拿大边境局申报 ACI 电子分单。",
+        "note": "无 8000 系列代码的中国小货代必须委托有资质的代理代发 eHBL"
+      },
+      {
+        "text": "Remember: US AMS and Canada ACI are separate customs systems—never assume one covers the other.",
+        "translation": "切记：美国 AMS 与加拿大 ACI 是两套完全独立的海关系统，绝不能以为报了一个就覆盖另一个。",
+        "note": "美加跨港中转航线务必向船司核实是否需双报"
+      }
+    ],
+    "tags": ["加拿大ACI", "eManifest", "8000代码"]
+  },
+  {
+    "id": "fr-s1-60",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "欧美日预申报代码",
+    "frontTitle": "英国 ENS (GB S&S) & 墨西哥/南美/非洲特殊清关预申报",
+    "frontSubtitle": "脱欧后英国独立舱单与全球高门槛目的港专属预批号（ECTN/BESC）",
+    "difficulty": "高频",
+    "coreLogic": "英国脱欧后不再共用欧盟系统，发往英国（Felixstowe / Southampton / London Gateway）需单独申报 **UK ENS（需英国 GB 开头 EORI 号）**；此外发往**非洲多国（如尼日利亚、塞内加尔、加蓬、科特迪瓦、安哥拉等）**装船前后必须强制办理电子货物跟踪单 **ECTN / BESC / CTN / FERI**，否则目的港根本无法清关且面临巨额罚金！",
+    "mnemonic": "脱欧英国独立报（GB EORI），非洲必查跟踪单（ECTN/BESC）；接偏港单先查规，无号到港惨扣柜！",
+    "pitfall": "非洲线 OP 第一血泪大坑：**把西非/中非货装船发走了，既没办 ECTN/BESC 电子货物跟踪单，也没在提单上打 CTN 号码！** 很多非洲国家规定必须在开船后 5 天内（部分国家甚至要求装船前！）批复 CTN 号，超期无法补办，货到港直接被海关没收拍卖或罚 2 倍货值！",
+    "examples": [
+      {
+        "text": "Post-Brexit UK shipments require a GB-prefixed EORI number for UK ENS—EU EORI numbers are no longer valid in Great Britain.",
+        "translation": "英国脱欧后，发往英国需使用 GB 开头的英国 EORI 号做 UK ENS 申报——欧盟 EORI 号在英国本土已失效。",
+        "note": "收货人给的是 DE/NL/FR 开头 EORI 发往英国港口时，立刻提醒对方提供 GB EORI！"
+      },
+      {
+        "text": "Shipping to Cotonou or Abidjan? Don't forget the mandatory BESC/ECTN waiver certificate—without it, destination customs will block clearance.",
+        "translation": "发科托努或阿比让？千万别忘强制性的 BESC/ECTN 电子跟踪单——缺它目的港海关直接锁死不给清关。",
+        "note": "发往中东（沙特 SABER）、非洲（ECTN/PVOC）接单前必查准入批文"
+      }
+    ],
+    "tags": ["英国ENS", "非洲ECTN/BESC", "GB-EORI"]
+  },
+  {
+    "id": "fr-s1-61",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "欧美日预申报代码",
+    "frontTitle": "美国海关 Bond（Annual Bond vs Single Bond）",
+    "frontSubtitle": "美国进口清关与 ISF 申报必备的海关保证金保险",
+    "difficulty": "高频",
+    "coreLogic": "美国海关（CBP）强制规定所有商业价值超过 USD 2,500 的海运进口货物，进口商（IOR）必须购买 **Customs Bond（海关保证金保单）**以担保关税缴纳及 ISF 合规：**Annual Bond（年 Bond，约 USD 400–600/年，全年不限票数自动涵盖 ISF）** vs **Single Entry Bond（单次 Bond，按单票货值千分比算，单票 ISF 还需额外买 ISF Bond）**。",
+    "mnemonic": "美国清关必买 Bond，一年两票买年 Bond（Annual）最省钱；无 Bond 既报不了 ISF 又清不了关！",
+    "pitfall": "做美国 DDP 门到门或协助首次进口美国的新买家时，若买方没有自己的 Annual Bond，又拖到截船前一天才去买，办理新 Bond 审核需要 **2–4 个工作日**——直接导致 ISF 晚报吃到 USD 5,000 罚单！OP 接美国新客户单子，**下单第一天就要问：「Do you already have an active US Annual Bond?」**",
+    "examples": [
+      {
+        "text": "If you import to the US more than twice a year, an Annual Customs Bond (around USD 500/year) is far cheaper than Single Entry + ISF Bonds.",
+        "translation": "如果您一年进口美国超过两次，买年 Bond（约 500 美金/年）比单次清关 Bond 加单次 ISF Bond 划算得多。",
+        "note": "超过 2–3 票/年买 Annual Bond 绝对碾压 Single Bond"
+      },
+      {
+        "text": "Please confirm your buyer holds an active US Customs Bond at least 5 days before loading so ISF filing isn't delayed.",
+        "translation": "请至少在装船前 5 天确认美国买家已持有有效海关 Bond，以免耽误 ISF 申报。",
+        "note": "IOR = Importer of Record（美国登记进口商）"
+      }
+    ],
+    "tags": ["美国Bond", "AnnualBond", "清关前置"]
+  },
+  {
+    "id": "fr-s1-62",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "欧美日预申报代码",
+    "frontTitle": "DNL (Do Not Load) 禁止装船令与预申报改单止损",
+    "frontSubtitle": "反恐舱单触发海关红灯拦截时的应急救火机制",
+    "difficulty": "进阶",
+    "coreLogic": "当 AMS / ENS / AFR / ACI 预申报发送后，若目的港海关风险系统查出高危品名、敏感收货人黑名单、数据缺失或主分单号不匹配，会向船公司直接下发 **DNL（Do Not Load，禁止装船令）**或 **HLD（Hold）**——船公司必须依法把该集装箱直接甩在起运港码头，严禁装船！",
+    "mnemonic": "预申报发完盯回执，见着 DNL 火速改；主分单号严匹配，千万别等开船才发现！",
+    "pitfall": "OP 发完 AMS/ENS 千万别以为“点完提交就万事大吉”！必须在截单后几小时内查看系统是否收到海关 **`1Y / Matched / Accepted`** 绿灯回执！一旦收到 `DNL` 或 `No Match`，必须在装船前紧急查明是**品名太笼统**还是**主单/分单箱号封号写错**，火速发修正报文解除 DNL 抢救上船！",
+    "examples": [
+      {
+        "text": "Alert: US CBP issued a DNL (Do Not Load) due to an HBL/MBL container number mismatch—we are transmitting an urgent AMS amendment right now!",
+        "translation": "警报：因主分单箱号不匹配，美国海关下发了禁止装船令（DNL）——我们正在立刻发送紧急 AMS 修正报文！",
+        "note": "查到 DNL 必须第一时间抢在船司配载锁定前纠偏并盯到解除回执"
+      },
+      {
+        "text": "Always verify your AMS/ENS filing shows 'Accepted / Matched' status before signing off prior to sailing.",
+        "translation": "开船前务必核实 AMS/ENS 申报状态显示“已接受/已匹配”，绝不能只提交不查回执。",
+        "note": "AMS 1Y 回执表示船司主单与货代分单已被美国海关成功匹配"
+      }
+    ],
+    "tags": ["DNL禁装令", "回执核查", "舱单改单"]
+  },
+  {
+    "id": "fr-s1-63",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "THC (码头操作费) vs ORC (华南原产地收货费)",
+    "frontSubtitle": "起运港整箱最大头的人民币/美元本地固定杂费",
+    "difficulty": "核心",
+    "coreLogic": "**THC（Terminal Handling Charge，码头操作费）**是码头向船司、船司再向托运人收取的集装箱装卸吊机与堆场操作费（上海/宁波/青岛/天津等普收 THC，约 RMB 700–1,200/柜）；**ORC（Origin Receiving Charge，原产地收货费）**是广东华南港口（深圳/广州/香港）出口北美/欧线等航线替代 THC 收取的同类码头操作费（通常按美元计，如 USD 141/20GP、USD 269/40HQ）。",
+    "mnemonic": "全港普收叫 THC，广东欧美收 ORC；两费本质二选一，重复收取立刻拒！",
+    "pitfall": "起运港报价与核对账单必防两大坑：①**THC 与 ORC 是互斥替代关系，绝不能在同一票货上同时既收 THC 又收 ORC！** ②如果给客户报 `All-in` 打包价，务必问清船司报你的运价到底包不含起运港 THC/ORC——漏算一个 40HQ 的 ORC（USD 269 ≈ RMB 1,900）整单利润瞬间蒸发！",
+    "examples": [
+      {
+        "text": "On South China–US/EU lanes, carriers charge ORC instead of THC—never bill both on the same container.",
+        "translation": "华南至欧美航线船司收 ORC 替代 THC——绝不可在同一个柜子上重复收取两项。",
+        "note": "华南发东南亚/日韩则照旧收 THC（不收 ORC）"
+      },
+      {
+        "text": "Please check whether our ocean rate is Base Freight + Local Charges (THC/DOC/Seal) or All-in.",
+        "translation": "请核实我们的海运报价是“纯海运费+起运港杂费（THC/文件/封条）”还是全包价（All-in）。",
+        "note": "FOB 条款下起运港 THC/ORC 归发货人（卖方）承担"
+      }
+    ],
+    "tags": ["THC码头费", "ORC华南费", "防重复收费"]
+  },
+  {
+    "id": "fr-s1-64",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "DOC (文件费) / Seal Fee (封条费) / Booking Fee (订舱费)",
+    "frontSubtitle": "按票（per B/L）与按柜（per CNTR）区分的起运港基础杂费",
+    "difficulty": "核心",
+    "coreLogic": "整箱出口起运港必收的基础本地费三件套：**DOC（Documentation Fee，文件费/提单费**，按票 `per B/L` 收取，约 RMB 400–550/票）；**Seal Fee（封条费/铅封费**，按柜 `per CNTR` 收取，约 RMB 50–80/柜）；**Booking Fee / Handling Fee（订舱操作费**，货代按票或按柜收取的操作服务费）。",
+    "mnemonic": "文件费（DOC）按票（per B/L）算，封条费（Seal）按柜（per CNTR）算；一票五柜别算错，核对账单分票柜！",
+    "pitfall": "新人做 1 票 5 个柜（5×40HQ under 1 B/L）报价时，常把按票收的 `DOC RMB 500/BL` 错算成乘以 5 个柜多报 RMB 2,000 把客户吓跑；或者反过来把按柜收的 `THC / Seal / EIR` 只算了 1 个柜的钱，漏算 4 个柜直接亏穿底！报价单里每一行必须清晰标注 **`/BL`（每票）** 或 **`/CNTR`（每柜）**！",
+    "examples": [
+      {
+        "text": "Note the billing units: DOC is RMB 500 per B/L (flat for all 3 containers), while THC and Seal Fee apply per container.",
+        "translation": "请注意计费单位：文件费按每票提单 500 元收（3 个柜只收 1 份），而码头费和封条费按每个柜收。",
+        "note": "分清 /BL、/CNTR、/TEU、/RT 是货代核价的铁基本功"
+      },
+      {
+        "text": "The high-security bolt seal (Seal Fee) must be locked onto the container door right after loading and photographed clearly.",
+        "translation": "高保封条（铅封）必须在装柜完毕后立刻锁上柜门并拍高清特写。",
+        "note": "出口美国必须使用符合 ISO 17712 标准的高保子弹封（High-Security Bolt Seal）"
+      }
+    ],
+    "tags": ["DOC文件费", "Seal封条费", "按票与按柜"]
+  },
+  {
+    "id": "fr-s1-65",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "起运港高频杂项费（VGM Fee / EIR / 电放费 / 舱单费）",
+    "frontSubtitle": "容易被漏报却单单必出的起运港“零碎硬成本”清单",
+    "difficulty": "高频",
+    "coreLogic": "除 THC/DOC/封条外，出口整箱还常涉及四项起运港必出杂费：**EIR Fee（打单费/设备交接单费**，约 RMB 50–100/柜）；**VGM Fee（称重申报传输费**，部分船司/一代收 USD 15–25/柜）；**Telex Release Fee（电放费**，约 RMB 300–450/票，正本不收）；**Manifest / ENS / AMS Filing Fee（反恐舱单申报费**，USD 25–35/票）。",
+    "mnemonic": "打单 EIR 加 VGM，电放舱单别漏算；零碎相加近千块，报价单里早列明！",
+    "pitfall": "很多销售为了图报价表看着“干净”，报价时只写海运费和 THC，没把打单费、电放费、AMS/ENS 舱单费、报关费提前列进明细——开船后对账单突然蹦出 RMB 1,200 杂费，客户立刻怀疑你在乱加价拒付尾款！**所有必然发生的本地费用，报价单第一页必须逐项透明列清！**",
+    "examples": [
+      {
+        "text": "Our origin local breakdown covers THC, DOC, Seal, EIR, Customs Brokerage, and ENS filing—zero hidden fees upon sailing.",
+        "translation": "我司起运港本地费明细已含码头费、文件费、封条、打单、报关及 ENS 申报，开船后绝无隐形加价。",
+        "note": "透明报价（Transparent Breakdown）是最容易打动专业外贸客户的武器"
+      },
+      {
+        "text": "Telex Release Fee (RMB 400/BL) applies only if you choose Telex Release instead of Original B/L.",
+        "translation": "仅当您选择电放替代正本提单时，才会收取每票 400 元的电放费。",
+        "note": "正本提单无电放费，但有国际快递邮寄费（Courier Fee）"
+      }
+    ],
+    "tags": ["EIR打单费", "电放费", "起运港明细"]
+  },
+  {
+    "id": "fr-s1-66",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "EBS（紧急燃油附加费）& CIC（集装箱不平衡费）",
+    "frontSubtitle": "东南亚/日韩等近洋航线最容易引发 FOB/CIF 扯皮的两大争议费",
+    "difficulty": "高频",
+    "coreLogic": "**EBS（Emergency Bunker Surcharge，紧急燃油附加费）**与 **CIC（Container Imbalance Charge，集装箱不平衡费/调箱费）**常见于中国出口东南亚、日韩、印巴等贸易顺差航线（重柜出去多、空柜回来少）。船司常把这两项费用定为“起运港预付或目的港到付均可”。",
+    "mnemonic": "近洋常收 EBS 与 CIC，究竟 FOB 谁承担？订舱之前白纸黑字谈，别到开船扯破脸！",
+    "pitfall": "外贸与货代界撕逼率第一名的费用就是 **FOB 条款下的 EBS 和 CIC**！从纯贸易定义讲，这两项属于海运附加费理应归买方（目的港到付）；但在中国出口东南亚实务中，很多船司和指定货代会强行在**起运港向中国发货人预收（Prepaid）**！OP 接 FOB 近洋指定货代单，**进仓/订舱前必须先向指定货代书面确认 EBS/CIC 是起运港收还是目的港收**！",
+    "examples": [
+      {
+        "text": "On China–Southeast Asia lanes, please clarify upfront whether EBS and CIC are billed Prepaid at origin or Collect at destination.",
+        "translation": "中国至东南亚航线，请提前明确 EBS 和 CIC 是在起运港预付还是目的港到付。",
+        "note": "若指定货代强行起运港收 EBS/CIC，发货人应提前通知国外买方从货款补回或改到付"
+      },
+      {
+        "text": "CIC covers carriers' cost of repositioning empty containers back to high-export Asian ports.",
+        "translation": "CIC 用于弥补船司将空集装箱从进口港调运回亚洲高出口港口的成本。",
+        "note": "东南亚航线旺季 EBS + CIC 合计有时甚至高于基础海运费本身！"
+      }
+    ],
+    "tags": ["EBS/CIC", "东南亚航线", "FOB费用争议"]
+  },
+  {
+    "id": "fr-s1-67",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "BAF（燃油附加费）& LSS（低硫燃油附加费）",
+    "frontSubtitle": "随国际原油与 IMO 2020 环保限硫令浮动的核心海运附加费",
+    "difficulty": "核心",
+    "coreLogic": "**BAF（Bunker Adjustment Factor，燃油附加费）**随国际船用燃油价格每季度/每月动态浮动；**LSS / EFS（Low Sulphur Surcharge，低硫燃油附加费）**源于国际海事组织 IMO 2020 限硫令（船舶靠港及航行必须烧更贵的低硫油），现已成为绝大多数近远洋航线常态化附加费。",
+    "mnemonic": "油价浮动收 BAF，环保限硫收 LSS；报价写清含不含，低硫油费常按 TEU 算！",
+    "pitfall": "船司向货代报价经常玩文字游戏：海运费写得极低（比如 `O/F USD 800/20GP`），底下用极小号字附注 **`+ BAF / + LSS at time of shipment`**！如果 OP 没把 LSS（常见 USD 100–250/TEU）加进给客户的 All-in 报价里，发完一个 40HQ 直接倒贴 USD 400！",
+    "examples": [
+      {
+        "text": "Our ocean rate of USD 2,650/40'HQ is All-in including BAF and LSS, subject only to origin local charges.",
+        "translation": "我们报的 40 高柜 2,650 美金海运费已全包 BAF 和低硫油费（LSS），仅另加起运港本地费。",
+        "note": "给客户报海运费务必标明是否已含 BAF/LSS（All-in Ocean Freight）"
+      },
+      {
+        "text": "Note that LSS on this European lane is adjusted monthly based on IMO compliant fuel indices.",
+        "translation": "请注意该欧线低硫燃油附加费每月根据 IMO 合规燃油指数动态调整。",
+        "note": "IMO 2020 规定全球船舶燃油含硫量上限降至 0.5%"
+      }
+    ],
+    "tags": ["BAF燃油费", "LSS低硫油", "All-in核价"]
+  },
+  {
+    "id": "fr-s1-68",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "CAF（货币贬值附加费）& 战争险/绕航附加费（WRS/ECA）",
+    "frontSubtitle": "应对汇率波动与红海/中东等地缘政治危机的突发附加费",
+    "difficulty": "高频",
+    "coreLogic": "**CAF（Currency Adjustment Factor）**在美元大幅贬值时由船司按海运费百分比加收；**WRS / War Risk / Red Sea Surcharge / Emergency Contingency Surcharge（战争险/应急绕航附加费）**在红海危机、苏伊士运河受阻被迫绕行非洲好望角等突发地缘事件时由船司紧急征收（动辄 USD 500–2,000/柜！）。",
+    "mnemonic": "汇损收 CAF，战乱绕航收应急费（WRS/ECS）；地缘一紧张，报价有效期缩到七天！",
+    "pitfall": "碰上红海绕航、巴拿马运河干旱或罢工危机时，船司往往提前 **仅 7 天甚至即时生效**加收 Emergency Contingency Surcharge！如果货代给客户报了 30 天锁死价却没在备注写 **`Subject to carrier's valid surcharge at ETD（以实际开船日船司生效附加费为准）`**，突发绕航附加费全得货代自己买单！",
+    "examples": [
+      {
+        "text": "Due to Red Sea diversions around the Cape of Good Hope, carriers have introduced an Emergency Contingency Surcharge effective next Monday.",
+        "translation": "受红海绕行好望角影响，船司宣布自下周一起加收应急绕航附加费。",
+        "note": "绕行好望角不仅增加附加费，亚欧航线航程也同步拉长 10–14 天"
+      },
+      {
+        "text": "All ocean quotes remain subject to actual carrier surcharges (BAF/WRS/PSS) in effect on the vessel's actual sailing date (ATD).",
+        "translation": "所有海运报价均以实际开船日（ATD）船司生效的各项附加费为准。",
+        "note": "报价单底部的免责有效期条款在动荡航运市场能救大命"
+      }
+    ],
+    "tags": ["CAF汇损费", "红海绕航费", "开船日生效"]
+  },
+  {
+    "id": "fr-s1-69",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "GRI（综合费率上调）& PSS（旺季附加费）",
+    "frontSubtitle": "船司在月初/月中和旺季拉涨运价的两大常用“涨价神器”",
+    "difficulty": "核心",
+    "coreLogic": "**GRI（General Rate Increase，综合费率上调）**是船公司（尤其是美线/南美线）按美国 FMC 规定提前 30 天备案、通常在每月 **1 号或 15 号**统一推涨基础海运费的惯用工具；**PSS（Peak Season Surcharge，旺季附加费）**则在每年 7–10 月欧美圣诞备货旺季及中国春节前出货高峰期额外加征。",
+    "mnemonic": "月初月中涨 GRI，夏秋春节加 PSS；船期卡在月底关口，一旦甩船进下月，涨价全算新船期！",
+    "pitfall": "航运界最惨的「跨月甩柜涨价坑」：你订的是 5 月 29 日开船的老运价（USD 2,500），但船司 6 月 1 日执行 GRI 暴涨 USD 1,000！**船司计费一律以实际开船日（ATD）或进港还重柜日（Gate-in Date，美线常看还重日！）为准！** 一旦工厂装柜拖延错过 5 月 29 日船期甩到 6 月 2 日开船，立刻按涨价后的 USD 3,500 结算！",
+    "examples": [
+      {
+        "text": "Carriers announced a USD 800/FEU GRI effective June 1—to lock May rates, your container must gate in before May 31 cut-off!",
+        "translation": "船司已通知 6 月 1 日起每大柜加收 800 美金 GRI——为了锁定 5 月低价，您的重柜必须在 5 月 31 日截港前还进码头！",
+        "note": "提醒客户抢在 GRI 生效前出运，既帮客户省钱又能高效促单"
+      },
+      {
+        "text": "Peak Season Surcharge (PSS) kicks in on July 15 across US West and East Coast lanes as holiday shipments surge.",
+        "translation": "随着圣诞备货出货潮来临，美西和美东航线将于 7 月 15 日起开征旺季附加费（PSS）。",
+        "note": "美线运价生效基准日通常是重柜还入码头日（Gate-in Date），欧线多看大船开船日（ETD/ATD）"
+      }
+    ],
+    "tags": ["GRI调价", "PSS旺季费", "跨月甩柜涨价"]
+  },
+  {
+    "id": "fr-s1-70",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "空运附加费双巨头：FSC（燃油费）& SSC/SCC（战险/安检费）",
+    "frontSubtitle": "国际空运每公斤计收的燃油与航空安全附加费（务必分清 All-in vs +F+S！）",
+    "difficulty": "核心",
+    "coreLogic": "航空公司报价常由三部分组成：**基础空运费（Air Freight）+ FSC（Fuel Surcharge，燃油附加费）+ SSC/SCC（Security Surcharge，战争险/安检附加费）**。**重要提示：FSC 和 SSC 均按公斤计费，且部分航司按计费重（CW）收，部分航司按实际毛重（GW）收！**",
+    "mnemonic": "空运报价瞪大眼，看清 All-in 还是 +F+S；燃油 FSC 加战险 SSC，乘以总公斤不是小数目！",
+    "pitfall": "空运新手最容易亏钱的阅读事故：航司包板庄家发来的报价表写着 `LAX +500kg: RMB 26/kg + FSC + SSC`，新手没看清尾巴的 `+FSC +SSC`，直接报给客户 `RMB 28/kg All-in`！结果出货 2,000 kg 时光燃油+战险（合计 RMB 8–10/kg）就多出 **RMB 18,000**，一单直接亏掉半年提成！",
+    "examples": [
+      {
+        "text": "Please confirm if your air quote of RMB 34/kg to Frankfurt is All-in, or plus FSC and SSC.",
+        "translation": "请确认您报到法兰克福 34 元/公斤的空运价是全包价（All-in），还是另加燃油（FSC）和战险（SSC）。",
+        "note": "问空运庄家价格永远补问一句：All-in 还是加燃油加战险？"
+      },
+      {
+        "text": "Watch how the carrier bills FSC/SSC—some airlines rate surcharges on Chargeable Weight while others bill on Actual Gross Weight.",
+        "translation": "注意航司燃油战险的计费基准——有的航司按计费重（CW）收，有的按实际毛重（GW）收。",
+        "note": "对轻泡大货而言，按 GW 收燃油战险比按 CW 收能省一大笔钱！"
+      }
+    ],
+    "tags": ["空运FSC", "空运SSC", "All-in核价"]
+  },
+  {
+    "id": "fr-s1-71",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "拖车异常费：压车费（Waiting Fee）& 过夜费（Overnight Fee）",
+    "frontSubtitle": "工厂装货拖延或目的港卸货排队导致的卡车超时罚金",
+    "difficulty": "高频",
+    "coreLogic": "无论是中国起运港装柜拖车还是欧美目的港提柜派送卡车，车队均只含有限的**免费装卸等待时间（国内通常 4–6 小时；欧美严苛至仅 1–2 小时 Free Waiting Time！）**。超时即按小时收**压车费（Waiting Fee / Truck Detention**，国内约 RMB 100–150/h，欧美高达 **USD 90–150/小时！**）；若拖到次日导致司机无法还柜则收高额**过夜费（Overnight / Layover Fee）**。",
+    "mnemonic": "起运港装柜免四六小时，欧美派送只免一两小时！货未备齐别乱叫车，压车过夜费贵到肉疼！",
+    "pitfall": "起运港与目的港最易扯皮的异常费：工厂明明货还在产线打包没弄完，却让 OP 早上 8 点把集卡叫到工厂门口干等 10 小时，车队开出 RMB 1,200 压车过夜费，工厂还耍赖“你们事前没提醒过要收压车费！”——OP 派车确认邮件里**必须写死免费装货小时数及超时压车/过夜收费标准！**",
+    "examples": [
+      {
+        "text": "Origin trucking includes 5 hours free loading time; any factory delay beyond 5 hours incurs RMB 100/hour waiting fee or RMB 800 overnight charge.",
+        "translation": "起运港拖车含 5 小时免费装货时间，工厂超时将按 100 元/小时收压车费，过夜则收 800 元过夜费。",
+        "note": "欧美门点卸货（Live Unload）通常只含 2 小时免费，亚马逊爆仓等 6 小时光压车费就 USD 450+"
+      },
+      {
+        "text": "Please ensure cargo is 100% packed and palletized before the drayage truck arrives to avoid hefty US waiting fees.",
+        "translation": "请确保卡车到达前货物已 100% 打包打托完毕，以免产生高昂的美国卡车压车费。",
+        "note": "美国短驳卡车（Drayage）压车费常常比拖车起步价还贵"
+      }
+    ],
+    "tags": ["压车费", "过夜费", "拖车条款"]
+  },
+  {
+    "id": "fr-s1-72",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "落箱费（Drop-off / Pre-pull）& 改港费（COD / Diversion Fee）",
+    "frontSubtitle": "未开港先落柜暂存的费用 & 货物出海后中途改目的港的天价账单",
+    "difficulty": "进阶",
+    "coreLogic": "**落箱费（Drop-off Fee）**：工厂提前装好重柜，但船期推迟码头尚未开港接收该航次重柜，车队无法继续压车，只能把重柜先卸在港区外堆场暂存（产生双程短驳+吊机+外堆场堆存费）；**改港费（COD — Change of Destination）**：大船开出后发货人因客户毁约/弃货要求船司改卸到另一港口，船司除收 **COD 操作费（USD 300–500/柜）**外，还会收天价**翻舱倒箱费（Restowage/Shifting Fee）+ 新航线海运费差价**！",
+    "mnemonic": "未开港先卸外场叫落箱费，出海改卸他港叫 COD；中途改港翻舱贵如金，动辄数千刀先算清！",
+    "pitfall": "OP 安排拖车装柜前一定要查清码头**开港时间（Gate-open Time）**！如果在开港前 2 天就盲目派车去工厂装完重柜，重柜进不了码头只能落外堆场，莫名多出 RMB 800–1,500 落箱费！而遇到客户要求中途改港（COD），必须**先收回全套 3/3 正本提单 + 书面预估并确认全部翻舱改港费**再向船司申请！",
+    "examples": [
+      {
+        "text": "Since the vessel is delayed and port gate-open shifted to Thursday, loading today will incur an extra RMB 1,000 drop-off (落箱) charge.",
+        "translation": "由于大船晚开、开港时间推迟至周四，今天提前装柜将产生 1,000 元额外落箱费。",
+        "note": "提前沟通是否推迟装柜，就能帮客户直接省掉落箱费"
+      },
+      {
+        "text": "Requesting a Change of Destination (COD) after sailing requires surrendering all 3/3 Original B/Ls plus paying COD, restowage, and freight differentials.",
+        "translation": "开船后申请改港（COD）必须退回全套 3/3 正本提单，并支付改港费、翻舱费及运费差价。",
+        "note": "若箱子压在船舱最底层，光翻舱费就可能高达 USD 1,500–3,000/柜！"
+      }
+    ],
+    "tags": ["落箱费", "改港COD", "开港时间"]
+  },
+  {
+    "id": "fr-s1-73",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "亏舱费（Dead Freight）& 退关费（Customs Withdrawal）",
+    "frontSubtitle": "临截单临时取消出货/缩减货量的违约成本",
+    "difficulty": "高频",
+    "coreLogic": "**亏舱费（Dead Freight）**：在旺季整箱、空运包板或拼箱截仓临近时（如开船前 3 天内），货主临时取消订舱或实际送货方数远小于订舱方数，导致船司/航司/拼箱庄家来不及补货空出舱位，向货主追收的空舱违约赔偿；**退关费**：货物已报关甚至已进港后因故无法装船，须向海关申请删单退关及码头拖出重柜的连环费用。",
+    "mnemonic": "临截取消赔亏舱（Dead Freight），已报未走办退关；工厂延产早告知，赶在截舱前退掉省大钱！",
+    "pitfall": "拼箱（LCL）和空运（Air）对亏舱费抓得极死！拼箱客户订了 8 CBM，在截仓前一天突然说“工厂做不完，这周不出了”——庄家大柜已经拼死留了 8 方空位，立刻开出 **USD 50–100/CBM 的亏舱费**！OP 接订舱单时务必在订舱确认书里写明**免费取消截止日（Free Cancellation Deadline）**，避免客户甩锅拒付亏舱费！",
+    "examples": [
+      {
+        "text": "Warning: Canceling an LCL or air booking within 48 hours of cut-off triggers Dead Freight charges from the consolidator/airline.",
+        "translation": "预警：在截仓前 48 小时内取消拼箱或空运订舱，庄家/航司将收取亏舱费。",
+        "note": "空运包板旺季临起飞取消，亏舱费甚至高达 100% 全额空运费！"
+      },
+      {
+        "text": "If the container already cleared customs but can't load, we must file a formal Customs Withdrawal (退关) and pay port shifting fees.",
+        "translation": "若重柜已报关放行但无法装船，我们必须办理正式退关手续并支付港区移箱费。",
+        "note": "退关删单手续繁琐，还可能留海关删改单记录影响企业信用"
+      }
+    ],
+    "tags": ["亏舱费", "退关费", "免费取消期"]
+  },
+  {
+    "id": "fr-s1-74",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "Demurrage（目的港滞港费）深度剖析",
+    "frontSubtitle": "重柜卸船后滞留码头堆场内超期产生的船司箱使费",
+    "difficulty": "核心",
+    "coreLogic": "**Demurrage（滞港费 / 港内超期用箱费）**计算区间为：**集装箱从大船卸落码头堆场（Discharged） → 收货人把重柜提离码头大门（Gate Out Full）**。扣除船司给予的免费滞港期（欧美常规仅 **4–5 个工作日或自然日！**）后，超期按天**阶梯暴涨**收费（第 1–4 天 $150/天，第 5–9 天 $220/天，第 10 天起可飙升至 **$300–450/天/柜**！）。",
+    "mnemonic": "重柜停在码头里，超期就叫 Demurrage（滞港费）；欧美免期短如眨眼，阶梯翻倍狠如刀！",
+    "pitfall": "冷柜（Reefer）和危险品柜（DG）的 Demurrage 简直是吞金巨兽！欧美冷柜免费滞港期往往只有 **2–3 天**，超期后叠加每天插电制冷费（Plug-in / Monitoring Fee）高达 **USD 400–650/天/柜**！一旦单证卡壳 10 天，滞港费直接超过整柜水果货值！",
+    "examples": [
+      {
+        "text": "Demurrage applies while the loaded container sits inside the destination terminal beyond the carrier's free days.",
+        "translation": "滞港费（Demurrage）指重柜卸船后在目的港码头堆场内停留超过免箱期产生的费用。",
+        "note": "只要重柜还没提离码头闸口，产生的是 Demurrage，不是 Detention"
+      },
+      {
+        "text": "Tiered demurrage rates jump sharply after Day 5—please clear customs and pull the container before free time expires on May 18.",
+        "translation": "第 5 天起阶梯滞港费会大幅跳涨——请务必在 5 月 18 日免费期到期前清关提柜。",
+        "note": "欧美码头常要求先结清全部 Demurrage 账单，码头系统才解锁放柜"
+      }
+    ],
+    "tags": ["Demurrage滞港", "阶梯暴涨", "冷柜短免期"]
+  },
+  {
+    "id": "fr-s1-75",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "Detention / Per Diem（目的港滞箱费）深度剖析",
+    "frontSubtitle": "重柜提离码头至拆空还回船司堆场的港外超期用箱费",
+    "difficulty": "核心",
+    "coreLogic": "**Detention（滞箱费，美线常称 Per Diem）**计算区间为：**收货人将重柜提离码头大门（Gate Out Full） → 在仓库拆空货物并将空柜归还至船司指定空箱堆场（Empty Return）**。船司免费用箱期通常为 **4–7 天**，一旦客户仓库爆仓没卸完货，或码头预约不到还空柜号（Empty Return Appointment），每天按柜狠扣滞箱费！",
+    "mnemonic": "重柜拉出码头门，直到还空算 Detention（滞箱费）；仓库压柜拖着不卸，每天美金哗哗流！",
+    "pitfall": "美线旺季特别常见一种“冤枉滞箱费”：**客户其实早就拆空了货，但港口空箱堆场爆满一周都约不到还空预约号（No Empty Return Appointment），结果船司照样发来 USD 1,500 Detention 账单！** 遇到这种情况，一定要让车队**每天截屏保留码头系统显示“无空箱预约号（No Appointments Available）”的铁证**，据此依据美国 FMC 法规向船司强硬申诉减免滞箱费！",
+    "examples": [
+      {
+        "text": "Detention (Per Diem) starts once the full container gates out of the terminal and stops only when the empty container is returned.",
+        "translation": "滞箱费自重柜提离码头大门起算，直至空柜归还船司堆场才停止计算。",
+        "note": "拆空还回后务必让卡车行发来还空凭条（Empty Return Receipt）存档"
+      },
+      {
+        "text": "Ask the trucker to save daily screenshots whenever the terminal has no empty-return appointments so we can dispute Detention.",
+        "translation": "若码头放不出还空预约号，请让车队每天截屏留证，以便我们向船司申诉免除滞箱费。",
+        "note": "美国 OSRA 2022 海运改革法案明确支持收货人申诉不合理 D&D 收费"
+      }
+    ],
+    "tags": ["Detention滞箱", "PerDiem", "申诉免滞箱"]
+  },
+  {
+    "id": "fr-s1-76",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "Demurrage vs Detention vs Port Storage 三者精细区分",
+    "frontSubtitle": "老外贸和新手 OP 最容易混为一谈的目的港三大超期费",
+    "difficulty": "进阶",
+    "coreLogic": "彻底厘清三大超期费收费主体与区间：**①Demurrage（滞港用箱费）**：**船公司**收的（箱子在港内超期占用了船司的集装箱设备）；**②Port Storage（码头堆存费）**：**码头当局/堆场**收的（柜子超期占用了码头宝贵的土地面积，有时单独收、有时打包进 Demurrage）；**③Detention（港外滞箱费）**：**船公司**收的（重柜提离码头后在外面超期未还空箱）！",
+    "mnemonic": "船司管箱子（港内 Demurrage、港外 Detention），码头管地皮（Port Storage 堆存费）；特批免箱不等于免码头堆存！",
+    "pitfall": "超级隐形血泪坑：你千辛万苦向船司申请到了 **14 天免费滞港费（14 Days Free Demurrage）**，客户开开心心把柜子在码头放了 12 天才去提——结果码头照样蹦出一张 **USD 1,400 的 Port Storage（码头堆存费）**！因为船司只能免除自家的箱使费，**部分港口（如美国部分码头、非洲/中东/南美港口）的码头官方 Storage（堆存费）仍由码头独立按 4 天后强制收取！** 申请免期必须问清船司 **`Does it include Port Storage?`**！",
+    "examples": [
+      {
+        "text": "Important distinction: The carrier granted 14 days free Demurrage, but port terminal Storage still applies directly after Day 4.",
+        "translation": "重要区分：船司批了 14 天免滞港费，但码头当局的堆存费（Port Storage）从第 5 天起仍照常收取。",
+        "note": "把 Demurrage 和 Port Storage 混为一谈导致客户白交上千美金堆存费的案例极多"
+      },
+      {
+        "text": "In short: Demurrage = inside port (carrier box), Storage = inside port (terminal land), Detention = outside port (carrier box).",
+        "translation": "一句话总结：Demurrage = 港内船司用箱费，Storage = 港内码头占地费，Detention = 港外船司用箱费。",
+        "note": "三词精准区分，直接秒杀 90% 货代同行"
+      }
+    ],
+    "tags": ["三费精析", "PortStorage", "免箱不免堆存"]
+  },
+  {
+    "id": "fr-s1-77",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "Combined Free Time（合并免用箱免堆期）订舱前置谈判",
+    "frontSubtitle": "为什么 14 天 Combined 远比“7 天滞港 + 7 天滞箱”香得多？",
+    "difficulty": "高频",
+    "coreLogic": "**Combined Free Time（合并免费期，又称 Combined D&D）**把目的港滞港期与滞箱期打通成一个大池子灵活统筹使用！例如 `14 Days Combined`：如果海关查验在码头压了 10 天，提出后 4 天内拆空还箱依然**零费用**；而如果是分开算的 `7 Demurrage + 7 Detention`，压港 10 天哪怕提出当天立刻还空，仍要硬交 3 天高额滞港费！",
+    "mnemonic": "分开算期不互通，合并免期（Combined）最灵活；订舱之前先申请，船开之后难开口！",
+    "pitfall": "向船司申请额外 Free Time 的绝对黄金法则：**「订舱前申请免费或极易批，货到港超期后再求减免难如登天！」** 出口南美、非洲、中东、印度等清关奇慢的港口，OP 订舱时**主动帮客户多申 14–21 天 Combined Free Time（且务必核实写进订舱确认书与提单条款！）**，能直接让客户对你死心塌地！",
+    "examples": [
+      {
+        "text": "We secured 14 calendar days Combined D&D Free Time at destination—giving your team total flexibility across customs clearance and unloading.",
+        "translation": "我们为您争取到了目的港 14 个自然日的合并免滞港滞箱期，清关与拆箱时间可完全灵活调配。",
+        "note": "14 天或 21 天 Combined Free Time 对清关慢的买家价值极高"
+      },
+      {
+        "text": "Extra destination free time must be approved prior to vessel departure and printed on the booking confirmation.",
+        "translation": "额外的目的港免费用箱期必须在开船前批复，并明确印在订舱确认书上。",
+        "note": "切忌口头承诺客户有 14 天免期却没在船司系统走审批备案"
+      }
+    ],
+    "tags": ["Combined免期", "订舱谈判", "高价值服务"]
+  },
+  {
+    "id": "fr-s1-78",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "美线专属杂费：Chassis Fee（车架费）& PierPASS / TMF",
+    "frontSubtitle": "美国港口提柜派送账单中必现的两大高额特色附加费",
+    "difficulty": "高频",
+    "coreLogic": "和中国拖车“车头自带车架”不同，**美国集装箱卡车司机很多只开拖车头（Tractor），集装箱拖车底盘车架（Chassis）须另向车架池按天租用（Chassis Fee，约 USD 35–55/天，常设最低 2–3 天起租）**；此外洛杉矶/长滩港（LA/LB）为缓解日间交通拥堵征收强制**拥堵/夜间运营费 PierPASS / TMF**（约 USD 35–75/TEU）。",
+    "mnemonic": "美国卡车头架分，租架按天收 Chassis；洛杉矶长滩进出港，必加拥堵 PierPASS！",
+    "pitfall": "做美国门到门（DDP/DDU/FBA 头程）报价时，如果只把美国车队报的基础拖车费（Base Drayage）报给客户，漏算了 **Chassis Fee、Chassis Split Fee（提车架异地费）、PierPASS、Pre-pull（预提柜费）与 Yard Storage（外堆场暂存费）**，一个 40HQ 到港账单能瞬间多出 USD 500–900 吃干全部利润！",
+    "examples": [
+      {
+        "text": "Our Los Angeles door-delivery quote includes base drayage, 3 days chassis rental, and mandatory PierPASS/TMF port fees.",
+        "translation": "我们的洛杉矶门到门拖车报价已含基础短驳费、3 天车架租金及强制性的 PierPASS/TMF 拥堵费。",
+        "note": "美国拖车报价单越细，后期越不会出现天价意外杂费扯皮"
+      },
+      {
+        "text": "If the terminal has no chassis pool on-site, the trucker bills a Chassis Split Fee (USD 120–180) to pick up a chassis off-dock.",
+        "translation": "若码头现场没有可用车架，车队需去港外取车架并加收 120–180 美金异地提架费（Chassis Split）。",
+        "note": "Chassis Split 是美线旺季车架紧缺时的高频突发项"
+      }
+    ],
+    "tags": ["美线车架费", "PierPASS", "美国DDP避坑"]
+  },
+  {
+    "id": "fr-s1-79",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "美国/海外海关查验费（X-Ray / VACIS vs Intensive CET Exam）",
+    "frontSubtitle": "过机扫描小查验 vs 拉去监管仓掏箱彻底查验的费用天壤之别",
+    "difficulty": "高频",
+    "coreLogic": "目的港海关（尤其美国 CBP）查验分三大级别：**①Manifest Hold / Document Review（单证审核，几百刀内）**；**②X-Ray / VACIS / NII（机检扫描，不用开箱，约 USD 300–650/柜，耗时 1–3 天）**；**③Intensive / MET / CET Exam（移送海关指定监管查验场 CES 全部掏箱开箱查验，费用高达 USD 1,500–3,500+/柜，耗时 7–15 天且极易连带产生滞港费！）**。",
+    "mnemonic": "机检 VACIS 过 X 光，几百美金两三天；掏箱大查去 CES，两三千刀耗半月！",
+    "pitfall": "做欧美 DDP 门到门或清关代理时，报价单**绝对不能写“包查验费”**（海关查验属政府随机布控或品名合规风控，货代根本无法控制！）——必须白纸黑字写明 **`Customs Examination Fees (X-Ray / Intensive CES) & resulting demurrage billed at actual against official receipts（海关查验费及连带滞港费凭官方账单实报实销）`**！",
+    "examples": [
+      {
+        "text": "Your container was selected by US CBP for a VACIS (X-Ray) exam—standard cost is around USD 450 with a 2-day release delay.",
+        "translation": "您的柜子被美国海关抽中 VACIS（X 光机检），标准费用约 450 美金，预计延迟放行 2 天。",
+        "note": "第一时间把海关官方查验通知单（Exam Notice）发给客户最能建立信任"
+      },
+      {
+        "text": "An Intensive CES exam requires draying the container to a Centralized Examination Station for full devanning, typically billed at actual (USD 1,800–3,000+).",
+        "translation": "深度掏箱查验需把柜子拖往海关指定监管查验站（CES）全部掏箱，通常凭账单实报实销（1,800–3,000+ 美金）。",
+        "note": "CES = Centralized Examination Station（美国海关集中查验站）"
+      }
+    ],
+    "tags": ["海关查验", "VACIS机检", "CES掏箱大查"]
+  },
+  {
+    "id": "fr-s1-80",
+    "module": "en-freight",
+    "stage": 1,
+    "depth": "basic",
+    "category": "海空运附加费与杂费",
+    "frontTitle": "拼箱目的港高价刺客：CISF（中国进口服务费）与拆箱分拨费",
+    "frontSubtitle": "揭秘“$0 起运港拼箱海运费”背后目的港收割收货人的行业黑幕",
+    "difficulty": "核心",
+    "coreLogic": "**CISF（China Import Service Fee，中国进口服务费）**是拼箱庄家在目的港（尤其是欧洲、英国、澳洲、拉美港口）向收货人按方计收的一项高额费用（常见 USD 80–160/CBM！）。许多无良起运港拼箱庄家报出 **$0 甚至倒贴退佣 -$30/CBM** 的“超低海运费”吸引国内工厂，转头在目的港通过 **CISF + 拆箱费 + 仓租 + 换单费**狠宰收货人几千美金！",
+    "mnemonic": "起运港拼箱报零元，甚至倒贴还退钱？目的港 CISF 狂割刀，收货人炸锅弃货全完蛋！",
+    "pitfall": "CIF 拼箱卖货最惨的翻车就是贪图国内货代报的“免海运费/倒贴退佣”——结果 5 CBM 货到了鹿特丹，目的港代理向你大客户开出 **EUR 1,850 天价提货账单**，客户怒骂你骗子直接弃货拒付尾款！**专业货代接 CIF 拼箱，报价前必须主动向客户透明列明目的港标准收费清单（Destination Charges Standard），坚决远离恶意高 CISF 零运费黑庄！**",
+    "examples": [
+      {
+        "text": "Beware of '$0 ocean freight' LCL quotes from China—they hide massive CISF (China Import Service Fees) billed to your buyer at destination!",
+        "translation": "警惕中国出发的“0 元拼箱海运费”——背后藏着目的港向您买家猛收的巨额 CISF（中国进口服务费）！",
+        "note": "帮外贸客户识破“零运费拼箱刺客”，客户立刻把你当铁杆靠谱货代"
+      },
+      {
+        "text": "We quote fair, transparent LCL ocean rates paired with capped standard destination charges so your consignee faces zero billing surprises.",
+        "translation": "我们提供公允透明的拼箱海运费及封顶标准目的港杂费，确保您的收货人提货零惊吓。",
+        "note": "发 CIF 拼箱时主动要求拼箱庄家确认目的港收费标准表（POD Charges List）"
+      }
+    ],
+    "tags": ["CISF高额费", "零运费陷阱", "拼箱透明报价"]
+  }
+]

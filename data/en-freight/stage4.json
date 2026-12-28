@@ -1,0 +1,1367 @@
+[
+  {
+    "id": "fr-s4-01",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "弃货止损与无单放货追责",
+    "title": "40'HQ 到洛杉矶滞港 28 天收货人失联，D&D 滚至 USD 6,800，如何先止血再决策？",
+    "difficulty": "EX硬核",
+    "background": "你负责一票 CIF 洛杉矶的 40'HQ（货值 USD 22,000），收货人因市场崩盘拒付尾款并失联。船司刚发最后通牒：若 7 天内不处理，将向订舱货代与起运港发货人连带追索巨额滞港费与销毁差额！",
+    "promptQuote": "FINAL NOTICE: CNTR sitting at LAX terminal for 28 days. Accrued D&D is USD 6,800 and rising USD 320/day. Carrier will pursue Booking Party & Shipper.",
+    "question": "作为资深货代经理，此时必须立刻启动的止损闭环动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得是收货人弃货的错，彻底置之不理等美国海关自行拍卖销毁。",
+        "subtext": "船司会直接锁死你司订舱账号，并依提单条款起诉订舱方与 Shipper 连带赔偿数万美元 D&D 与销毁费！"
+      },
+      {
+        "id": "B",
+        "label": "「书面定责 + 拆柜入保税仓止血 + 72 小时三选一决断」：①当天向发货人发正式书面风险告知函（明确 Shipper 兜底连带责任）；②火速与船司谈判弃货危机 D&D 打包折扣，同时评估**先提柜将货拆入低成本保税仓（Bonded Warehouse）并立刻把空箱还回船司**，瞬间掐断每天 USD 320 的船司 D&D 大出血；③推动发货人 72 小时内三选一拍板（改单折价转卖 / 核算退运成本 / 正式签弃货和解结清费用）！",
+        "subtext": "先还空箱拆入保税仓掐断每日 $320 失血，再冷静转卖/退运，是顶级货代的教科书止损术！"
+      },
+      {
+        "id": "C",
+        "label": "瞒着发货人私下让洛杉矶代理直接把货卖掉抵运费。",
+        "subtext": "未获货主书面授权擅自处分货物构成严重侵权甚至侵占罪！"
+      },
+      {
+        "id": "D",
+        "label": "发邮件怒斥船司滞港费太黑，拒绝支付任何费用也不做任何沟通。",
+        "subtext": "情绪对抗停不了码头每日 $320 跳表，越拖损失越惨重！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "处理欧美弃货最值钱的高阶动作叫**「Devan to Bonded Warehouse（先提柜掏箱进保税仓、把空箱还给船司停表！）」**：码头每天 USD 320 的 D&D 一个月就是一万美金，而普通保税仓一个月堆存费可能只要几百美金！先把空箱还回船司止住大出血，发货人才能从容找新买家转卖！",
+    "pitfall": "海商法与船司提单背面条款（Merchant Clause）铁律：收货人弃货时，**订舱货代与起运港托运人（Shipper）承担连带兜底责任**！拖一天多流三百刀血，第一时间书面定责并止血才是王道！",
+    "modelResponse": "URGENT ACTION REQUIRED – B/L #[No.]: Your 40'HQ has been uncollected at LAX for 28 days (accrued D&D: USD 6,800, rising USD 320/day). Under the B/L Merchant Clause, Shipper remains liable if abandoned. We are immediately negotiating a distressed D&D settlement with the carrier and quoting bonded-warehouse devanning to return the empty box and stop daily USD 320 bleeding. Please confirm in writing within 48 hours whether you elect to: (1) resell/amend Consignee, (2) return cargo, or (3) settle formal abandonment."
+  },
+  {
+    "id": "fr-s4-02",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "弃货止损与无单放货追责",
+    "title": "巴西/印度目的港买方恶意弃货却拒签《放弃货权同意书（NOC）》，退运和转卖双双被海关锁死！",
+    "difficulty": "EX硬核",
+    "background": "一票出口印度金奈/巴西桑托斯的 40HQ 货值 USD 55,000，原记名收货人企图趁货物滞港逼卖方降价 50%，既不去清关提货，也拒不签署海关强制要求的《放弃货权保函（No Objection Certificate / NOC）》导致卖方连退运回中国或转卖新买家都办不了！",
+    "promptQuote": "India/Brazil Agent: 'Local customs strictly refuses return or Consignee change without a signed NOC from the original buyer—and the buyer is demanding a 50% discount!'",
+    "question": "遭遇印度/巴西等国著名的「恶意卡单敲诈（Customs NOC Ransom）」，资深货代经理的破局组合拳是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让中国发货人直接无条件降价 50% 向恶意买方投降。",
+        "subtext": "纵容恶意敲诈，哪怕降价 50% 骗子拿到货还可能继续拒付余款！"
+      },
+      {
+        "id": "B",
+        "label": "启动「法律施压 + 目的港专业清关律师通道 + 事前铁律预防」：①立刻协助发货人向买方发**当地律师正式违约警告与黑名单追责函**，同时通过驻外使领馆经商处、中国信保（若投保）及印度/巴西商会对该不良买家施压迫其签 NOC；②联系当地擅长处理弃货的资深清关律师核查是否可凭**买卖合同违约证据 + 全套 3/3 未背书正本提单 + 海关特别申请程序（如印度海关规定超过 30 天买方未申报进入拍卖前，由船司与出口商联合申请撤回舱单退运/转卖）**绕开恶意阻挠；③深刻铭记事前唯一护身符：出口印度/巴西/土耳其等“退运须原买家签 NOC”的高危国，**发运前必须收清 100% 货款或大行保兑 L/C，且在允许的情况下严禁轻易用记名提单！**",
+        "subtext": "事中走海关逾期退运/转卖特别程序+当地律师与信保施压，事后锁死高危国事前防线！"
+      },
+      {
+        "id": "C",
+        "label": "伪造一张原收货人的公章和签名假造一份 NOC 递交给印度/巴西海关。",
+        "subtext": "在目的港伪造当地公司法律文件欺骗海关属重罪，一旦被查原买方直接报警抓人并永久扣货！"
+      },
+      {
+        "id": "D",
+        "label": "让船司强行把柜子从印度/巴西海关监管堆场硬偷回船上拉走。",
+        "subtext": "未经目的港海关放行装船，任何船司绝不可能私自偷运海关监管货物！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "国际货代圈人人谈之色变的**「印度/巴西/土耳其/巴基斯坦海关 NOC 魔咒」**：一旦舱单把收货人写死了，哪怕你手里攥着全套 3/3 正本提单，海关仍可能要求原收货人签一份《No Objection Certificate（放弃函）》才准你改收货人或退运！许多黑心买家专门利用这条法规卡到海关强制拍卖再低价拍回！",
+    "pitfall": "出口**印度、巴西、阿根廷、土耳其、埃及、尼日利亚**等高退运壁垒国家，OP 在接单审单阶段就必须主动提示客户：**「该国一旦买方弃货，退运转卖极难且常须买方签 NOC，务必落实足额定金/发货前结清或中信保！」**",
+    "modelResponse": "We're mobilizing our local maritime counsel and destination agent immediately! In India/Brazil, original-consignee NOC rules are notoriously used as leverage. We are taking three parallel actions: (1) issuing a formal legal breach & credit-blacklist notice to the buyer, (2) checking carrier/customs statutory re-export or re-consignment petitions available after the 30-day unclaimed window with your unendorsed 3/3 Original B/Ls, and (3) requesting a carrier D&D freeze/cap during the dispute."
+  },
+  {
+    "id": "fr-s4-03",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "弃货止损与无单放货追责",
+    "title": "货值 USD 90,000 的定制设备决定从目的港原柜退运回中国——最致命的“中国进口关税 25% 巨坑”怎么避？",
+    "difficulty": "EX硬核",
+    "background": "海外买方破产，发货人算完账决定把这批货值 USD 90,000 的高价机械设备从德国汉堡原柜退运回中国宁波港再转卖。客户问你：“海运费才 USD 1,800，赶紧订返程船运回来就行了吧？”",
+    "promptQuote": "Shipper: 'Return ocean freight from Hamburg to Ningbo is only USD 1,800—book it right away and ship the USD 90K machines home!'",
+    "question": "如果货代 OP 不懂中国海关「出口退运货物（监管方式 4561）」免税红线就盲目订舱运回，客户到中国港口会踩中什么灭顶巨坑？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得中国自己产的东西运回中国肯定 100% 免税，立刻把柜子发回宁波港。",
+        "subtext": "惨剧！没提前办妥“已补税未退税证明”和退运协议证明，中国海关直接按普通外国进口货物征收约 20%–25% 关税+进口增值税（白交近 16 万人民币税！）甚至卡关退不进来！"
+      },
+      {
+        "id": "B",
+        "label": "立刻拉停盲目返运，帮客户把**「中国海关 4561 退运免税铁律四件套」**前置办妥再订舱：①核查是否在**原出口放行之日起 1 年内**原状退回（超 1 年无法免税！）；②要求发货人提前到中国主管税务局开具**《出口货物已补税/未退税证明》**（如果之前已经拿了出口退税，必须先退回已退税款拿到完税证明！）；③备齐**原出口报关单、退运协议/质量或弃货证明、商检第三方鉴定（如适用）**，确保退回货物保持**原状（无实质加工改变）**；④向客户透明核算全套总成本（目的港结清 D&D + 返程海运费 + 中国进口退运清关查验费）确认净划算后再发船！",
+        "subtext": "提前备齐「1 年内 + 税务局未退税/已补税证明 + 原状退运资料」，替客户直接省下 16 万冤枉进口税！"
+      },
+      {
+        "id": "C",
+        "label": "让客户把 USD 90,000 设备在退运报关时低报成 USD 5,000 废铜烂铁蒙混进中国海关。",
+        "subtext": "严重走私低报违法，退运货中国海关 100% 必开箱逐项比对原出口报关单，直接移交缉私！"
+      },
+      {
+        "id": "D",
+        "label": "直接发回香港码头永久堆着不进内地。",
+        "subtext": "香港码头堆存费奇贵且没解决客户变现需求（除非客户明确转卖香港或借香港保税仓中转海外新买家！）"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸货代老手极少对外讲的含金量极高实务：**「出口货退回中国，绝不是付个返程海运费就能轻松拉回厂！」** 根据中国海关《退运货物（4561）》规定，唯有满足**①自原出口放行起 1 年内；②原状退回（因品质或规格/弃货原因）；③税务局出具《已补税/未退税证明》**，才能免征进口关税和进口增值税！另有一个高招：如果客户打算很快转卖给东南亚/欧洲其他买家，也可以评估**退至中国保税区（如宁波/上海保税仓）或香港保税仓**，免交国内进口税直接复出口！",
+    "pitfall": "千万别等退运柜子已经靠泊中国码头了才通知客户去税务局开《未退税/已补税证明》——税局办理审批耗 1–2 周，柜子在中国码头堆着每天照样狂交滞港滞箱费！必须**先办税证、再发返程船**！",
+    "modelResponse": "Before booking the return vessel from Hamburg, let's protect you from a ~25% China import duty & VAT trap! To clear under China Customs duty-free Return Goods (Code 4561), we must first verify: (1) return falls within 1 year of original export release in unchanged condition, and (2) your tax bureau issues the 'Export Tax Paid / Non-Rebated Certificate' BEFORE arrival. Alternatively, if you plan to resell to another overseas buyer, routing into a China Bonded Zone / Hong Kong warehouse avoids mainland import duties altogether!"
+  },
+  {
+    "id": "fr-s4-04",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "弃货止损与无单放货追责",
+    "title": "目的港弃货拍卖仅拍得 USD 1,500，船司直接向中国订舱货代发出 USD 12,500 差额追偿律师函！",
+    "difficulty": "EX硬核",
+    "background": "你司代一家小型外贸公司订舱出了一票货去欧洲，收货人弃货、小外贸公司也耍赖摆烂不处理。90 天后欧洲海关与船司拍卖货物仅收回 USD 1,500，而累计滞港滞箱费+拍卖销毁费高达 USD 14,000——船司直接向作为 MBL 发货人（订舱方）的你司货代发律师函追偿 USD 12,500 差额，并威胁锁死你司全线订舱账号！",
+    "promptQuote": "Carrier Legal Demand: Auction recovered only USD 1,500 vs USD 14,000 total D&D & disposal. Settling USD 12,500 shortfall is due from you (Booking Party/MBL Shipper) within 10 days!",
+    "question": "面对这种直接砸在货代头上的“弃货连带天价差额追偿”，资深货代经理的维权止损与内控防线是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得反正错在买方和发货人，直接无视船司律师函硬扛到底。",
+        "subtext": "船司不仅会立刻冻结你司订舱合约并扣押你司其他无辜客户正在海上漂的货柜（行使留置权），起诉 MBL 签约托运人几乎必胜！"
+      },
+      {
+        "id": "B",
+        "label": "「双线止损 + 留置/追偿 + 事前保证金风控」：①对外（船司端）：立刻派法务/高管与船司谈判，质疑不合理阶梯高额滞箱费（中国海事司法判例普遍**限制滞箱费总额一般不得超过同类全新集装箱重置价值，约 USD 3,000–4,500/柜！**），凭此核心司法判例把 USD 12,500 砍至合理和解额（如 USD 4,500–5,500）并解除账号冻结；②对内（发货人端）：依据货代委托协议/订舱保函，立刻向该国内发货人发正式追偿律师函并依法起诉追讨全部垫付损失（或依法留置其在我司经手的其他待出单证）；③事后立铁规：高危航线/新小贸易商订舱前必签书面《目的港费用兜底保函》并严控全程滞港预警！",
+        "subtext": "祭出“中国海事法院滞箱费以新箱重置价值封顶”核武器狠砍船司账单 + 凭书面委托协议向国内发货人追偿！"
+      },
+      {
+        "id": "C",
+        "label": "乖乖一分不砍立刻全额汇给船司 USD 12,500，自己公司默默吞下亏损也不找发货人追偿。",
+        "subtext": "不懂海事司法滞箱费封顶判例白白多赔 7,000 刀，还纵容耍赖发货人！"
+      },
+      {
+        "id": "D",
+        "label": "把公司立刻注销换个名字重新注册一家货代逃债。",
+        "subtext": "不仅毁掉多年客户积累和船司约号，恶意外逃还涉法人连带失信风险！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "货代经理必背顶级海事法保命护身符：**根据中国最高人民法院及各海事法院长期确立的司法裁量规则，船公司向货代/托运人主张的巨额超期集装箱滞箱费（Detention），其最终判赔上限通常以「同类全新集装箱的市场重置价值（一般约 RMB 2万–3万元/柜）」为限封顶！** 拿着这一法理底牌去跟船司谈弃货和解，往往能把 USD 14,000 账单直接拦腰砍掉大半！",
+    "pitfall": "货代最容易在弃货官司里吃亏的致命软肋是：**接单没签书面《国际货运代理协议》或《订舱托书免责条款》，也没有在第 7/15/30 天发书面滞留预警给国内发货人**——事后起诉国内发货人追偿时，发货人反咬“你货代放任滞留扩大损失”，法院可能会判货代自担 30%–50% 过错！",
+    "modelResponse": "Dear Carrier Legal/Recovery Team, we acknowledge receipt of your notice regarding the abandoned unit under MBL #[No.]. While we are formally pursuing recourse against our domestic shipper, we must respectfully dispute the uncapped USD 14,000 D&D calculation—under established maritime judicial precedent, container detention recovery is reasonably capped near container replacement value. To resolve this swiftly and keep our ongoing contract volume smooth, we propose a full-and-final commercial settlement of USD 4,800."
+  },
+  {
+    "id": "fr-s4-05",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "弃货止损与无单放货追责",
+    "title": "出口尼日利亚/西非高危港遭遇“海外代理失信无单放货高发区”，货代如何用代理网络风控排雷？",
+    "difficulty": "EX硬核",
+    "background": "一位大客户要发 3×40HQ（货值 USD 160,000）到尼日利亚拉各斯（Lagos/Apapa），且要求走门到门/HBL 放货，你在网上随便搜了一家报价极低的拉各斯陌生小代理，对方满口答应免押金合作。",
+    "promptQuote": "Unknown Lagos Agent: 'Send the MBL consigned to us—we'll handle clearance and hold cargo safely, super cheap rates!'",
+    "question": "把价值 16 万美金的 3 个整柜 MBL 直接打给陌生高危地区小代理，一旦对方串通当地收货人无单放货你将直接破产！资深经理筛选与风控海外代理的铁律是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "谁报价最便宜就用谁，反正邮件里对方发誓会听我们指令放货。",
+        "subtext": "西非/南美/中东野鸡小代理收完货联手当地买家无单放货卷款蒸发案例比比皆是，跨国起诉根本追不回一分钱！"
+      },
+      {
+        "id": "B",
+        "label": "死守高危地区海外代理风控「四道金钟罩」：①**绝不轻易把大额整柜 MBL 抬头打给未经认证的陌生小代理**——能出船司直单（Direct MBL）控货就绝不出 HBL 套单！②确需代理清关套单时，**必须从 WCA / JCtrans / FIATA 等具备「金融支付与无单放货财务保障基金（Financial Protection Program）」的正规国际货代联盟会员中严选老牌实力代理**，并核查其在联盟的黑名单记录与成立年限；③与代理正式签署书面《代理合作协议（Agency Agreement）》明确严禁无单放货及全额赔付条款；④对高危航线大单强制配置自身 **FFL 货代责任险（含代理错误/疏忽扩展）**并要求国内发货人结清高比例货款！",
+        "subtext": "能直单 MBL 不套单 + 严选带财务理赔基金的 WCA/联盟老牌代理 + 查联盟信用记录，根除黑代理卷货跑路！"
+      },
+      {
+        "id": "C",
+        "label": "只要陌生代理在 WhatsApp 上发了一张公司门牌照片就完全放心合作。",
+        "subtext": "花 10 秒 P 图或拍别人大楼门牌毫无任何风控效力！"
+      },
+      {
+        "id": "D",
+        "label": "让尼日利亚当地买家自己推荐一家他的“亲戚货代”来当你司的目的港代理。",
+        "subtext": "把货权交给买家亲戚代理，等于把羊直接送进狼嘴里！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "国际货代经理的核心资产就是**靠谱的海外代理网络**！全球最大货代联盟如 **WCAworld** 等提供专门的 **Financial Protection（财务保障计划，单会员最高赔付数万至十万美金）**——如果非联盟野鸡代理无单放货或卷走你代收运费（Freight Collect），你哭都没地方哭；唯有严守“能直单不套单、套单必选有信用保障的联盟老牌代理”，才能夜夜安枕！",
+    "pitfall": "在非洲、南美、中东做 Freight Collect（海运费到付）时，不仅防无单放货，更要防陌生代理**收完收货人的运费后拒绝汇回给中国起运港货代（卷走 Profit Share & Freight Collect）**！",
+    "modelResponse": "Internal Agent Vetting Protocol: Reject unverified low-cost agent for USD 160,000 Lagos shipment. Option 1 (Preferred): Issue Direct MBL via top-tier carrier (CMA/MSC/Maersk) to eliminate agent custody risk. Option 2 (If HBL/agency handling is required): Select exclusively from vetted WCA/FIATA-protected Lagos partners with 10+ years standing, signed strict no-release-without-instruction agency agreement, and verified credit standing."
+  },
+  {
+    "id": "fr-s4-06",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "弃货止损与无单放货追责",
+    "title": "突发大雷：你司签发了 HBL，但海外合作代理竟然在未获你司电放指令下擅自把货放给了收货人！",
+    "difficulty": "EX硬核",
+    "background": "你司作为中国 NVOCC 签发了 3/3 正本 HBL 给国内工厂（货值 USD 85,000，工厂仍握着全套正本，因为买方还没付 70% 尾款 USD 59,500）。今天工厂突然查到柜子已被提走还空，暴怒持正本 HBL 上门找你司索赔 USD 59,500！你一查竟是海外代理操作员看错邮件擅自放货！",
+    "promptQuote": "Shipper holding 3/3 Original HBLs: 'Your overseas agent released our cargo without our B/L! Pay our USD 59,500 unpaid balance immediately!'",
+    "question": "面临海外代理闯祸、国内发货人拿正本 HBL 索赔的生死危机，资深货代经理最冷静高效的四线止损打法是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "死赖账说“是国外代理放的货，跟我中国货代无关，你去国外告他们吧！”。",
+        "subtext": "彻底法盲！既然签发的是**你司抬头的 HBL（契约承运人）**，海外代理是你的履约辅助人，中国海事法院 100% 判你司先行向工厂全额赔偿！"
+      },
+      {
+        "id": "B",
+        "label": "「立刻启动 FFL 报险 + 逼海外代理追款兜底 + 促成买卖双方优先结清货款（最小损失解套！）」：①**第一时间（24h 内）向我司货代责任险（FFL）保险人报案**保留理赔权，并向海外代理发正式书面追责违约通知（Notice of Claim & Indemnity Demand）同时冻结我司应付该代理的所有其他货款/运费往来抵扣；②**最核心黄金解套——火速联手海外代理上门向实际提走货的买方施压追款！** 因为买方已经实打实提走了货、正常卖货中并非全员跑路，由海外代理在当地发律师函+冻结其后续信用逼买方把 USD 59,500 尾款直接付给中国工厂——只要买方把尾款付清，工厂损失归零，货代直接免赔脱险！③若买方确系破产无力付款，再通过联盟财务保障基金（如 WCA）、FFL 责任险与海外代理的 E&O 责任险启动赔付分摊，将公司净损压到最低！",
+        "subtext": "逼海外代理在当地追买方付清尾款（零赔解套首选！）+ 冻结代理往来款 + 同步报 FFL 险与联盟追赔！"
+      },
+      {
+        "id": "C",
+        "label": "先不通知保险公司也不找买方催款，直接自己掏 USD 59,500 现金赔给工厂息事宁人。",
+        "subtext": "绕过 FFL 保险公司私自赔付会导致保险公司直接拒赔！而且可能买方本来下周就会付尾款，你白白当了冤大头！"
+      },
+      {
+        "id": "D",
+        "label": "把当初给工厂签发 HBL 的记录从电脑里全删掉拒不认账。",
+        "subtext": "工厂手里攥着盖你司公章的正本 HBL 原件，删电脑记录毫无用处反而彻底激怒法院重判！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "签发 HBL 遭遇海外代理误放货，记住**“保命三定律”**：①法律上 HBL 签发人逃不掉第一责任，绝不能装傻拖延；②**80% 的无单放货危机，只要第一时间逼海外代理在目的港当地拿着律师函火速盯死买方把剩余货款催回到工厂账上，工厂没有实际损失就根本不需要货代赔一分钱！** ③绝不能未经 **FFL 货代责任险**保险人书面同意就私自签赔偿协议，否则保险拒赔！",
+    "pitfall": "签发自家 HBL 的正规货代公司，**每年花几千美金配置一份涵盖“无单放货 / 代理过错（Misdelivery & Agent Error）”扩展条款的 FFL 货代责任险（如 TT Club / ITIC / 专业险企）**是公司绝不因一单操作失误倒闭的终极安全网！",
+    "modelResponse": "FORMAL NOTICE OF MISDELIVERY & INDEMNITY DEMAND (To Overseas Agent): You released CNTR #[No.] under our HBL #[No.] without original B/L surrender or written release instruction, leaving USD 59,500 unpaid to the Shipper. We hold you 100% liable for all resulting losses, have frozen pending inter-company settlements, and notified our FFL insurer & alliance protection desk. You must immediately dispatch local counsel to collect the USD 59,500 balance from the consignee within 5 business days or settle our indemnity claim via your E&O insurer!"
+  },
+  {
+    "id": "fr-s4-07",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "弃货止损与无单放货追责",
+    "title": "发往巴西/委内瑞拉等“法令允许凭副本提货”航线，货代接单如何彻底隔离无单放货连带锅？",
+    "difficulty": "EX硬核",
+    "background": "国内一家外贸工厂坚持以 30% 定金 + 70% 见提单副本付款条件出口 2×40HQ 到巴西桑托斯港，并找你司订舱签发正本提单。你深知巴西海关法令允许收货人凭电子报关单与提单副本清关提货，正本提单控货权极弱！",
+    "promptQuote": "Shipper: 'Just issue us Original B/Ls to Santos—we'll hold the originals until the Brazilian buyer wires the 70% balance!'",
+    "question": "作为风控极其严密的货代经理，既不想白白拒绝客户订单，又绝不想事后被工厂告“货代没尽专业提示义务导致被无单提走”，必须执行的硬核风控动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "为了成交闭口不提巴西海关风险，直接照常签发自家 HBL 给工厂。",
+        "subtext": "一旦货到桑托斯被买方凭电子副本提走，工厂手持你司正本 HBL 怒告你司无单放货——即便援引巴西法令抗辩，官司打两年耗尽心力且若未尽告知义务仍可能败诉！"
+      },
+      {
+        "id": "B",
+        "label": "执行「高危南美航线三大隔离防火墙」：①**坚决不出自家 HBL**，直接向一线船司订舱签发**船东直单（Direct MBL）**，明确我司仅作纯粹货运代理人身份（免除契约承运人无单放货连带诉讼风险！）；②**事前必须让发货人书面签字盖章《高危目的港法规风险告知与免责确认书》**，白纸黑字写明“已充分告知巴西/南美相关港口海关依法实行电子清关放货、正本提单可能无法阻止收货人提货，建议出货前结清尾款或投保中信保，因目的港地方法令导致提货的货款风险由发货人自行承担”；③同步主动推荐客户改用发货前付清尾款或保兑 L/C！",
+        "subtext": "出船东直单 MBL 剥离承运人身份 + 签高危港口法规书面免责告知函，100% 隔离法律死坑！"
+      },
+      {
+        "id": "C",
+        "label": "在提单上用红笔手写一句“禁止巴西海关执行当地法律”。",
+        "subtext": "任何商业提单条文都不可能凌驾于主权国家海关强制法令之上！"
+      },
+      {
+        "id": "D",
+        "label": "帮客户把目的港先写成乌拉圭蒙得维的亚港，假装不去巴西。",
+        "subtext": "买方人在巴西根本清不了关，纯属瞎折腾"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "根据《最高人民法院关于审理无正本提单交付货物案件适用法律若干问题的规定》第 7 条：**承运人依照提单载明的卸货港所在地法律规定，必须将承运到港的货物交付给当地海关或者港口当局的，不承担无正本提单交付货物的民事责任！** 但作为专业货代，最稳妥的绝对防线是：**①对高危国只出船东直单 MBL（绝不拿自家 HBL 冒险）；②出运前必签书面《高危目的港风险告知函》留铁证！**",
+    "pitfall": "很多货代老板觉得“签风险告知函会不会把客户吓跑？”——恰恰相反！真正做生意的外贸老板看到你如此专业提前预警巴西法令风险，不仅不会被吓跑，反而立刻改发货前收清尾款，对你感激涕零！",
+    "modelResponse": "Important Risk Advisory for Brazil (Santos): Under Brazilian customs (Siscomex) regulations, consignees can often clear and pull cargo using electronic records/B/L copies without surrendering original B/Ls—so holding Original B/Ls does NOT guarantee payment control! We strongly recommend securing full payment prior to loading (or a confirmed L/C/Sinosure cover). If you still wish to ship on 30/70 terms, we will issue a Direct Carrier MBL only and require your signed Brazil Customs Risk Acknowledgment before booking."
+  },
+  {
+    "id": "fr-s4-08",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "弃货止损与无单放货追责",
+    "title": "出口美国签发记名提单（Straight B/L），收货人凭身份直接提货未付尾款——中美法律冲突下的血泪防线",
+    "difficulty": "EX硬核",
+    "background": "国内客户出口美国纽约，客户自己发来的 SI 要求提单 Consignee 直接记名写死美国买方公司名（Straight B/L），未做 `TO ORDER`。结果货到纽约后，美国买方没付 70% 尾款直接凭公司身份证明向船司提走了货！国内客户暴怒找你司索赔，宣称中国法律要求记名提单也必须凭正本放货！",
+    "promptQuote": "Shipper: 'I still hold all 3/3 Original Straight B/Ls! Under China Maritime Code, the carrier had no right to release without originals!'",
+    "question": "这正是国际海商法最著名的「中美记名提单法律冲突（中国海商法 vs 美国波美伦法 Pomerene Act）」！资深经理事前防坑与事后维权的核心认知是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "告诉客户“美国法律也规定记名提单必须凭正本提货，船司肯定犯法了”。",
+        "subtext": "错！美国《联邦提单法（Pomerene Act）》明确规定：记名提单（Straight B/L）承运人只需核实身份将货交给记名收货人即可免责，无需收回正本！"
+      },
+      {
+        "id": "B",
+        "label": "「事前强预警改 TO ORDER + 事后巧用中国海事法院管辖权维权」：①**事前铁律**：凡发往美国且发货人尚未收清 100% 尾款的订单，审 SI 时**强制书面提醒客户把 Consignee 改为 `TO ORDER`（指示提单，美国法下同样必须凭正本背书提货！）**，若客户执意要出记名提单必须书面签认风险；②**事后维权实操**：若已不幸发生且签发的是中国境内有实体/受中国法管辖的提单，可协助发货人咨询海事律师——**在中国海事法院起诉（若提单未有效约定专属美国法院管辖）**，中国《海商法》对记名提单原则上仍要求凭正本放货，争取管辖权与法律适用优势！",
+        "subtext": "彻底吃透中美记名提单法域冲突！事前一句提醒改 `TO ORDER` 就能 100% 杜绝这颗惊天大雷！"
+      },
+      {
+        "id": "C",
+        "label": "觉得既然客户自己 SI 填的记名提单，事发后直接拉黑客户不管。",
+        "subtext": "消极逃避丢口碑，且若你司签发的是自家 HBL 未排他约定美国法，仍可能在中国法院被判赔！"
+      },
+      {
+        "id": "D",
+        "label": "把美国航线所有提单全部改成 Sea Waybill（海运单）就安全了。",
+        "subtext": "SWB 在全球任何法域都完全无需正本直接放货，比记名提单更不控货！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "这是 10 年资深外贸与货代经理必须烂熟于心的海商法顶级知识点：**美国《波美伦法（Pomerene Act）》与英国法下，记名提单（Straight B/L）在很多情形下被视为近似海运单，承运人核验身份把货交给记名收货人往往免责；但可转让的指示提单（`TO ORDER` B/L）在全世界包括美国都 100% 必须收回正本才能放货！**",
+    "pitfall": "出口美国凡是还没收清货款的订单，看到客户 SI 在 Consignee 栏直接写了美国公司名，OP 顺手发一句提醒：**“美国法下记名提单控货力较弱，未收清尾款强烈建议改成 `TO ORDER` 并把买家放进 Notify Party！”**——就这一句话，价值十万美金！",
+    "modelResponse": "Important US Cargo-Control Tip: Your SI lists the US buyer directly as Consignee (Straight B/L). Under the US Pomerene Act, carriers may legally release cargo under a Straight B/L upon verifying consignee identity without collecting original B/Ls! If your 70% balance isn't cleared yet, we strongly recommend changing Consignee to 'TO ORDER' (putting the buyer in Notify Party) to lock 100% original-B/L control."
+  },
+  {
+    "id": "fr-s4-09",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "弃货止损与无单放货追责",
+    "title": "协助客户追偿无单放货：关于《海商法》1 年刚性诉讼时效与“选违约还是选侵权”的顶级实战策略",
+    "difficulty": "EX硬核",
+    "background": "你的一位新客户此前通过别家不良货代发货遭遇了无单放货（货值 USD 70,000），已经拖了 10 个半月一直在和骗子扯皮还没起诉。他来向你这位资深货代经理请教最后 45 天该如何绝地追回这 7 万美金！",
+    "promptQuote": "Client: 'My previous forwarder released my USD 70K cargo without my Original B/L 10.5 months ago—they keep stalling me! What do I do right now?'",
+    "question": "抓住最后 45 天窗口期一击打赢无单放货官司，海商法最致命的三大时间与证据红线是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让他再给那家不良货代发封微信催款，等满 3 年普通民法诉讼时效前再去起诉。",
+        "subtext": "彻底葬送胜诉权！中国《海商法》第 257 条规定海上货物运输索赔（含无单放货）诉讼时效**只有短短 1 年（不是 3 年！）**，且普通发微信/发律师函催款在海商法下**不能中断 1 年诉讼时效**！"
+      },
+      {
+        "id": "B",
+        "label": "立刻拉响 45 天倒计时警报，给出海事维权三大保命杀招：①**死守 1 年刚性时效（自货物应当交付之日起算 1 年）**：务必在满 1 年前立刻向有管辖权的**中国海事法院正式立案起诉**（或申请仲裁/取得被告书面同意履行债务文件，千万别以为发律师函就能中断海商法时效！）；②**证据铁链一次备齐**：全套 3/3 正本提单原件、报关单+箱单发票（证明 CIF 货值）、船司官网集装箱“已提柜还空（Empty Return）”公证截图、订舱及付款往来记录；③**直击国内资产并诉前保全**：向法院核查签发提单的无船承运人/承运人国内实体银行账号并申请**诉前财产冻结**，同时注意根据无单放货司法解释，**无单放货不适用承运人单位赔偿责任限额（可主张全额货值 CIF + 利息）**！",
+        "subtext": "抢在 1 年海商法刚性时效前海事法院立案 + 诉前冻账户 + 主张突破责任限额全额赔付，绝地翻盘！"
+      },
+      {
+        "id": "C",
+        "label": "教他去当地基层派出所报诈骗案，不用去海事法院起诉。",
+        "subtext": "商业无单放货纠纷公安通常定性为民事经济纠纷不予刑事立案，耽误宝贵 45 天直接过 1 年海事时效！"
+      },
+      {
+        "id": "D",
+        "label": "劝他放弃起诉，因为船司提单背面写了每件只赔几百美金限额。",
+        "subtext": "大错！依据最高法无单放货司法解释，**无单放货承运人丧失海商法单位赔偿责任限制权利，必须按货物装船时的价值+运费保险费全额赔偿！**"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "外贸与货代高管必背《海商法》两大核级冷知识：**①时效极短且极难中断**：海上货运与无单放货诉讼时效仅 **1 年**（从应当交付之日起算），而且不同于普通民法典，**单纯发催款函/律师函在海商法下不能中断时效！** 必须起诉、仲裁或对方书面认账！**②无单放货丧失赔偿限额保护**：承运人/货代一旦无单放货，不能援引每件 666.67 SDR 限额，必须**全额赔付货值！**",
+    "pitfall": "太多外贸老板听信“民法典诉讼时效是 3 年”，被无良货代用“下个月一定赔你”拖过第 13 个月，走进海事法院大门时才崩溃发现——**1 年海商法时效已过，7 万美金彻底打水漂！**",
+    "modelResponse": "Act IMMEDIATELY—you only have ~45 days left! Under Article 257 of China's Maritime Code, the statute of limitations for misdelivery (release without original B/L) is strictly ONE YEAR (not 3 years), and demand letters do NOT pause the clock! File suit at the Maritime Court right away with your 3/3 Original B/Ls, export customs entry/CI, and notarized carrier Empty-Return tracking, apply for pre-litigation asset freezing against the China B/L issuer, and claim full CIF cargo value (misdelivery strips carriers of package-limitation protection!)."
+  },
+  {
+    "id": "fr-s4-10",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "地缘危机与罢工不可抗力",
+    "title": "红海危机船司全线紧急绕行好望角（航程 +14 天、加收 USD 1,800/柜），季度固定价老客暴怒拒付！",
+    "difficulty": "EX硬核",
+    "background": "你司与一家欧洲大客户签了季度固定海运报价（USD 2,200/40HQ）。刚执行两周突发红海胡塞武装袭击商船，全线船司宣布停走苏伊士运河、强制绕行非洲好望角，航程飙升 +14 天且所有船司立刻生效加征 **USD 1,800/40HQ 应急绕航附加费（ECS/Contingency Surcharge）**！客户死咬季度报价拒付这 USD 1,800！",
+    "promptQuote": "Client: 'We signed a Q1 fixed rate of USD 2,200/40'HQ! Why are you adding USD 1,800 Red Sea surcharge—honor your contract!'",
+    "question": "面对突发地缘战争级黑天鹅导致的船司强制绕航涨价，货代经理如何有理有据守住公司不被一票亏穿、同时留住大客？",
+    "options": [
+      {
+        "id": "A",
+        "label": "怕丢大客户，自己公司硬扛每柜 USD 1,800 亏空（客户本季要发 30 个柜，直接净亏 USD 54,000！）。",
+        "subtext": "地缘战争绕航属全行业不可抗力，货代绝不可能替船司兜底 5.4 万美金黑天鹅亏损，公司直接干倒闭！"
+      },
+      {
+        "id": "B",
+        "label": "直接冷硬丢一句 “Force Majeure! Pay USD 4,000 or go find another forwarder!”。",
+        "subtext": "傲慢冷漠，即便对方不得不付钱，下季度立刻换掉你"
+      },
+      {
+        "id": "C",
+        "label": "「晒全球船司官方战争绕航公告 + 援引合同不可抗力/附加费条款 + 给出多式联运替选方案」：①第一时间附上马士基/MSC/中远等主流船司**官方 Red Sea Emergency Contingency Surcharge 公告及原始底价账单**，透明说明这是全航运界战争安全绕航导致的强制成本（并非货代涨价，我司利润分文未增），客观援引合约中的 Force Majeure / Carrier Contingency Surcharge 豁免机制；②**化被动为主动顾问**：立刻帮客户算清三条替代路线总账——**方案 A（海运绕好望角：45 天，成本最低但需提前 2 周备货）**；**方案 B（中欧班列铁路：22 天，免受红海影响）**；**方案 C（迪拜海空联运 Sea-Air：18 天，适合急售爆款 SKU）**！",
+        "subtext": "官方公告自证清白 + 透明原价转嫁零加价 + 主动递上“绕航/中欧班列/迪拜海空”三套保供方案，大客反更佩服你！"
+      },
+      {
+        "id": "D",
+        "label": "骗客户说有一家神秘小船司可以照走红海不加价，把货订去高危战区船。",
+        "subtext": "一旦船舶遇袭或遭战险暴涨停航，全船货物延误数月甚至炸毁全损！"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "处理红海危机、苏伊士堵船、巴拿马干旱等**全行业系统性黑天鹅**时，顶级货代的绝对原则是：**「绝不硬扛不可抗力巨亏，但也绝不趁火打劫赚黑心差价！」** 晒出船司官方公告做到 **Pass-through at Cost（零加价透明透传）**，并迅速端出**中欧班列铁路 + 迪拜 Sea-Air 海空联运**的替代组合方案，瞬间从“传话筒”升维成客户的“供应链危机救火军师”！",
+    "pitfall": "所有给大客户签的季度/年度海运固定价合约（Fixed Rate Quote），法务条款里必须钉死一句话：**`Fixed ocean freight covers Base Ocean Freight only; emergency war risk, canal diversion, or government-mandated contingency surcharges levied by carriers apply at cost upon official notice.`**",
+    "modelResponse": "We completely understand how disruptive the Red Sea crisis is to your Q1 budget! Attached are the official carrier Red Sea Contingency Surcharge notices confirming this USD 1,800/40'HQ fee is an industry-wide war-risk diversion cost (passed through strictly at cost with zero markup from us under standard Force Majeure terms). To protect your European supply chain, I've modeled three options side-by-side: (1) Cape of Good Hope ocean (~45 days), (2) China–Europe Rail (~22 days, immune to Red Sea), and (3) Dubai Sea-Air (~18 days) for urgent SKUs. Let's review which mix saves you the most!"
+  },
+  {
+    "id": "fr-s4-11",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "地缘危机与罢工不可抗力",
+    "title": "美东/美西码头工会（ILA / ILWU）宣布 15 天后可能全面大罢工，大客户 15×40HQ 急货如何提前规避封港？",
+    "difficulty": "EX硬核",
+    "background": "美国东海岸港口工会（ILA）劳资谈判破裂，极可能在 15 天后触发全美东港口无限期停摆大罢工（每罢工 1 天需 5–7 天消化积压！）。你手里大客户有 15×40HQ 圣诞季核心货即将发往纽约/萨凡纳港，客户急问对策！",
+    "promptQuote": "KA Client: 'ILA East Coast port strike hits in 15 days! If our 15 containers get trapped outside New York, we miss Q4 entirely—what's our contingency plan?'",
+    "question": "在美东大罢工爆发前 15 天的宝贵窗口期，资深货代经理帮大客设计的高阶绕港保供方案是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "劝客户赌工会肯定不会真罢工，15 个柜全部照原计划发往纽约港。",
+        "subtext": "一旦真封港，几十艘大船在纽约外海抛锚漂 3 周，罢工结束还要排 1 个月卸船，圣诞季直接全毁！"
+      },
+      {
+        "id": "B",
+        "label": "立刻启动「多通道分流避险方案（Port Diversion Strategy）」：①**主力分流——改走美西快船 + 美国内陆铁路/卡车联运（LA/LB 或 Tacoma/Seattle → IPI Rail / Transload Team-Trucking 至美东）**：彻底绕开美东罢工工会管辖区，虽然比直航美东每柜贵 USD 1,200–1,800，但确定性时效锁定在 22–26 天！②**北翼备用通道**：评估经**加拿大温哥华/鲁珀特王子港（Prince Rupert）卸船转铁路南下美国中西部/美东**（避开美方工会且清关通畅）；③**核心 SKU 应急保底**：把 10% 最紧俏爆款拆分走空运直飞纽约 JFK/芝加哥 ORD，彻底封死断货风险！",
+        "subtext": "美西快船+IPI海铁/港外拆柜卡车 + 加拿大鲁珀特王子港北翼分流 + 10% 爆款空运保底，顶级供应链指挥官视角！"
+      },
+      {
+        "id": "C",
+        "label": "让 15 个柜全部先停在宁波工厂别发货，等美国罢工彻底结束再发。",
+        "subtext": "罢工结束后海运费瞬间暴涨翻倍、舱位全爆且加上 35 天航程彻底错过圣诞季！"
+      },
+      {
+        "id": "D",
+        "label": "把 15 个整柜 280 吨货全部改成 DHL 快递发去纽约。",
+        "subtext": "280 吨走国际快递运费超千万人民币，毫无商业可行性"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "北美航线资深经理的制胜杀手锏就是**「双海岸 + 北翼加拿大绕行矩阵」**：美东 ILA 罢工时，**美西码头属完全不同的工会（ILWU），作业完全正常！** 提前 15 天把货切去**美西港口转海铁联运（IPI）或美西港外拆柜（Transloading）用双驾快卡（Team Truck，仅 4 天横穿美国抵纽约！）**，以及借道**加拿大温哥华/鲁珀特王子港**，就能完美绕过封港灾难！",
+    "pitfall": "在罢工预警期间做切港改道，**动作必须比全市场早至少 7–10 天**！等罢工真正爆发那天全美买家一窝蜂抢美西快船和加拿大舱位，运价瞬间跳涨 USD 3,000/柜且一舱难求！",
+    "modelResponse": "To keep your 15 containers out of the ILA East Coast strike zone, we recommend executing a proactive 3-tier diversion plan this week before West Coast space spikes: (1) Reroute 10 core containers via US West Coast (LA/LB or Seattle) + IPI rail or 4-day transload team-trucking to NY (+USD 1,400–1,800/cntr, 22–26 days reliable); (2) Route 5 containers via Prince Rupert/Vancouver rail into the Midwest/East; and (3) Air-lift the top 10% hero SKUs into JFK/ORD as a launch safety net. Let's lock West Coast slots today!"
+  },
+  {
+    "id": "fr-s4-12",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "地缘危机与罢工不可抗力",
+    "title": "噩梦黑天鹅：承运船司突发破产倒闭（如当年韩进海运爆雷），6 个客户重柜正漂在海上被码头拒卸扣押！",
+    "difficulty": "EX硬核",
+    "background": "你订舱的一家中型跨洋船司突然在昨晚申请破产保护，全球各大码头和引航站因怕收不到靠泊费纷纷拒绝该船司船舶靠港，或靠港后把全船集装箱全部留置扣押！你手头有 6 个大客户的在途重柜（总货值 USD 420,000）正挂在这家破产船司的船上！",
+    "promptQuote": "BREAKING NEWS: Carrier filed for bankruptcy protection overnight—destination terminals refuse to release containers without extra lien/handling ransom payments!",
+    "question": "遭遇承运船司破产停摆这一航运界核爆级黑天鹅，货代管理层保货、防赔、控舆情的危机处置顺序是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得完蛋了，关机失联不敢接客户电话，等破产法院 2 年后慢慢清算。",
+        "subtext": "彻底自毁信誉，且 6 个柜货值 42 万美金延误毁损与天价滞留费会直接把你告到倾家荡产！"
+      },
+      {
+        "id": "B",
+        "label": "「6 小时极速战时响应机制」：①立刻全面盘点在途 6 个柜的精确实时状态（**区分三种状态：仍在起运港未装船的立刻紧急退关切船司；已在中转港的联动当地代理抢办转船；已抵目的港被码头扣押的立刻核实码头放行赎柜费用**）；②第一时间向受影响客户发出坦诚专业的《船司破产应急简报》，**核查客户海运保单是否含延误/转运施救费条款（Forwarding Charges）**，同时明确船司破产属非货代过错的重大承运人风险；③联动目的港可靠代理与海事律师，**评估向目的港码头支付必要合理“放箱操作赎金（Terminal Handling/Release Fee）”抢先提走重柜救出高货值货物**（切记先获客户书面确认费用承担并同步追查空箱归还指定点防破产租箱公司乱扣押金！）；④事后升级公司供应商风控：严禁把大客户所有蛋全压在财务负债率极高的边缘小船司篮子里！",
+        "subtext": "按“未装/中转/抵港”三类分诊抢救 + 核保单施救费 + 书面确认码头放箱费优先保 42 万美金货值！"
+      },
+      {
+        "id": "C",
+        "label": "为了安抚客户，货代公司立刻自己垫付 USD 50,000 把 6 个柜强行赎出来且承诺全部损失货代包赔。",
+        "subtext": "船司破产绝非货代过错，货代瞎揽全责直接把自己公司拖进破产深渊！"
+      },
+      {
+        "id": "D",
+        "label": "只盯着破产船司客服邮箱发邮件催促“赶紧给我免费正常派送”。",
+        "subtext": "破产船司员工早已集体遣散停摆，干等客服回复等于坐以待毙！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "2016 年韩进海运（Hanjin）一夜破产给全人类货代上的最震撼一课：**「遇到船司爆雷，千万别等破产船司自己解决，一切以“按箱态分诊 + 抢先救出高价值货物”为第一优先级！」** ①还没装船的 1 小时内立刻退关切别家船司；②已到目的港被码头/拖车行扣留的，立刻与客户书面确认启动**优先赎柜费（通常每柜几百至两千刀，远小于耽误几十万货值！）**抢先提货，再通过律师向破产清算管理人申报债权！",
+    "pitfall": "供应商风控铁律：**永远不要为了贪图便宜 $150/柜，把客户几十万美金急货全押在财务频传危机、无联盟依托的边缘小船司身上！** 主流一线船司与核心联盟（Gemini/Ocean/Premier/MSC）的抗风险底盘远高于边缘小船东！",
+    "modelResponse": "URGENT CRISIS BRIEFING – Carrier Insolvency Advisory: Carrier [Name] filed for bankruptcy overnight. We have audited all 6 of your containers into 3 action tracks: (1) 2 units still at origin are being immediately withdrawn and rebooked onto top-tier carriers today; (2) 2 units in transit are under active maritime-counsel monitoring; (3) 2 units discharged at destination face terminal release holds (~USD 1,200/cntr terminal fee)—we're ready to coordinate immediate priority release upon your written cost approval and check if your marine policy covers extra forwarding charges."
+  },
+  {
+    "id": "fr-s4-13",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "地缘危机与罢工不可抗力",
+    "title": "巴拿马运河干旱限航致美东船期大乱、运价飙升 60%——如何巧用多式联运替客户省大钱稳交期？",
+    "difficulty": "EX硬核",
+    "background": "受巴拿马运河水位创历史新低影响，每日过河船只配额大减，所有全水路美东（All-Water East Coast，经巴拿马运河至纽约/萨凡纳/休斯顿）海运航程从 32 天拉长到 46 天，且船司加收每柜 USD 500 巴拿马运河干旱附加费（PCC）并大幅拉涨运价。",
+    "promptQuote": "US East Coast client: 'All-water shipping via Panama is taking 46 days and surging 60% in cost—is there a faster, smarter routing to Chicago & New York?'",
+    "question": "展现资深国际多式联运架构师功底，此时最应该给客户端出的专业对比方案是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "告诉客户全美航线都必须走巴拿马运河，除了干等 46 天毫无办法。",
+        "subtext": "严重缺乏地理与航运常识！美西卸船走铁路 IPI / 拆柜卡车根本不走巴拿马运河！"
+      },
+      {
+        "id": "B",
+        "label": "立刻做一份清晰的「美线多式联运时效 vs 成本矩阵」发给客户：①**芝加哥/中西部终点**：果断放弃绕巴拿马运河的全水路，改走**美西洛杉矶/西雅图/温哥华 + 铁路海铁联运（IPI / MLB 微型大陆桥）**——航程直缩至 **21–25 天**（快整整 20 天！）且绕开运河限航风险；②**纽约/亚特兰大等美东终点**：对比「美西港外拆柜转 53 尺超大国内卡车/铁路（Transloading，**3 个 40HQ 合并装进 2 个 53 尺大卡车，内陆单件运费直降 25%！**）」vs「绕苏伊士/好望角全水路美东」，帮客户把时效和每件落地成本算到小数点后两位！",
+        "subtext": "祭出“美西港外拆柜 3 个 40HQ 并 2 台 53 尺大箱（Transloading）+ IPI/MLB 大陆桥”顶级多式联运绝活！"
+      },
+      {
+        "id": "C",
+        "label": "建议把货发去欧洲鹿特丹再跨大西洋转船去纽约。",
+        "subtext": "绕地球多半圈，耗时 65 天+双倍运费，毫无意义"
+      },
+      {
+        "id": "D",
+        "label": "让客户把全部普货都改走纯空运飞芝加哥。",
+        "subtext": "大批量常规货纯空运成本暴涨 8 倍，客户利润全无"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "北美物流高阶绝技叫 **West Coast Transloading（美西港外拆柜换装 53 尺大箱）**：海运集装箱最大是 40HQ（约 68 方），而美国本土公路铁路标准干箱是 **53 英尺超大箱（约 100+ 方）**！在洛杉矶港外保税仓把 **3 个 40HQ 散装货拆出来塞进 2 个 53 尺大卡车/铁路箱**运往芝加哥/纽约，不但彻底避开巴拿马运河拥堵、快整整 20 天，还能把美东内陆干线运费省下 20%–30%！",
+    "pitfall": "操作美西海铁联运（IPI）或港外拆柜（Transloading）时，务必核算好**美西码头拥堵周期、港口到拆柜仓的短驳费（Drayage）+ 拆装人工费（Devan/Reload）**，确保综合落地价清晰透明后再帮客户拍板！",
+    "modelResponse": "You don't need to wait 46 days at the Panama Canal! For Chicago and East Coast destinations, we built a side-by-side intermodal matrix: (1) USWC (LA/Seattle/Vancouver) + IPI Rail into Chicago cuts transit from 46 days down to ~22–25 days with zero Panama exposure; (2) for NY/East Coast volume of 3+ containers, West Coast Transloading consolidates 3x40'HQ ocean boxes into 2x53' domestic rail/truck trailers—slashing inland per-unit cost by ~25% while beating all-water transit by 2+ weeks!"
+  },
+  {
+    "id": "fr-s4-14",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "地缘危机与罢工不可抗力",
+    "title": "旺季中欧纯空运飙至 RMB 68/kg 一舱难求，海运绕好望角又太慢（46 天）——如何用「迪拜/仁川海空联运（Sea-Air）」绝杀赢单？",
+    "difficulty": "EX硬核",
+    "background": "欧洲快时尚品牌客户有 4.5 吨秋季新款服装急着 3 周内上架巴黎门店：绕好望角纯海运要 46 天绝对来不及，而 Q4 旺季上海直飞巴黎纯空运运价已暴涨至 RMB 68/kg（总运费高达 RMB 306,000，远超客户 USD 25,000 物流预算）！",
+    "promptQuote": "Fashion Buyer: 'Ocean takes 46 days (too late!) and direct air is USD 42,000 (way over our USD 25K budget!). Can you bridge the gap?'",
+    "question": "面对“海运太慢、空运太贵”的经典旺季死局，资深国际货代经理亮出的王牌折中方案是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "摊手表示无能为力，让客户要么加钱走空运、要么错过秋装上架走海运。",
+        "subtext": "只会报纯海运和纯空运的初级货代，眼睁睁把 4.5 吨高毛利大单让给懂多式联运的高手！"
+      },
+      {
+        "id": "B",
+        "label": "立刻甩出国际物流王牌组合——**「迪拜（DXB/Jebel Ali）或韩国仁川（ICN）海空联运（Sea-Air Combined Transport）」**！具体拆解：**第一程快海运（上海/深圳 → 迪拜杰贝阿里港，仅 12–14 天，避开红海！）→ 迪拜保税自由区 24 小时极速港空无缝转驳 → 第二程阿联酋/法航宽体空运直飞巴黎 CDG（仅 7 小时！）**——全程门到门仅 **16–19 天**（完美赶上 3 周上架死线！），且总运费比直飞纯空运**直省 40%–50%**（精准落进客户 USD 25,000 预算内！）！",
+        "subtext": "祭出“迪拜/仁川 Sea-Air 海空联运”黄金杀手锏：时效砍半（17 天）+ 运费比纯空运省近一半，直接秒杀竞品拿单！"
+      },
+      {
+        "id": "C",
+        "label": "把 4.5 吨服装分成 200 个邮政小包寄去巴黎。",
+        "subtext": "商业服装发邮政小包清关极易扣查补税、丢包率高且时效毫无保障！"
+      },
+      {
+        "id": "D",
+        "label": "强行压低空运报价先亏本 RMB 80,000 帮客户走直飞空运。",
+        "subtext": "亏本 8 万接单毫无商业理性"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "**Sea-Air（海空联运）**是全球四大顶级货运枢纽（**迪拜 DXB、韩国仁川 ICN、新加坡 SIN、美国洛杉矶/温哥华**）最成熟的黄金王牌产品！尤其在红海绕航+旺季空运爆仓期间：**中国→迪拜纯海运完全不经过红海**（仅 12–14 天），在迪拜杰贝阿里自贸区免清关极速转飞欧洲各大机场，**17 天抵欧、价格只有旺季纯空运一半**，是服装/电子品牌急单的绝对救星！",
+    "pitfall": "操作海空联运（Sea-Air）必须提前核实两大红线：**①包装强度须同时满足海运防潮防压 + 空运过机限高与轻量化；②迪拜/仁川中转站必须走具备正式 Sea-Air 保税转运牌照的成熟庄家**，防中转衔接掉链子错失航班！",
+    "modelResponse": "We have the exact solution to bridge your 21-day launch and USD 25,000 budget: **Dubai Sea-Air Combined Service**! Your 4.5 MT apparel sails fast ocean from China to Jebel Ali, Dubai (13 days, completely bypassing the Red Sea), transfers seamlessly inside the bonded corridor within 24 hours, and flies directly into Paris CDG (7 hours). Total transit is 16–18 days at roughly 45% below peak direct-air rates—comfortably inside your budget!"
+  },
+  {
+    "id": "fr-s4-15",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "地缘危机与罢工不可抗力",
+    "title": "欧洲港口/卡车大罢工致已卸船重柜瘫痪码头 12 天提不出来，船司仍照旧开出 EUR 2,400 Demurrage 账单！",
+    "difficulty": "EX硬核",
+    "background": "德国汉堡/比利时安特卫普爆发 10 天港口码头大罢工（Terminal Strike），所有闸口封锁卡车根本进不去。罢工结束当天客户火速把柜子提走，结果船司电脑系统丝毫没扣减罢工天数，冷冰冰开出 EUR 2,400 滞港费账单！",
+    "promptQuote": "Carrier system auto-billed EUR 2,400 Demurrage covering the 10 days Hamburg terminal gates were completely shut by the dockworkers' strike!",
+    "question": "遇到不可抗力罢工封港期间船司系统机械计费，资深货代经理强势打赢账单减免战的正确打法是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得电脑出的账单改不了，劝客户赶紧交 EUR 2,400 了事。",
+        "subtext": "码头封门根本无法提柜，却让收货人为罢工停摆付滞港费，既违背商业公理又白丢 EUR 2,400！"
+      },
+      {
+        "id": "B",
+        "label": "「留存官方封闸铁证 + 援引不可抗力与船司罢工豁免政策正式发 Dispute」：①收集**码头当局发布的官方罢工停工封闸通告（Official Terminal Closure Advisory）**及卡车行罢工期间的预约取消记录，精准标出封港的起止日期（如 5 月 10 日–19 日共 10 天）以及证明**我方早在封港前已完成清关放行（Customs Cleared Prior to Strike）**（非常加分！）；②向船司欧洲总部 D&D 部门正式发书面争议函，明确要求按不可抗力停摆期间自动暂停免期计时（Clock-stop during terminal closure），全额免除罢工 10 天的滞港费；③若个别码头急着先付钱才放柜，可标注 **`Paid Under Protest（保留异议前提下先行付款提柜）`**先提走货止损，再拿收据追索退还（Credit Note）！",
+        "subtext": "「提前清关铁证 + 官方封闸通告 + Clock-stop 停表申诉 + Paid Under Protest 先提后追」，步步封神！"
+      },
+      {
+        "id": "C",
+        "label": "让柜子继续压在码头拒付拒提，等船司花一个月审批完争议再提货。",
+        "subtext": "罢工已经结束了你还不提柜，后面新产生的正常滞港费船司绝对一分不免！"
+      },
+      {
+        "id": "D",
+        "label": "要求中国发货人把 EUR 2,400 赔给欧洲收货人。",
+        "subtext": "目的港罢工与起运港发货人毫无关系"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "欧美港口罢工期间申诉 D&D 减免的两大核弹级筹码：**①证明“如果不是你们码头罢工关门，我们早就提走柜子了”——即提供罢工前已完成清关放行与卡车预约的记录！** ②如果船司审核慢、码头卡着不放柜，在付款凭证和邮件上醒目写上 **`PAID UNDER PROTEST — RESERVING FULL RIGHT TO DISPUTE & REFUND`**，先提柜止损再凭正式争议拿到退款！",
+    "pitfall": "如果不标注 **`Paid Under Protest`** 就糊里糊涂付了争议账单，某些船司财务部会以“你已无异议结清账单视同认可收费”为由拒绝受理后续退费申诉！",
+    "modelResponse": "Dear Carrier European D&D Desk, we formally request a clock-stop waiver of EUR 2,400 Demurrage billed during the May 10–19 Hamburg dockworkers' strike. Attached are (1) customs release completed prior to the strike, (2) our trucker's canceled gate appointments, and (3) official terminal closure advisories confirming pick-up was physically impossible. If payment is required to unlock gate-out immediately, we will remit strictly UNDER PROTEST while reserving full credit-note refund rights."
+  },
+  {
+    "id": "fr-s4-16",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "地缘危机与罢工不可抗力",
+    "title": "地缘制裁红线：高利润陌生客户托运“军民两用精密机床”发往受美欧严厉制裁敏感实体/中转国！",
+    "difficulty": "EX硬核",
+    "background": "一位新客户抛出超高运费利润（比市场高出 50%！），委托你司把一批高精度五轴数控机床零部件经第三国转运发往一家近期被列入美国 OFAC SDN 制裁名单的海外收货人，并要求走美元公户结算运费。",
+    "promptQuote": "High-margin client: 'We'll pay 50% above market freight! Just ship these CNC parts via a neutral hub and don't ask questions about the final end-user!'",
+    "question": "面对“超高运费诱惑 + 涉嫌规避国际制裁/敏感军民两用物项”的致命陷阱，资深货代经理必须坚守的合规红线是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "看运费利润高出 50% 太香了，睁一只眼闭一只眼照常收美元接单发走。",
+        "subtext": "灭顶灾难！一旦触发 OFAC/欧盟制裁风控，你司美元收款会被中转美资银行永久没收冻结、国内银行直接关闭你司全部外汇账户，且主流船司永久拉黑你司！"
+      },
+      {
+        "id": "B",
+        "label": "立刻启动**「制裁与出口管制合规红灯熔断（Sanctions & Dual-Use Compliance Screening）」**：①用官方工具筛查发货人、收货人、最终用户及关联船只是否命中 **OFAC SDN / 欧盟 / 联合国制裁名单**，并核查货物是否属于中国《两用物项出口管制清单》需办商务部出口许可证；②**只要命中严厉制裁实体或客户明确企图隐瞒最终用户、绕道洗单规避出口管制，无论运费利润多高，100% 坚决拒单！** ③同时牢记：即使是完全合法合规的非受限民用普货发往敏感周边中转区，也严禁随意用美元清算路径或伪造单证，必须严格履行 KYC 留档审核！",
+        "subtext": "守死出口管制与银行反制裁红线——绝不为一票高运费毁掉全公司银行账户、船司合约和法律安全！"
+      },
+      {
+        "id": "C",
+        "label": "让客户把提单品名改成“普通农用拖拉机铁块”瞒报出口帮他绕过去。",
+        "subtext": "蓄意伪报两用物项逃避国家出口管制，直接触犯走私国家禁止/限制进出口货物罪，面临严厉刑事追责！"
+      },
+      {
+        "id": "D",
+        "label": "用自己公司老板个人海外离岸账号收美元，以为银行查不到。",
+        "subtext": "全球 SWIFT 美元清算均经过纽约清算所自动触发关键词制裁扫描，立刻全额冻结且牵连个人！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "现代国际货代经理的最高风控段位不仅是懂箱型提单，更是懂**「国际制裁合规与国家两用物项出口管制（KYC & Sanctions Compliance）」**！许多中小货代一夜之间公司所有美金户被银行强制销户、十万美金运费被美国财政部 OFAC 冻结，罪魁祸首往往就是接了一票“收货人名字带受制裁实体或发往敏感受限区还走美元电汇”的高利诱惑单！",
+    "pitfall": "记住两句保命箴言：**①运费报价莫名高出市场 50% 且叫你“别问最终去向”的单子，99% 藏着危品瞒报、侵权或制裁雷！②所有涉敏感国家/地区合规民用贸易，绝不要用美元（USD）结算且绝不可在 SWIFT 报文里触发敏感禁用词！**",
+    "modelResponse": "Thank you for your inquiry. Under our strict trade-compliance and banking KYC policies—as well as national dual-use export control regulations—we are unable to accept shipments involving sanctioned entities, concealed end-users, or restricted dual-use equipment without valid government export licenses. We must respectfully decline this booking."
+  },
+  {
+    "id": "fr-s4-17",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "地缘危机与罢工不可抗力",
+    "title": "复盘补牢：去年因报价单和代理协议漏写三大风控条款，一场航运黑天鹅让货代净亏 RMB 350,000！",
+    "difficulty": "EX硬核",
+    "background": "年底复盘时老板痛心发现：去年几场船期突发延误、红海加费、目的港查验和老客弃货，竟让公司倒贴了 35 万元——核心原因全是销售发出去的报价单和货代协议光秃秃只有价格数字，**一条风控免责和费用转嫁条款都没写！**",
+    "promptQuote": "GM Review: 'We lost RMB 350K last year solely because our quotes and agency terms had zero protection against surcharges, delays, or unpaid destination fees!'",
+    "question": "作为资深货代经理，重构公司全套报价单与《标准货代委托协议》必须焊死的「四大护城河条款」是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "只要在报价单最底下写一句 “最终解释权归本公司所有” 就万事大吉。",
+        "subtext": "这种霸王格式条款在海事法院和涉外商事仲裁中 100% 无效！"
+      },
+      {
+        "id": "B",
+        "label": "在每一份报价单、订舱确认书及《标准交易条件（STC）》中标准化嵌入四大合规刚性条款：①**运价与附加费浮动条款**：写明运价有效期及“以实际开船日/进港日船司生效运价为准，突发战争/绕航/旺季/港口拥堵附加费凭官方通告实报实销”；②**船期非保证与不可抗力条款**：明示 ETD/ETA 仅为预估，因天气、罢工、爆舱甩柜、海关查验等非货代过错导致的延误货代免责；③**目的港兜底与异常费实报条款**：明确海关查验、D&D、压车落箱、弃货处理费凭票实报实销，若收货人拒付/弃货由委托方（发货人）承担最终兜底责任；④**赔偿限额与留置权条款**：明确货代作为代理人/承运人的法定责任限额、严禁瞒报危品全责赔偿，以及欠费时对单证/货物的依法留置权（Lien Clause）！",
+        "subtext": "四大国际标准 STC（Standard Trading Conditions）条款全覆盖，直接为公司筑起百万级法务防洪堤！"
+      },
+      {
+        "id": "C",
+        "label": "为了怕吓跑客户，报价单一个备注字也不写，全靠出事后再跟客户讲交情。",
+        "subtext": "平时你好我好，真亏几万块钱时没有白纸黑字条款，90% 客户瞬间翻脸不认账！"
+      },
+      {
+        "id": "D",
+        "label": "直接把航空公司客票须知复制粘贴到海运集装箱报价单底部。",
+        "subtext": "张冠李戴，既不涵盖海运 D&D/弃货/VGM 规则又显得极度外行！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "全球头部货代（如德迅 Kuehne+Nagel、敦豪 DHL、中外运等）发出的**每一封报价邮件和每一份订舱单底部**，都必定附带精炼严谨的 **STC（Standard Trading Conditions，标准交易条件）**！别嫌条款碍眼——真正专业的大客户非常尊重条款清晰的规范货代，这四条护城河条款关键时刻一年能救回公司几十万净利润！",
+    "pitfall": "记住法律生效前提：**STC 条款必须在客户下单订舱之前就随报价单/协议明示送达并获确认**！等到出事打官司时才拿出一份从未给客户看过的内部规章，法院绝不予采信！",
+    "modelResponse": "Standard Quote Terms (STC Summary): (1) Rates apply per carrier tariff at actual Gate-in/ATD; emergency war/diversion/congestion surcharges pass through at cost with official notice. (2) ETD/ETA are estimates only; forwarder is not liable for carrier rollovers, weather, strikes, or customs delays. (3) Customs exams, waiting/drop-off fees, and destination D&D/abandonment charges remain for Shipper/Client's ultimate account at cost with receipts. (4) Dangerous/restricted goods require full prior MSDS/DG declaration; general lien applies on unpaid balances."
+  },
+  {
+    "id": "fr-s4-18",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "特种柜与危险品操作红线",
+    "title": "客户托书把带锂电池设备写成「普货电子配件」，还藏了一件超宽 2.65m 机台企图塞进 40HQ！",
+    "difficulty": "EX硬核",
+    "background": "审托书时你眼尖发现两个隐藏炸弹：品名虽写“Electronic Parts”，但产品规格含大容量锂离子电池（UN3481，属第 9 类危品）；且另一件主设备裸宽 2.65m（远超普通 40'HQ 2.34m 门宽！）。客户催你别多事，直接按 40'HQ 普货报关出运。",
+    "promptQuote": "Just declare it as normal electronics in a 40'HQ—our previous agent never asked for MSDS or special containers!",
+    "question": "面对客户施压要求冲货瞒报且明显超宽装不进普柜，资深 OP 必须坚守的红线与专业转化方案是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "为了留住客户冒险按 40'HQ 普货瞒报出运，装不进时现场再想办法。",
+        "subtext": "既触发船司 USD 15,000–35,000 危品瞒报天价罚单，且 2.65m 机台物理上根本过不了 2.34m 门框！"
+      },
+      {
+        "id": "B",
+        "label": "坚决拒绝危品瞒报与违规装箱，用专业数据与合规方案转化高毛利订单：①针对内置锂电设备，要求提供 **MSDS + UN38.3 + 海运鉴定/危包证**，判定符合免危条件（如特殊规定 SP188）还是需走正规 9 类危品审批；②针对 2.65m 超宽机台，清晰说明已超普柜 2.34m 门宽，给出正规 **40'FR 超宽框架柜（OOG）**方案（含超宽尺寸审批、重心标注、专业绑扎加固 Lashing 及码头吊机费报价），彻底杜绝违约惨案！",
+        "subtext": "守死危品与超限红线 + 拿出真正能安全出运的合规 DG + 40FR 高毛利专业方案！"
+      },
+      {
+        "id": "C",
+        "label": "只给超宽机台换框架柜，但锂电池按客户要求悄悄报成普货省事。",
+        "subtext": "依然构成严重危险品瞒报，一经海关/船司查出全柜扣罚数万美金！"
+      },
+      {
+        "id": "D",
+        "label": "什么都不解释，直接把客户删除拉黑。",
+        "subtext": "放弃专业教育，白白把高毛利的特种柜/危品大客户拱手让人！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "特种柜与危险品是货代行业**毛利最高、壁垒最深**的黄金赛道，但也是红线最硬的雷区：**①危品瞒报罚金动辄 USD 15,000–35,000/柜起；②普通干柜门宽仅 2.34m、门高仅 2.28m（40HQ 为 2.58m），超尺寸必须提前走 OT 开顶或 FR 框架柜向船司批舱！**",
+    "pitfall": "很多客户嘴上说“上一家货代从没要过 MSDS 和框架柜”，要么是上一家拿命在违法冲货，要么是客户故意诈你降标准——**绝不可为了迎合客户赌上整家货代的执照与身家！**",
+    "modelResponse": "Thank you for sharing the specs! For safety and legal compliance, we cannot declare lithium-battery equipment as general cargo without verification, as carrier misdeclaration fines start at USD 15,000–30,000/container. Please send the MSDS and UN38.3 so we can arrange compliant DG (or SP188 non-restricted) clearance. Also, since the 2.65m-wide unit exceeds standard 40'HQ door width (2.34m), we'll quote a compliant 40' Flat Rack (OOG) with certified lashing right away!"
+  },
+  {
+    "id": "fr-s4-19",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "特种柜与危险品操作红线",
+    "title": "出口鲜活水果（车厘子/柑橘）走 40RH 冷柜，OP 竟把冷冻肉的“通风口 0% 关闭”抄上了鲜果订舱单！",
+    "difficulty": "EX硬核",
+    "background": "你接手审核新手 OP 刚提交的一票鲜活柑橘/苹果 40'RH 冷柜订舱单：设定温度 `+2°C`，但通风口开度（Ventilation）居然填成了 **`0% CLOSED`（完全关闭）**——这是冻肉海鲜的填法！鲜活果蔬在密闭冷柜里会持续呼吸释放二氧化碳、乙烯气体和呼吸热！",
+    "promptQuote": "Rookie OP Booking: Fresh Citrus (40'RH) | Set Temp: +2°C | Ventilation: 0% CLOSED (copied from frozen shrimp template!).",
+    "question": "一旦鲜活果蔬冷柜通风口填错成 `0% CLOSED` 漂在海上 25 天，会引发什么毁灭性后果？老 OP 订冷柜必核的「冷柜四铁律」是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得只要温度设定在 +2°C 就够了，通风口关着还能省电更保冷。",
+        "subtext": "灾难！鲜活水果持续呼吸产生大量乙烯和 CO2 排不出去，整柜鲜果在海上缺氧发酵闷烂全军覆没，赔 USD 80,000！"
+      },
+      {
+        "id": "B",
+        "label": "开船前火速拦截修正冷柜订舱参数，并牢记**「冷柜（Reefer）操作四大铁律」**：①**区分冷冻（Frozen）vs 保鲜（Chilled/Fresh）**：冻肉/冻鱼（-18°C 以下）通风口 **0% 关闭**；鲜活果蔬（0°C 至 +14°C）必须严格按发货人书面指示设定精准**通风换气量（如 15–35 CBM/h 或 25% Open）**及湿度（Humidity）；②**严禁混用华氏度（°F）与摄氏度（°C）**——错把 +2°C 输成 +2°F（零下 16.6°C！）整柜水果直接冻成冰坨全毁！③**箱内堆码绝不超过红色装货线（Red Load Line）**且底部 T 型风道严禁铺塑料布堵死冷风循环；④**所有温湿度与通风参数必须由发货人书面确认签字**，绝不允许 OP 凭经验瞎猜代填！",
+        "subtext": "锁死「摄氏/华氏绝不混 + 冻货关风/鲜果开风 + 严守红线不堵底风道 + 发货人书面签认参数」，零货损！"
+      },
+      {
+        "id": "C",
+        "label": "觉得果蔬怕热，干脆自己把温度改成 -10°C 顺便帮客户多冻一点。",
+        "subtext": "鲜果遇零下温度细胞壁冻裂化水，到港全烂成泥！"
+      },
+      {
+        "id": "D",
+        "label": "不用问发货人，统一把所有冷柜通风口全部调成 100% 全开最省事。",
+        "subtext": "冻肉/冻鱼开 100% 通风会导致热空气猛灌进柜内，制冷机疯狂结霜过载化冻全毁！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "冷柜界四大赔穿底的真实惨案：①把 `+2°C` 错填成 `+2°F`（等于 -16.6°C！）；②把 `+1°C` 漏写正号错填成 `-1°C`；③鲜活果蔬把通风口填成 `0% Closed` 闷烂整柜；④货物堆过红色装货线堵死顶部回风！**记住：冷柜参数（温度正负号、°C/°F、通风量、湿度）100% 必须由发货人书面写死确认，OP 严禁私自套模板！**",
+    "pitfall": "特别警惕数字正负号！订舱单、SO 和提单上设定温度一律明确写带符号和单位的标准格式，如 **`+2.0°C (Plus Two Degrees Celsius)`** 或 **`-18.0°C (Minus Eighteen Degrees Celsius)`**，把看错负号的概率降为零！",
+    "modelResponse": "HOLD & VERIFY REEFER SETTINGS (40'RH Fresh Citrus): Caught a critical template error before loading—fresh fruit requires active air exchange to vent respiration heat & ethylene, NOT '0% Closed' (used only for frozen meat). Please reply in writing confirming your exact required settings: (1) Temperature with +/- sign and °C/°F (e.g., +2.0°C), (2) Ventilation rate (CBM/hr or % open), (3) Humidity (if dehumidification needed), and (4) pre-cooling instructions."
+  },
+  {
+    "id": "fr-s4-20",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "特种柜与危险品操作红线",
+    "title": "冷柜“热货直装”血泪案：工厂未预冷直接把 +15°C 鲜果/常温货塞进冷柜指望靠冷柜机打冷，到港全烂且船司免责！",
+    "difficulty": "EX硬核",
+    "background": "一位首次走冷柜出口的食品厂，把刚加工完还带着余温（+18°C）的农产品直接塞进设定 +2°C 的 40RH 冷柜，还催着车队赶紧在空箱时就开着冷机预冷（Pre-cooling）。结果 20 天后抵港全柜变质，工厂索赔船司，船司调出冷柜黑匣子温度曲线（Partlow/Data Logger）当场拒赔！",
+    "promptQuote": "Carrier Reefer Claim Rejection: 'Data logger proves cargo was stuffed warm at +18°C—reefer units maintain temperature, they are NOT blast chillers!'",
+    "question": "为什么船司能凭冷柜黑匣子数据铁板免责？资深冷柜 OP 装柜前必须向工厂科普的两大物理常识是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让空冷柜提前插电猛打冷到 -18°C，然后打开双门在 35°C 夏天大太阳底下慢慢装 4 小时货。",
+        "subtext": "大忌！冷柜本身严禁在高温露天敞开门预冷——冷热空气猛烈交汇瞬间产生大量冷凝水在箱内结冰打湿纸箱并致蒸发器结霜罢工！"
+      },
+      {
+        "id": "B",
+        "label": "装柜前必须向工厂书面交代**「冷柜装货两大黄金物理常识」**：①**冷柜不是速冻冷库（Reefer is a Temperature Maintainer, NOT a Blast Chiller）！** 船司冷柜制冷机功率仅够“维持”已经达到目标温度的货物恒温，绝无能力把 25 吨热货从 +18°C 强行降温到 +2°C（热货装进去会把冷机逼到满负荷结霜跳闸且核心区域一周都降不下来直接闷烂！），**货物装柜前必须在工厂冷库 100% 预冷至目标运输温度！** ②**除非采用对接冷库封闭月台（Cold-dock Loading），否则普通露天装柜绝不要提前预冷空冷柜**（防止结露结霜），应**在关闭冷机状态下快速装完关门，立刻启动发电机（Genset）打冷并进港插电**！",
+        "subtext": "讲透「货先在冷库预冷达标 + 露天装柜不盲目预冷空箱防结露 + 关门立刻开冷机」，彻底避开整柜烂货免责雷区！"
+      },
+      {
+        "id": "C",
+        "label": "在冷柜里塞满普通冰块降温代替预冷。",
+        "subtext": "冰块融化浸烂纸箱并堵死冷柜底部排水孔，货损更惨！"
+      },
+      {
+        "id": "D",
+        "label": "装柜时把冷柜自带的温度记录黑匣子拔掉，防止船司查到装热货证据。",
+        "subtext": "破坏船司集装箱设备违法且直接导致一切冷柜货损索赔自动失效！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "海运冷柜理赔官司中，船司最无敌的免责证据就是**「冷柜自带电子数据记录仪（Reefer Data Logger / USDA Probe）」**——它会每隔 1 小时精准记录**供风温度（Supply Air）**和**回风温度（Return Air）**！如果装完关门前 3 天回风温度高达 +18°C 居高不下，法庭 100% 判定系发货人违规装热货（Hot Stuffing）导致变质，船司和保险公司统统拒赔！",
+    "pitfall": "发冷柜时，建议发货人在箱内货物中段及尾端自行放 1–2 个独立的**一次性 USB 温度记录仪（TempTale）**，既监控真实货芯温度，万一真遇到船上停电事故也能拿出独立硬证据向船司索赔！",
+    "modelResponse": "Important Reefer Loading SOP: Please ensure all cargo is pre-cooled inside your cold storage to the exact target transit temperature (+2°C) BEFORE loading—a marine reefer maintains temperature and cannot cool down warm cargo (hot stuffing voids carrier/insurer claims via the reefer data logger). Unless loading via a sealed cold dock, keep the reefer unit OFF while doors are open to prevent heavy condensation/icing, load quickly below the red line, and power on immediately once sealed!"
+  },
+  {
+    "id": "fr-s4-21",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "特种柜与危险品操作红线",
+    "title": "40FR 框架柜装 32 吨超重超宽工程挖掘机：重心偏移 + 未做专业垫木绑扎差点出海砸穿船舱！",
+    "difficulty": "EX硬核",
+    "background": "一票 40'FR（Flat Rack）装载一台 32 吨、宽 2.85 米的工程机械发往南美。工厂仓库随便拿两根普通塑料打包带和薄木板固定在框架柜底板上，既没查底板局部承重，也没请专业绑扎公司出具绑扎证明（Lashing Certificate），码头理货员当场拒收！",
+    "promptQuote": "Terminal Port Captain Rejection: '32 MT excavator on 40'FR has off-center gravity, inadequate wooden dunnage, and zero certified steel-wire lashing—REFUSED LOADING!'",
+    "question": "操作 40'FR 超重超宽框架柜，资深特种柜 OP 必须把控的「安全配载与绑扎四大硬红线」是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让拖车司机自己去五金店买几根细铁丝把挖掘机随便捆两圈重新送进码头。",
+        "subtext": "大洋风浪横摇高达 30 度以上！细铁丝一遇大浪秒崩，32 吨钢铁巨兽滑出框架柜砸毁周边十几个集装箱甚至危及全船安全，发货人与货代赔到倾家荡产！"
+      },
+      {
+        "id": "B",
+        "label": "严格执行**「特种框架柜重件四铁律」**：①**单米承重分布与重心居中（Weight Distribution & Center of Gravity）**：绝不能把 32 吨重量全压在框架柜中间 2 米短点上（会直接压断集装箱钢梁！），必须在底板纵向铺设足够厚度的**高强度熏蒸方木垫木（Heavy Timber Dunnage）**均匀分散载荷，且明确标出重心（COG）贴近几何中心；②**专业特种绑扎与证书**：委托码头/港口有资质的专业绑扎公司使用高强度**钢丝绳（Steel Wire Rope）、花篮螺丝（Turnbuckles）、重型拉紧器与防滑木楔（Chocking）**按船司标准加固，并签发正式**《绑扎加固证明（Lashing Certificate）》**通过港口船长（Port Captain）验收；③**起吊点清晰标识**：机械本体必须喷涂清晰的吊点（Sling Points）与重心标记；④**防锈防水保护**：框架柜四面露天极易被海水浪花直泼，设备精密件必须做真空铝箔抽湿包装+重型防水帆布紧固覆罩！",
+        "subtext": "铺垫木均摊载荷 + 重心居中 + 专业钢丝绳/花篮螺丝绑扎出 Lashing Cert + 防海水包装，特种柜大拿标配！"
+      },
+      {
+        "id": "C",
+        "label": "只要总重 32 吨没超过 40FR 最大标称载重 40 吨，随便摆在框架柜最前端一头就行。",
+        "subtext": "严重偏载（Eccentric Load）导致码头桥吊起吊时整柜剧烈倾斜坠海，码头 100% 拒吊！"
+      },
+      {
+        "id": "D",
+        "label": "把框架柜木垫木用未经 ISPM-15 熏蒸的带树皮原木凑合铺上去。",
+        "subtext": "垫木（Dunnage）同样受目的港植物检疫法规管制！未熏蒸原木垫木到欧美澳直接整柜扣留销毁！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "特种柜（OOG）行话叫**「装普柜看方数，装框架柜看重心、看垫木、看绑扎、看吊点！」** 一台 30 多吨的机器集中在 3 米长度内，如果底下不铺长条厚方木（熏蒸 ISPM-15！）把重量分摊到整根 12 米框架主梁上，吊机一起吊箱底直接弯折！且必须由专业绑扎队出具 **Lashing Certificate** 经码头理货验收签字才能上船！",
+    "pitfall": "给客户报 40FR 超重超限大件报价时，千万别只报海运费！必须把**「港口特种吊机费（Heavy Lift Crane）、专业钢丝绳绑扎加固与垫木费（Lashing & Dunnage）、码头超限场地费（OOG Terminal Handling）」**这三笔大头提前核算进去，否则漏一项就是 RMB 8,000–20,000 大窟窿！",
+    "modelResponse": "To pass Port Captain inspection and safely load your 32 MT excavator onto the 40'FR, we are mobilizing our certified port lashing team to: (1) lay heavy ISPM-15 timber dunnage longitudinally to distribute point loads evenly and align the Center of Gravity, (2) secure the unit with certified steel wire ropes, turnbuckles, and wheel chocks, (3) issue an official Lashing Certificate, and (4) wrap sensitive components in heavy waterproof tarpaulin against ocean spray."
+  },
+  {
+    "id": "fr-s4-22",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "特种柜与危险品操作红线",
+    "title": "40'OT 超高开顶柜报价陷阱：货高 3.1m（超高 50cm），新人忘了算 Lost Slots（亏舱位）一单净亏 USD 9,000！",
+    "difficulty": "EX硬核",
+    "background": "新人销售接了一票 40'OT 超高开顶柜（设备高 3.10 米，超出开顶柜顶框 50 厘米，且单宽 2.55 米超宽各 10 厘米），他居然直接按普通 40HQ 运价乘以 1.3 报给客户 USD 4,500——结果向船司正式批舱时，船司报来真实运费高达 **USD 13,500**（差价足足 USD 9,000！）。",
+    "promptQuote": "Carrier OOG Desk: 'Your 40'OT is both Over-Height (+50cm) and Over-Width (+10cm each side)—requires 5 Lost Slots! Approved OOG freight: USD 13,500!'",
+    "question": "揭秘船司核定特种柜（OOG）运费的核心底层算法——为什么超宽 10 厘米+超高 50 厘米运价会直接翻三倍？老手报价如何完美防亏？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得船司在乱要价，随便找另一家船司照 USD 4,500 下单肯定能走。",
+        "subtext": "全行业所有集装箱船都是按标准箱位矩阵堆叠的，只要超宽超高必然产生多格死舱位（Lost Slots），绝不可能 $4,500 走掉！"
+      },
+      {
+        "id": "B",
+        "label": "吃透特种柜 **「Lost Slots（亏舱位/死舱位）矩阵算法」与「特种柜询价先批后报铁律」**：①集装箱船上标准集装箱是一个挨着一个堆叠的，一旦你的 40'OT/40'FR **超高**（哪怕只高出 5 厘米！），上方整排就不能再叠柜（至少死 1–2 个舱位）；如果同时**左右各超宽 10 厘米**，左右两列集装箱也全塞不进去，直接再死 2–4 个标准舱位（总计占用 4–6 个普通 40 尺箱位！）；②**特种柜绝对铁律**：严禁凭经验估算拍脑袋报价！必须先向客户要齐**精确到厘米的长宽高（L×W×H）、单重、重心图及清晰照片**，发给船司 **OOG 特种柜审批部**拿到带明确约号、含 **OOG 港杂/特种吊机费**的正式批复价后再加利润报给客户！③**顶级省钱思路**：帮客户看超宽那 10 厘米是不是可拆卸的外挂扶手/护栏——如果拆下护栏塞进柜内让宽度缩回 2.30m 以内（变成纯超高不超宽），立刻少死 2–4 个舱位，帮客户直省 USD 5,000+！",
+        "subtext": "懂透 Lost Slots 空间几何算法 + 先拿船司正式 OOG 批价再报 + 建议拆可卸外挂件缩宽省 $5,000，封神级顾问！"
+      },
+      {
+        "id": "C",
+        "label": "报给船司时故意把宽度少报 15 厘米隐瞒超宽，装船时硬塞进去。",
+        "subtext": "集装箱船导轨槽是纯钢死尺寸，超宽 10 厘米直接卡死撞毁船舱导轨，码头现场吊机秒测立刻拒装并重罚！"
+      },
+      {
+        "id": "D",
+        "label": "把 3.1m 超高设备改用 20'GP 小柜竖着装。",
+        "subtext": "20'GP 门高仅 2.28 米，3.1 米物理上完全进不去！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "特种柜高阶省钱黑魔法：**「省掉 10 厘米超宽，立省 5,000 美金运费！」** 因为集装箱船舱像乐高积木一样紧密排列：哪怕只超宽 5 厘米，你不仅占了自己这一格，还废掉了旁边一整列空位（**Lost Slots**）！资深特种柜经理拿到图纸第一眼就盯“哪些突出外挂件（后视镜、扶手、排气管、控制箱）能拆下来放进箱里”，把超宽变成不超宽（甚至降成 In-Gauge 不超限），瞬间帮客户省出天价运费！",
+    "pitfall": "OOG 特种柜除了海运 Lost Slots，**起运港和目的港的 OOG THC（特种柜码头装卸费）往往是普柜的 3–5 倍**，且中转港每次换船都要再收一遍昂贵的 OOG 中转吊机费——因此特种柜**尽量订直航船（Direct Service）**且必须把双边 OOG 港杂全核算进报价！",
+    "modelResponse": "Here's why OOG pricing jumped—and how we can save you thousands! On a container ship, exceeding width by even 10 cm on each side plus 50 cm over-height blocks neighboring container columns ('Lost Slots'—requiring 5 paid slots total). Before locking USD 13,500, can your engineers detach the outer side guards/brackets so width drops under 2.30m (making it Over-Height ONLY)? Eliminating over-width slashes 2–3 lost slots and can cut your freight by USD 4,500–5,500!"
+  },
+  {
+    "id": "fr-s4-23",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "特种柜与危险品操作红线",
+    "title": "客户想把 3 类易燃液体油漆（UN1263）和 5.1 类强氧化剂混装在同一个 20GP 危品柜里省运费！",
+    "difficulty": "EX硬核",
+    "background": "一家化工出口客户为了省一个柜的海运费，问你能不能把 8 吨 **Class 3（易燃液体涂料）**和 6 吨 **Class 5.1（强氧化剂过氧化物）**混拼装进同一个 20'GP 危险品集装箱发往欧洲。",
+    "promptQuote": "Chemical Client: 'Both are legally declared DG with full certificates—just stuff Class 3 paint and Class 5.1 oxidizer into one 20'GP to save USD 2,500!'",
+    "question": "即便两票货都有正规危包证和 MSDS，为什么资深危品 OP 看到「Class 3 + Class 5.1 混装一柜」必须立刻红牌枪毙？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得既然两票货都正规申报了危品，装在同一个柜里中间隔一块三合板就行。",
+        "subtext": "极端致命！易燃液体遇强氧化剂一旦发生微量泄漏接触，瞬间发生剧烈化学反应起火爆炸，直接炸毁整艘货轮！"
+      },
+      {
+        "id": "B",
+        "label": "立刻对照 **《国际海运危险货物规则（IMDG Code）》隔离表（Segregation Table）**坚决拒绝混装！清晰专业向客户解释：**Class 3（易燃液体）与 Class 5.1（氧化剂）在 IMDG 隔离表中属于严格「隔离 2（Separated from）」及以上互斥危险品，严禁装入同一封闭集装箱内**（船司危品审批系统与海事局危申报也会 100% 自动驳回！）；给出安全合规替代方案：拆分为 **2 个独立合规小柜**，或寻找专业**危品拼箱庄家（DG LCL Consolidator）**将两类危品分别拼入合规兼容的不同危品拼箱柜中，既合法安全又省运费！",
+        "subtext": "精通 IMDG Code 危险品隔离表（Segregation）红线，拒绝致命化学混装 + 给出 DG LCL 合规分柜拼箱解法！"
+      },
+      {
+        "id": "C",
+        "label": "让客户只申报 Class 3，把 Class 5.1 藏在柜子最里面不报。",
+        "subtext": "叠加危品混装爆燃与恶意瞒报双重重罪！"
+      },
+      {
+        "id": "D",
+        "label": "把温度设低一点装进冷柜里就能把 Class 3 和 Class 5.1 混装在一起了。",
+        "subtext": "冷柜制冷压缩机运转本身存在电火花风险，严禁违规把普通易燃液体与氧化剂混装进冷柜！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "海运危品操作核心铁律之一就是 **IMDG Code 隔离表（Segregation Table）**：例如**强酸与强碱（同类 8 类内部甚至也要隔离！）**、**3 类易燃液体与 5.1 类氧化剂**、**4.3 类遇水放易燃气体的物质与含水液体**，绝对禁止混装在同一集装箱内！多品类化工危品拼柜前，**第一步永远先查 IMDG 隔离表 + 向船司 DG Desk 核验兼容性！**",
+    "pitfall": "很多新手以为“只要都是 Class 8 腐蚀品就能装一个柜”——大错特错！**浓硫酸（强酸，Class 8）和氢氧化钠（强碱，Class 8）同属 8 类，但在 IMDG 里必须强制隔离（SG35），混漏接触瞬间剧烈放热沸腾炸箱！**",
+    "modelResponse": "Even with full DG certificates, we must strictly reject loading Class 3 (Flammable Liquids) and Class 5.1 (Oxidizers) inside the same container! Under the IMDG Code Segregation Table, Class 3 and 5.1 are chemically incompatible ('Separated from') and can ignite/explode if any leakage occurs—both Maritime Safety Administration and carrier DG desks will automatically reject it. To keep costs lean safely, we can split them via our specialized DG LCL consolidation service into separate compatible DG containers!"
+  },
+  {
+    "id": "fr-s4-24",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "特种柜与危险品操作红线",
+    "title": "海运危品出口闯四关：客户有 MSDS 却办不出“危包证”（UN 包装使用鉴定），合规出运还有哪条出路？",
+    "difficulty": "EX硬核",
+    "background": "一位外贸贸易商从没有出口危包资质的小化工厂采购了 10 吨 9 类/3 类危险品化工原料（每瓶 500 ml 精致小瓶零售装），客户手上有完整英文 MSDS，但当地商检办不出正式《出境危险货物运输包装使用鉴定结果单》（俗称“危包证”），急问货代是不是彻底没法合法海运出口了？",
+    "promptQuote": "Client: 'Our factory can't obtain the China DG Packaging Certificate (危包证) for these 500ml retail bottles—is there ANY legal way to ship by sea without smuggling?'",
+    "question": "拒绝一切违法冲货，资深危品货代经理能帮客户合法破解“无危包证困局”的三大正规合规路径是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "教客户花钱去黑市买一张假的 PS 危包证蒙混海事局。",
+        "subtext": "海关/海事局电子底账全网扫码联网核验，假危包证 1 秒查穿直接移交刑事立案！"
+      },
+      {
+        "id": "B",
+        "label": "逐一核查 IMDG 与中国海关法规赋予的**三大 100% 合规破局通道**：①**核查限量危险品豁免（Limited Quantity / LQ）**：如果该 UN 编号在 IMDG 第 3.4 章中允许限量（例如 500ml 小瓶装、每外箱毛重 ≤30 kg），办理正规 **《限量危险货物包装证明》**即可合法豁免常规危包证，按正规 LQ 危品安全报关出运！②**更换合规包装容器（如船级社检验钢桶 / IBC 吨桶 / ISO Tank）**：若为大宗散装，改用带船级社证书（CCS 证）的专用容器或 ISO Tank 替代常规纸箱危包证；③**合规代办正规危包资质或切换具备危包备案的合规代加工灌装厂**，绝不走任何灰色冲货歪路！",
+        "subtext": "精准活用 IMDG 限量豁免（Limited Quantity / LQ）+ 船级社容器/ISO Tank 合规替代，合法解决无危包证死结！"
+      },
+      {
+        "id": "C",
+        "label": "让客户把品名改成“洗洁精普货”冒险冲一票试试。",
+        "subtext": "触碰危品瞒报绝对红线，面临天价罚金与吊销执照风险"
+      },
+      {
+        "id": "D",
+        "label": "建议把 10 吨易燃液体悄悄塞进普通国际快递小包裹里分 500 次寄出去。",
+        "subtext": "航空严禁邮寄 3 类易燃液体，直接触犯危害航空公共安全罪！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "海运危险品出口标准四关：**①英文 MSDS（16 项完整）→ ②危包证（性能单 + 使用鉴定单）→ ③船司 DG 审批（提前 10–14 天！）→ ④海事局危申报 + 港口危品装箱监装！** 而对于零售小瓶装化工品（如指甲油、胶水、香薰、小瓶涂料），**IMDG Limited Quantity（LQ 限量危品）**就是合规货代经理手中价值千金的正规合法绿通！",
+    "pitfall": "海运危险品订舱周期极长（船司 DG 审单 + 海事局截危申报往往比普货早 **5–7 天**！），且**危包证上的件数、毛重、包装规格必须与实际装货 100% 匹配**，超 1 公斤或少 1 个桶海事局都不给过！",
+    "modelResponse": "We never touch misdeclared cargo, but you DO have a 100% legal pathway here! Since your product is packed in 500ml retail bottles, let's check your MSDS Section 14 (UN No. & Packing Group) against IMDG Chapter 3.4 Limited Quantity (LQ) rules—if it qualifies (typically ≤1L/5L inner pack and ≤30 kg gross per carton), you can ship legally under an official Limited Quantity declaration without a standard 危包证! Alternatively, bulk liquids can legally use CCS-certified steel drums or an ISO Tank."
+  },
+  {
+    "id": "fr-s4-25",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "特种柜与危险品操作红线",
+    "title": "锂电池海空运核心红线：100Wh 分界线、UN3480 vs UN3481 与 30% SoC 荷电上限",
+    "difficulty": "EX硬核",
+    "background": "跨境大卖家要出两批货：A 批是纯充电宝/独立锂电池（单个 120Wh，走国际空运）；B 批是内置小锂电池的电动牙刷（单块电池 15Wh，走海运 FCL）。客户完全搞不清该按危品还是普货走、包装要注意什么！",
+    "promptQuote": "Seller: 'Aren't both just lithium batteries? Why can't we ship the 120Wh standalone power banks and 15Wh toothbrushes under the exact same rules?'",
+    "question": "展现资深新能源/带电货代专家功底，对 A、B 两批锂电池货最精准合规的操作界定是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "只要电池不超过 500Wh 都可以免鉴定直接当普通百货上客机和海运普柜。",
+        "subtext": "彻底外行！100Wh 是锂离子电池全球核心免危临界红线，超 100Wh 必须严格按 9 类危险品操作！"
+      },
+      {
+        "id": "B",
+        "label": "精准拆解两批货的国际海空运硬规：①**A 批（120Wh 独立纯锂电池 UN3480 走空运）**：超过 **100Wh** 红线，属严格 **9 类危险品（IATA PI965 Section IA）**！严禁上客机腹舱，**仅限全货机（Cargo Aircraft Only / CAO）**，必须具备全套 **UN38.3 报告 + UN 危品箱 + 9 类危品标 + CAO 标签**，且电池**荷电状态（SoC）严禁超过 30%**！②**B 批（15Wh 内置电池电动牙刷 UN3481 走海运）**：单电池 ≤100Wh 且装在设备内，满足 **IMDG 特殊规定 SP188**（独立防短路防意外启动包装 + 跌落测试 + UN38.3），拿到正规海运非危/SP188 鉴定报告即可按免按常规 9 类危品的高效合规渠道出运（部分船司仍需事前报备核准！）！",
+        "subtext": "精准区分 UN3480(纯电)/UN3481(内置)、100Wh 临界红线、空运纯电 30% SoC + CAO 全货机，专业到骨子里！"
+      },
+      {
+        "id": "C",
+        "label": "把 A 批 120Wh 充电宝全部充到 100% 满电，防止客户收到没电给差评。",
+        "subtext": "大忌！国际航协 IATA 死规定空运纯锂离子电池（UN3480）电量（SoC）绝不可超过 30%，满电锂电在货舱极易热失控爆燃！"
+      },
+      {
+        "id": "D",
+        "label": "只要贴了一张红色的锂电池小贴纸，不用做 UN38.3 测试报告也能直接上飞机。",
+        "subtext": "UN38.3 测试概要报告是全球海空运所有锂电池的绝对刚性入场券，缺它寸步难行！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "新能源/消费电子货代必背四大锂电硬指标：**①编号**：纯电池 `UN3480`，装在设备中/配套 `UN3481`；**②功率分界**：锂离子电池 **≤100Wh**（电芯 ≤20Wh）符合 SP188 可享简化/豁免，**>100Wh** 一律严格 9 类危品；**③空运纯电死令**：禁上客机（仅限 **CAO 全货机**）+ 电量 **≤30% SoC**；**④铁证**：全系列必配 **UN38.3 报告 + 防短路绝缘包装**！",
+    "pitfall": "很多客户拿着去年的航空鉴定书（DGM）今年 1 月还拿来交仓——记住：**中国各大机场的年度航空运输条件鉴别报告书按自然年（1 月 1 日至 12 月 31 日）有效，跨年即作废，每年 12 月底必须提前催老客续做新年度鉴定书！**",
+    "modelResponse": "Great question—the rules differ sharply between those two batches! Batch A (120Wh standalone power banks, UN3480) exceeds the 100Wh threshold and is strict Class 9 Dangerous Goods for air: Cargo Aircraft Only (CAO), max 30% State of Charge (SoC), UN-certified packaging, and full UN38.3/DGD required. Batch B (15Wh built-in toothbrushes, UN3481) falls under 100Wh and qualifies for IMDG SP188 simplified ocean shipping once verified with UN38.3 and anti-short-circuit packaging!"
+  },
+  {
+    "id": "fr-s4-26",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "特种柜与危险品操作红线",
+    "title": "自燃炸船隐形杀手：客户拿来一份可疑“非危鉴定”想把活性炭/次氯酸钙/鱼粉当普货装进高温集装箱！",
+    "difficulty": "EX硬核",
+    "background": "你审一票出口中东/南美的“普通净水炭/泳池消毒粉”订舱时，客户发来一份发证机构极其陌生、字迹模糊的所谓“非危证明”，催你赶紧按普货装进 40HQ 订舱（途径赤道高温海域，箱内温度可达 60°C+！）。",
+    "promptQuote": "Client: 'Here's a non-DG certificate from some lab—it's just charcoal / pool cleaner! Book it as general cargo to Dubai right now!'",
+    "question": "为什么外贸航运界老手一看到「活性炭、次氯酸钙（漂白粉）、鱼粉、炭黑、棉籽饼」这几个词就会立刻汗毛倒竖？正确风控动作是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "既然客户给了张写着“非危”的 PDF 证书，不用核验真伪直接按普货接单装船。",
+        "subtext": "致命大祸！次氯酸钙（5.1 类）和蒸汽法活性炭（4.2 类易自燃）是全球集装箱船海上大火爆炸的头号元凶！假非危证一旦海上自燃炸船，货代和发货人面临数千万美金索赔与刑责！"
+      },
+      {
+        "id": "B",
+        "label": "立刻拉响高危自燃品一级警报：①立刻核验该“非危鉴定”是否由**权威认可机构（如上海化工院 SICIT 等）出具并扫码查验官方真伪、是否在有效期内且样品与实际批次 100% 一致**；②高度警惕**次氯酸钙（UN1748/2880，高温剧烈分解爆炸，几乎所有一线船司严禁普货接载甚至严控危品配载！）**与**木质/蒸汽法活性炭（4.2 类自热物质，除经权威自热测试合格的特定工艺外极易海上闷燃！）**；③凡鉴定机构不可信、或客户拒绝做权威自热/氧化性复测及拒绝走船司特批危品通道（如次氯酸钙常须走特批危品或冷柜温控运输），**坚决 100% 拒接此单！**",
+        "subtext": "一秒识破航运界头号炸船黑名单（次氯酸钙/活性炭）+ 扫码查权威化工院鉴定真伪，救全公司一命！"
+      },
+      {
+        "id": "C",
+        "label": "只要在提单品名里不写“次氯酸钙”，改写成“白色清洁盐”就能绕过船司审核。",
+        "subtext": "蓄意伪报顶级高危爆炸/自燃化工品，一旦海上起火直接构成危害公共安全重罪！"
+      },
+      {
+        "id": "D",
+        "label": "往箱子里多洒两桶水把活性炭浇湿防自燃再关门上船。",
+        "subtext": "湿活性炭和次氯酸钙遇潮气反而剧烈放热加速自燃爆炸！极其外行致命！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "过去十年全球最惨烈的十余起万箱级集装箱大船海上烈火沉船案，罪魁祸首排名前三就是：**①次氯酸钙（Calcium Hypochlorite，泳池漂白粉）；②活性炭（Activated Carbon，4.2 类自热物质）；③瞒报锂电池！** 船司风控黑名单对这三类货监控严到极致——**绝不轻信来历不明的小机构“非危证”，宁丢一百单不碰一票炸船雷！**",
+    "pitfall": "所有化工院非危鉴定报告上都有**官方防伪二维码/官网查询码**！资深危品 OP 养成铁习惯：**收到化工非危证，花 10 秒扫码核验真伪、核对签发年份和品名批次**，1 秒识破 PS 假证！",
+    "modelResponse": "We must pause this booking immediately for safety verification: activated carbon and calcium hypochlorite (pool cleaner) are top high-risk self-heating/oxidizing hazards tightly policed by all ocean carriers. We can only proceed after verifying an authentic, current-year test report directly with an accredited authority (e.g., SICIT) confirming non-hazardous status—or booking it through an approved DG carrier protocol. Safety is non-negotiable!"
+  },
+  {
+    "id": "fr-s4-27",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "特种柜与危险品操作红线",
+    "title": "高危危险品（Class 2.1 / 3 / 5.1）抵达目的港遇「船边直提（Direct Delivery）」死规定：未预清关直接原船退运！",
+    "difficulty": "EX硬核",
+    "background": "你把一票合规的 3 类低闪点易燃液体 / 2.1 类易燃气体危品柜顺利发往东南亚/欧洲某核心大港。结果船还有 5 天靠港，目的港代理突然急电：“该港务局严禁此类高危危品落地码头堆场堆存，强制执行 **Direct Delivery（船边直提）**——大船靠泊吊下船瞬间必须直接落上已清关放行的危品卡车拉走，否则船司拒卸直接拉回起运港！”",
+    "promptQuote": "POD Agent Alert: Port Authority bans yard storage for Class 2.1/3 low-flashpoint DG—strict DIRECT DELIVERY (Ex-Tackle) applies! No pre-clearance = cargo stays on board & returns!",
+    "question": "面对严苛的高危品目的港「船边直提」政策，资深危品 OP 事前与临到港前的必杀风控闭环是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得大船靠岸后柜子肯定能先卸在码头堆几天，等收货人慢慢清关再去拉。",
+        "subtext": "港口消防安监法规明文禁止特定高危品落地堆存！没办妥预清关和危品车排队，船司直接不卸柜随船拉去下一港或强制退运，损失 USD 15,000+！"
+      },
+      {
+        "id": "B",
+        "label": "「订舱前先核目的港堆存权限 + 到港前 7 天倒推锁定预清关与危品车船边接驳」：①**事前铁律**：凡接 1/2/3/5/6/7 类高危危险品，**订舱前必须先向船司及目的港代理核查卸货港是否允许危品进堆场堆存，还是强制船边直提（Direct Delivery）**，并书面预警发货人与收货人；②**到港前 7–10 天强制行动**：确保正本提单提前寄达或提前办妥电放、全套清关单证与目的港危品进口许可 100% 预审完毕，提前完成**海运预清关（Pre-clearance）与港口海事危品申报**，并预约持证**危品专用卡车（ADR/Hazmat Truck）**在船舶靠泊吊卸窗口精准进港直赴船边接柜拉走！",
+        "subtext": "订舱前先问清是否 Direct Delivery + 到港前 7 天完成预清关并派危品车船边精准接柜，滴水不漏！"
+      },
+      {
+        "id": "C",
+        "label": "大船靠泊当天才开始给收货人发 Arrival Notice 让对方找普通货车去码头排队。",
+        "subtext": "既来不及预清关，普通无危品资质卡车连码头危险品作业区大门都进不去！"
+      },
+      {
+        "id": "D",
+        "label": "通知船司把高危品柜子偷偷卸在码头普通百货堆场里藏两天。",
+        "subtext": "严重违反港口安全法令，码头绝对不可能配合！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "很多危品货代好不容易闯过了中国起运港危包证、海事危申报、船司批舱三大难关，却惨死在最后一公里——**「目的港禁堆船边直提（Mandatory Direct Delivery）」**！在新加坡、巴生、欧洲部分码头及中东港口，对 2.1 类气体、5.1 类氧化剂、低闪点 3 类液体严禁落地堆存，**船靠泊前没有完成预清关和危品车衔接，柜子直接被船司原船拉走！**",
+    "pitfall": "接危品订单不仅要问起运港能不能出，**更要提前问目的港代理三句话：①目的港接不接该 UN 编号危品？②是否需要买方提前办目的港危品进口批文？③是否强制船边直提（Direct Delivery）且免堆期只有几天？**",
+    "modelResponse": "CRITICAL DG DIRECT-DELIVERY ALERT – B/L #[No.] (ETA -7 Days): Please note the destination Port Authority prohibits yard storage for this Class 2.1/3 cargo—strict Ex-Tackle Direct Delivery applies! To avoid the container being retained on board and returned at Shipper/Consignee expense, your broker MUST complete customs pre-clearance, port hazmat filing, D/O release, and book a licensed ADR/Hazmat truck to meet the crane directly upon vessel berthing on [Date]."
+  },
+  {
+    "id": "fr-s4-28",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "货损定责、保函与海损理赔",
+    "title": "整柜抵港拆箱发现顶部纸箱大面积水渍发霉，但高保铅封完好无损——如何科学定责（船司 vs 工厂 vs 保险）？",
+    "difficulty": "EX硬核",
+    "background": "一票 CIF 汉堡 40'HQ（Shipper's Load & Count）拆箱后发现顶部及箱门处纸箱大面积水渍腐烂，收货人拍了完好的高保铅封照片，立刻发律师函索赔你司货代 USD 18,000！",
+    "promptQuote": "Consignee: 'USD 18,000 of cartons are soaked and moldy! The high-security seal was intact—we hold your forwarding company liable!'",
+    "question": "封条完好却进水湿损！资深货代经理绝不盲目揽责，指导精准科学取证与定责理赔的标准闭环是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "被律师函吓懵，立刻回邮件写 “Sorry for our fault, we will check compensation for USD 18,000”。",
+        "subtext": "未查真相即书面认责，成为法庭铁证直接赔掉 18,000 美金！"
+      },
+      {
+        "id": "B",
+        "label": "「严卡 3 日法定通知时效 + 联合公估检验 + 硝酸银盐分测试精准定责」：①立刻指导收货人在提货后 **3 个连续日（3 consecutive days）法定异议期内**向承运人/船司发正式书面《索赔预通知（Preliminary Notice of Claim）》并要求安排**联合公估检验（Joint Survey）**，切勿扔掉破损货或匆忙还走空箱；②由独立公估人（Surveyor）现场做两项决定性科学鉴定——**A. 集装箱透光/泼水检漏测试**（查箱顶/门胶条是否破洞老化属船司提供不适货集装箱 Uncargoworthy）；**B. 硝酸银盐分测试（Silver Nitrate Test）**精准区分是**海水浸湿（含氯离子，船司/海运险责任）**、**淡水雨水（箱顶破洞漏雨）**还是**集装箱冷凝汗湿（Container Sweat）**；③同步调取起运港 EIR 空箱交接单与工厂装柜照，指导收货人直接凭保单向**货运险保险公司索赔**（保险公司赔付后再由保险人依法向真正责任方如船司代位追偿），货代保持中立专业协助绝不乱揽责！",
+        "subtext": "卡 3 日异议期 + 扣留问题空箱做透光检漏 + 硝酸银测海淡水 + 走海运险理赔，教科书级货损定责！"
+      },
+      {
+        "id": "C",
+        "label": "直接冷冰冰回一句 “Seal was intact, so carrier & forwarder have zero liability—go blame your factory!”。",
+        "subtext": "封条完好只能排除途中被盗，绝不能排除箱顶漏水或门封胶条老化进海水！贸然甩锅极其外行！"
+      },
+      {
+        "id": "D",
+        "label": "让收货人赶紧把破箱子扔掉、今天先把空柜还给船司免得产生滞箱费。",
+        "subtext": "把漏水的集装箱空箱还给船司修补流转后，再也找不到箱体破洞铁证，船司直接免责拒赔！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "海运湿损定责界最著名的两大科学法宝：**①留住问题空箱做透光/喷水检漏（Light/Hose Test）**——证明箱顶有洞或门胶条破损，船司哪怕封条完好也逃不掉“未提供适货集装箱”的责任；**②硝酸银试剂测试（Silver Nitrate Test）**——滴在湿纸箱上若产生白色氯化银沉淀，证明进了**海水**，直接铁证如山走全损海运险与船司追偿！",
+    "pitfall": "提货拆箱发现非表面明显货损时，国际海商法（《海牙-维斯比规则》及中国《海商法》）规定的书面异议通知期只有短短 **3 个连续日（3 consecutive days）**！晚通知一天，举证责任瞬间倒置，理赔难度飙升十倍！",
+    "modelResponse": "We are very sorry to see the water damage and are here to protect your claim rights right away! Please: (1) do NOT discard damaged cartons or return the empty container yet, (2) send a formal Preliminary Notice of Claim to the carrier within the statutory 3-day window, and (3) notify your marine cargo insurer immediately to appoint an independent surveyor for a joint container light-leak test and silver-nitrate salinity test (to pinpoint seawater, rainwater, or condensation). We're pulling origin EIR & loading records now to fully support your claim."
+  },
+  {
+    "id": "fr-s4-29",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "货损定责、保函与海损理赔",
+    "title": "大船机舱大火船东宣布「共同海损（General Average）」，你未买海运险的完好柜子被船司扣留索要 15% 现金担保金！",
+    "difficulty": "EX硬核",
+    "background": "承运你客户 1×40HQ（货值 USD 100,000，柜子本身 100% 完好无损！）的一艘万箱大船在印度洋突发机舱大火，经拖轮全力扑救脱险后，船东正式宣布**共同海损（General Average, G.A.）**！海损理算师发来通知：所有获救货主必须按货值 **15%（USD 15,000）**缴纳现金担保金或提供保险公司共损担保函，否则依法留置扣押集装箱不准提货！客户暴跳如雷：“我的货完好无损一滴水没沾，凭什么让我交 USD 15,000？！”",
+    "promptQuote": "Client: 'My container wasn't even touched by the fire! Why is the shipping line holding my cargo hostage for a USD 15,000 General Average Deposit?!'",
+    "question": "作为懂顶级海商法的资深货代经理，如何精准向客户讲透「共同海损」底层铁律，并给出已买险 vs 未买险的唯一提货解套路径？",
+    "options": [
+      {
+        "id": "A",
+        "label": "赞同客户，发邮件痛斥船司敲诈勒索：“我们柜子没着火，一分钱也不交立刻放货！”。",
+        "subtext": "彻底法盲！共同海损是传承两千年的全球强制海商法制度（约克-安特卫普规则），不交共损担保船司有权合法留置扣押货物甚至拍卖抵债！"
+      },
+      {
+        "id": "B",
+        "label": "冷静专业科普「共同海损（G.A.）铁律」并火速启动提货担保解套：①向客户讲透规则——为挽救全船及全船数千个集装箱免于沉没，船东投入的巨额拖轮救助与灭火牺牲费用，依法由**船东及所有获救完好货主按获救价值比例共同分摊**（哪怕你柜子丝毫无损，正是因为救火才保住了你的 10 万美金货！）；②**若客户买了正规海运一切险/平安险/水渍险（哪怕是最基础的平安险 FPA 也 100% 保共同海损！）**：立刻把海损理算师的 **Average Bond（共损协议书）**交给货运险保险公司，由保险公司免费快速出具 **General Average Guarantee（保险人共损担保函）**——客户 **0 现金垫付**立刻提走完好货柜，最终共损分摊全由保险公司买单！③**若客户当初为了省 $50 保费没买海运险（裸奔！）**：别无他法，只能由货主签署 Average Bond 并按理算师要求将 USD 15,000 现金存入托管共损账户（G.A. Trust Account）才能放柜，待 1–3 年后理算结案多退少补！",
+        "subtext": "彻底讲透共损制度（所有险别含 FPA 均全额覆盖！）+ 裸奔客户为何必须花小钱买海运险的震撼一课！"
+      },
+      {
+        "id": "C",
+        "label": "让客户把货值故意低报成 USD 5,000 骗过海损理算师少交担保金。",
+        "subtext": "海损理算师强制核验正式商业发票（CI）、信用证及进口清关报关单，恶意低报构成欺诈重罚！"
+      },
+      {
+        "id": "D",
+        "label": "由货代公司先替客户签下无上限共损担保函担保这 10 万美金货。",
+        "subtext": "货代绝不能替未投保客户签无限额 G.A. Guarantee，否则 3 年后巨额分摊账单直接砸死货代自己！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "给所有“觉得海运很安全不想花 50 美金买海运险”的客户上最震撼的一课就是**「共同海损（General Average）」**！就算你的柜子摆在船尾毫发无损，只要船头着火、搁浅、苏伊士长赐轮堵船宣布了 G.A.，**没买保险就必须自己掏出货值 10%–25% 真金白银压给理算师才能提货，且一压就是 2–3 年！** 而花 50 美金买份最基础的海运险，保险公司一张担保函 **0 现金**秒放柜！",
+    "pitfall": "货代向客户报价时，**务必养成顺手推荐代买海运货运险（仅千分之零点几保费！）并留存“客户书面明确拒绝投保（Declined Cargo Insurance）”记录的习惯**——一旦遇到共同海损或全损，这份拒保确认就是货代免责金钟罩！",
+    "modelResponse": "Under maritime law (York-Antwerp Rules), when a vessel declares General Average (G.A.) after a fire or grounding, ALL saved cargo—even 100% undamaged containers—must proportionally share salvage costs before the carrier will release cargo. If you hold marine cargo insurance (even basic FPA/ICC-C covers G.A. 100%!), we'll pass the Average Bond to your insurer today to issue a free G.A. Guarantee so you pull your container with zero cash outlay. If uninsured, the cargo owner must remit the 15% G.A. cash deposit to the average adjuster's trust account to unlock release."
+  },
+  {
+    "id": "fr-s4-30",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "货损定责、保函与海损理赔",
+    "title": "未买海运险的 USD 120,000 高精密设备（10 木箱）落海全损，船司援引“单位赔偿责任限额”竟只赔 USD 9,000！",
+    "difficulty": "EX硬核",
+    "background": "客户发运 10 个木箱装精密半导体检测设备（总重 3,000 kg、货值高达 USD 120,000），为了省 USD 90 保险费坚持不买海运险，心想“万一掉海里船公司肯定照价赔我 12 万美金！”。结果真遇风暴集装箱落海全损，船司法务冷冷回复：按提单适用《海牙-维斯比规则》单位赔偿限额，最多只赔 **6,666.7 SDR（约 USD 9,000）**！",
+    "promptQuote": "Carrier Claims Dept: 'Under Hague-Visby Rules Package Limitation (666.67 SDR/package or 2 SDR/kg), our maximum legal liability for 10 wooden crates is 6,666.7 SDR (~USD 9,000)!'",
+    "question": "这正是国际海运界最残酷的合法“低额赔付陷阱”！资深货代经理必须掌握的「承运人责任限额算法 + 提单件数写法秘密」是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得船司在耍赖，打官司船司肯定要按发票金额 USD 120,000 全额赔付。",
+        "subtext": "彻底法盲！除蓄意故意或无单放货外，全球海商法（中国海商法 / 海牙-维斯比 / 美国 COGSA）均依法保护船司享有极低的**单位赔偿责任限制（Package Limitation）**！"
+      },
+      {
+        "id": "B",
+        "label": "深度掌握三大海商法铁律并用于事前风控与客户教育：①**精准算透承运人法定赔付上限**：依据中国《海商法》第 56 条及《海牙-维斯比规则》，船司赔付上限取 **`666.67 SDR / 件` 与 `2 SDR / 公斤` 两者较高者**（1 SDR ≈ USD 1.35；本案 10 件×666.67 = 6,666.7 SDR vs 3,000 kg×2 = 6,000 SDR，故法定最高仅赔约 **USD 9,000**！而美国 COGSA 甚至更狠，仅限 **USD 500 / 件**！）；②**提单件数栏的隐形赔付杠杆**：如果是 10 个托盘内含 500 箱小件，提单写 **`10 PALLETS (STC 500 CARTONS)`**（列明内含 500 箱）比只写 `10 PALLETS` 在触发单位限额时法定赔付上限相差 **50 倍**！③**终极铁律**：船司责任限额微乎其微且还享有“航海过失免责、火灾免责”，**高货值货物唯一真正的安全保障是花几百元买足额 110% 商业海运一切险（All Risks / ICC-A）**，绝不能指望靠船司照价赔！",
+        "subtext": "彻底吃透 666.67 SDR/件 & 2 SDR/kg & 美线 $500/件 限额 + 提单写明 STC 内件数 + 必买 110% 商业海运险！"
+      },
+      {
+        "id": "C",
+        "label": "只要在提单空白处随便手写一句“船司必须照价赔偿”，船司就自动全赔。",
+        "subtext": "只有在装船前向船司正式**声明货物价值（Ad Valorem B/L）并缴纳极高昂的从价附加运费（通常 3%–5% 货值，比买保险贵 50 倍！）**才能突破限额！"
+      },
+      {
+        "id": "D",
+        "label": "美国航线赔得比欧洲航线多，走美国就不怕限额了。",
+        "subtext": "恰恰相反！美国《海上货物运输法（US COGSA）》法定限额低至令人发指的 **USD 500 / 件（Package）**，10 件货掉海里美国法只赔 USD 5,000！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "用真实数字一秒说服所有吝啬客户买海运险：**「USD 120,000 买 110% 一切险只要 USD 80 保费；不买保险掉进海里，欧洲线按海牙-维斯比规则只赔你 $9,000，美国线按 COGSA 只赔你 $5,000，且如果船上是机舱失火，船司援引火灾免责甚至一分钱都可以合法不赔！」**",
+    "pitfall": "在提单件数栏（No. of Packages）填写整柜或打托货时，**切忌偷懒只写 `1x40'HQ` 或 `10 PALLETS` 而不注明内部纸箱数**——一旦打货损官司，船司就会把整个集装箱或整个托盘按“1 件（1 Package）”只赔你 USD 500！规范写法永远是 **`10 PALLETS (SAID TO CONTAIN 500 CARTONS)`**！",
+    "modelResponse": "Under international maritime law (Hague-Visby Rules: 666.67 SDR/package or 2 SDR/kg; US COGSA: just USD 500/package), ocean carriers enjoy strict statutory liability caps—so without marine cargo insurance, a USD 120,000 loss on 10 crates recovers under USD 9,000 (and USD 0 if a carrier fire/nautical-fault exemption applies). Going forward, we strongly recommend insuring high-value cargo under All Risks (ICC-A at 110% value) for pennies on the dollar, and always declaring inner carton counts on the B/L!"
+  },
+  {
+    "id": "fr-s4-31",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "货损定责、保函与海损理赔",
+    "title": "客户买了“海运一切险（All Risks / ICC-A）”，但精密机器到港生锈/易碎陶瓷全碎，保险公司却合法拒赔！",
+    "difficulty": "EX硬核",
+    "background": "客户出口一批玻璃陶瓷工艺品（普通薄单瓦纸箱、里面没塞任何泡沫隔板）及裸露未涂防锈油的碳钢齿轮，特意花了钱买了“海运一切险（All Risks）”。结果到港碎了 30%、齿轮全生锈，客户找保险公司索赔却收到一封冷冰冰的拒赔函！",
+    "promptQuote": "Insurer Denial Letter: 'Claim declined under ICC(A) Clause 4.3 (Insufficiency of Packing) & Clause 4.4 (Inherent Vice / Ordinary Rusting)!'",
+    "question": "彻底打破“买了 All Risks 一切险就什么都包赔”的行业头号迷思，资深经理必须讲透的三大一切险除外责任是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "告诉客户“一切险（All Risks）字面意思就是一切损失都必须赔，去告保险公司骗保！”。",
+        "subtext": "彻底误解！英语 `All Risks` 绝不等于“包赔一切损失”，ICC(A) 第 4 条明确列明多项绝对免赔除外责任！"
+      },
+      {
+        "id": "B",
+        "label": "精准向客户拆解**「一切险（All Risks / ICC-A）三大经典拒赔死穴」**：①**包装不当或不足（Insufficiency of Packing，Clause 4.3）**：单薄纸箱无泡沫缓冲装易碎玻璃，属于发货人自身包装无法承受正常海运颠簸，一切险绝对不赔！②**货物固有缺陷或自然特性（Inherent Vice，Clause 4.4）**：裸露碳钢件不涂防锈油、不做真空干燥防潮包装，海上高湿环境自然氧化生锈，一切险不赔！③**延误导致的损失（Delay，Clause 4.5）**：哪怕船期延误 30 天导致赶不上圣诞季大降价或鲜花枯萎，纯延误损失一切险也绝不赔！（另注：普通一切险同样**不含战争险 War Risks 与罢工险 Strikes Risks**，需单独加保！）",
+        "subtext": "一针见血拆穿“All Risks = 啥都赔”误区，牢记包装不足、固有缺陷、延误、战争罢工四大免赔雷区！"
+      },
+      {
+        "id": "C",
+        "label": "只要把投保金额提高到货值的 150%，保险公司就不查包装不足直接赔钱。",
+        "subtext": "超额投保（通常商业惯例仅限 110%）依然逃不过 Clause 4.3 包装不足拒赔条款！"
+      },
+      {
+        "id": "D",
+        "label": "只要改买平安险（FPA / ICC-C）就能赔付包装不足造成的破损和生锈。",
+        "subtext": "平安险（FPA/ICC-C）承保范围远小于一切险，更不可能赔普通破损和生锈！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "海运保险三大基本险种极简记忆：**平安险（FPA/ICC-C）**只保大灾难全损+共同海损+触礁碰撞等意外事故部分损失；**水渍险（WPA/ICC-B）**= 平安险 + 恶劣气候/海水进舱造成的部分损失；**一切险（All Risks/ICC-A）**= 水渍险 + 11 种一般外来原因（偷窃、雨淋、受潮受热、串味、碰损破碎等）——但**任何险种都不赔「包装不当、货物本质固有缺陷、船期延误及未加保的战争罢工险」！**",
+    "pitfall": "出口精密钢材、五金机械、家具、易碎品时，**保单起运前务必保证出口级合规包装（涂防锈油/VCI 气相防锈袋/五层加硬纸箱+珍珠棉/防潮干燥剂）并拍照留底**——否则出险后公估人一眼拍到“裸装无防锈无缓冲”，买再贵的保险照样拒赔！",
+    "modelResponse": "Despite its name, 'All Risks' (ICC-A) does NOT cover losses caused by insufficient export packing (Clause 4.3), inherent vice/unprotected metal rusting (Clause 4.4), or pure transit delay (Clause 4.5)—and war/strikes risks must be added separately. To ensure bulletproof insurance recovery on future shipments, always pair ICC-A (+War/Strikes) with export-grade shock protection, VCI anti-rust wrapping, desiccants, and pre-stuffing packing photos!"
+  },
+  {
+    "id": "fr-s4-32",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "货损定责、保函与海损理赔",
+    "title": "「集装箱雨（Container Rain / 汗湿冷凝水）」毁掉整柜高档木家具/纸箱货，为什么船司和保险公司常常双双拒赔？",
+    "difficulty": "EX硬核",
+    "background": "你客户的 40HQ 实木家具+纸箱货从华南湿热港口（32°C / 湿度 85%）经远洋航线运到冬季寒冷的欧洲（0°C），拆箱时箱顶挂满水珠如刚下过雨，整柜木家具长满白绿霉菌！公估检验显示：**集装箱完全无破洞不漏水、水渍为纯淡水（非海水）**——经典「集装箱雨（Container Rain）」惨案！",
+    "promptQuote": "Surveyor Finding: 'Container watertight (passed light test); water tested 0% salt (freshwater condensation). Cargo moisture content was 19% at stuffing!'",
+    "question": "彻底吃透“集装箱雨（Container Rain）”成因后，资深货代 OP 帮家具/鞋服/粮食/电子客户从源头根治湿损霉变的专业防潮四件套是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "让船司赔钱，因为箱顶滴下水珠肯定是船司没有给普柜装空调。",
+        "subtext": "干货普柜本就不带除湿空调！箱体完好不漏水时的冷凝水汗湿属于自然温差物理现象，船司几乎 100% 合法免责！"
+      },
+      {
+        "id": "B",
+        "label": "用「物理成因 + 四大专业防潮工程方案」帮客户彻底根治集装箱雨：①**源头控湿（最致命根源！）**：严查工厂纸箱、实木产品及**木托盘含水率（必须 <14%）**——很多湿损其实是工厂刚淋过雨的新木托盘自带几十公斤水蒸气装进密闭箱里造成的！②**空箱验干**：提空柜检查木底板绝对干燥无水渍；③**专业级氯化钙集装箱干燥棒（Calcium Chloride Desiccant Poles）**：严禁放几小包没用的硅胶袋糊弄！40'HQ 远洋跨越温差带必须按航程悬挂 **8–12 条专业高吸湿集装箱防潮干燥棒**（吸湿率达自重 200%–300%）并在顶部铺防凝露吸湿毡；④**保险防线**：投保海运一切险（含受潮受热险）同时确保包装与防潮措施达标不触碰“包装不足”免赔条款！",
+        "subtext": "控托盘与纸箱含水率（<14%）+ 挂足量氯化钙防潮棒 + 验干底板，彻底消灭跨半球集装箱雨霉变！"
+      },
+      {
+        "id": "C",
+        "label": "用透明胶带把集装箱箱壁顶角自带的几个透气小孔全部死死封死。",
+        "subtext": "集装箱通气孔就是用来微调气压防极端凝露的，封死透气孔只会让箱内水汽更加闷死加速发霉！"
+      },
+      {
+        "id": "D",
+        "label": "把整柜木家具改走 -18°C 冷冻柜运去欧洲。",
+        "subtext": "冷冻柜成本翻倍且零下 18 度直接把实木家具冻开裂变形！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "为什么叫**「集装箱雨（Container Rain）」**？华南/东南亚装柜时热空气+湿木托盘+潮纸箱携带大量水汽进入密闭铁箱，大船驶入昼夜温差大或寒冷的欧洲/北美海域时，箱顶铁皮瞬间骤冷，箱内水汽全部凝结成大颗水珠劈头盖脸往下滴！因为**箱体没破洞且不是海水**，船司 100% 免责，唯有**严控木托盘/纸箱含水率 + 挂 8–12 条专业氯化钙集装箱干燥棒**才能从源头彻底解决！",
+    "pitfall": "很多工厂花了钱买干燥剂，却只丢了十几小包 50 克普通硅胶干燥剂在 40HQ 里——杯水车薪！40'HQ 远洋防集装箱雨必须用**悬挂式氯化钙集装箱专用干燥棒（每条 1–2 kg，共挂 8–12 条，仅花 200 多元就能保住十万美金家具不发霉！）**。",
+    "modelResponse": "The survey confirmed classic 'Container Rain' (freshwater condensation inside a watertight box caused by tropical-to-winter temperature swings and 19% moisture in cargo/pallets)—which carriers are legally exempt from. To eliminate mold risk on future shipments, we recommend our 3-step moisture defense: (1) verify wood pallets & cartons stay below 14% moisture before stuffing, (2) reject any damp-floor empty container at pick-up, and (3) hang 10 heavy-duty calcium-chloride container desiccant poles inside each 40'HQ (under USD 40 total)!"
+  },
+  {
+    "id": "fr-s4-33",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "货损定责、保函与海损理赔",
+    "title": "海运保函（LOI）法律雷区大排查：哪些保函在法庭上有效，哪些保函签了也是废纸一张甚至自毁保险？",
+    "difficulty": "EX硬核",
+    "background": "公司新人汇总了本周客户要求签的 4 份不同保函（LOI）来找你审批：①客户申请**电放提单保函（Telex Release LOI）**；②收货人申请**无正本提单放货银行加签保函**；③发货人申请**隐瞒外箱破损换取清洁提单的保函（Clean B/L LOI）**；④发货人申请**提前 3 天倒签提单保函（Back-dated B/L LOI）**。",
+    "promptQuote": "Junior OP: 'All 4 clients stamped official Letters of Indemnity promising 100% liability—so we can safely approve all 4, right?'",
+    "question": "作为货代风控负责人，你必须一眼划出“合法有效商业保函”与“违法无效欺诈保函”的生死红线是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "只要盖了客户真实公司公章，这 4 份保函在法院都 100% 合法有效，全部批准！",
+        "subtext": "极端致命法盲！③和④属于以欺诈善意第三方（银行/买家）为目的的恶意欺诈保函，全球海事法院一律判定自始绝对无效！"
+      },
+      {
+        "id": "B",
+        "label": "清晰划出国际海商法**「保函有效 vs 绝对无效」生死分界线**：①**①电放保函（由提单合法发货人出具且收回正本）**：合法有效，可规范审批；②**②无单放货保函（仅极特殊大宗货船先到单后到时由一线大银行加签担保）**：在托运人/收货人之间虽具商业追偿效力，但**货代/承运人一旦无单放货即自动丧失保赔协会（P&I Club）与 FFL 责任险保障**，必须极其审慎且严禁仅凭普通小公司空白保函放货！③**③换清洁提单欺诈保函（掩盖实际货损骗银行结汇）& ④倒签/预借提单保函**：均属**串通欺诈第三方的非法保函**，不仅在法庭上 **100% 无效（货代赔完买家后根本无法凭保函向发货人追偿！）**，更会直接导致货代丧失一切责任限额与保险赔付，**一律 100% 红牌枪毙！**",
+        "subtext": "精准区分善意商业电放保函 vs 恶意欺诈无效保函（倒签/换清洁单），同时点破无单放货保函令 P&I/FFL 保险自动失效的顶级风控认知！"
+      },
+      {
+        "id": "C",
+        "label": "只有倒签保函无效，隐瞒纸箱破损换清洁提单的保函是完全合法有效的。",
+        "subtext": "错！明知货物破损却收保函签发清洁提单欺骗信用证银行和买方（如经典英国 Brown Jenkinson 判例），同样构成欺诈导致保函彻底无效！"
+      },
+      {
+        "id": "D",
+        "label": "所有保函（连电放保函在内）在法律上全都是无效的，以后一律禁止做电放。",
+        "subtext": "过于极端！由合法发货人出具并收回全套正本的电放保函（Telex Release LOI）是全球航运最成熟合法的常规操作！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "海事法经典判例（英国 *Brown Jenkinson v. Percy Dalton* 及中国最高法海事判例）确立的铁律：**「凡以欺骗善意第三方（买方或开证行）为目的出具的保函——包括倒签提单保函、预借提单保函、明知严重货损仍换取清洁提单的保函——均因恶意欺诈而自始无效！」** 货代一旦签了这种单子，不仅要向买家全额赔付，事后拿保函去告发货人法院还会驳回你的追偿！",
+    "pitfall": "还有一个顶级暗坑：哪怕是常规商业无单放货保函（买方要求凭保函先提货），**一旦发生无单放货，承运人的 P&I 保赔协会和货代的 FFL 责任险通常全部自动免责不赔！** 绝不能拿公司命运去赌一张无银行担保的普通企业保函！",
+    "modelResponse": "Compliance Gate Decision: (1) Approved — Shipper's Telex Release LOI (valid once full originals are surrendered & fees cleared). (2) Strict Hold — Non-bank LOI for delivery without B/L voids our FFL/P&I insurance cover and cannot be accepted. (3) & (4) STRICTLY REJECTED — LOIs for back-dating B/Ls or issuing Clean B/Ls over known damaged cargo constitute third-party fraud, are legally unenforceable in maritime courts, and strip all insurance & liability-limit protection!"
+  },
+  {
+    "id": "fr-s4-34",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "货损定责、保函与海损理赔",
+    "title": "货代终极法律身份定位：「契约承运人（签自家 HBL）」vs「纯粹货运代理人（代订 MBL）」的赔偿天壤之别与 FFL 保命险",
+    "difficulty": "EX硬核",
+    "background": "你司既帮客户代订船司直单（MBL），又大量签发自家公司抬头的无船承运人提单（HBL）。老板正考虑要不要省掉每年 USD 4,500 的 **FFL（Freight Forwarder Liability，货代责任险）**保费，认为“反正出了事找船公司赔，我们只是中间代理！”",
+    "promptQuote": "Boss: 'Why spend USD 4,500/year on FFL liability insurance? We're just a freight forwarder—if cargo gets damaged or misdelivered, the shipping line pays!'",
+    "question": "作为懂海商法与企业风控的资深货代经理，如何用一针见血的法律责任拆解立刻打消老板停买 FFL 险的致命念头？",
+    "options": [
+      {
+        "id": "A",
+        "label": "赞同老板省掉 USD 4,500 保费，认为中国法律规定货代不管出不出 HBL 都只当中间人零赔付责任。",
+        "subtext": "灭顶认知盲区！只要签发自家抬头的 HBL，法律上你就是「契约承运人（Contractual Carrier）」，出事直接承担承运人全套赔偿责任！"
+      },
+      {
+        "id": "B",
+        "label": "用「双身份法律界定 + 三大自爆场景」给老板算清保命账：①**身份截然不同**：仅代订船司直单 MBL、按实报实销收代理费时，属于**货运代理人（Agent）**，原则上仅对自身操作过错（如报关填错、忘报 AMS 罚 $5,000、核单出错致改单/错港）承担过错赔偿；**但只要签发自家 NVOCC 抬头的 HBL（或赚取海运费差价以承运人身份揽货），在海事法院眼中你就是「契约承运人（Contractual Carrier）」**，对全程货损、延误、海外代理误放货直接承担第一顺位赔偿责任！②**船司绝不替你兜底的三大巨亏场景**：OP 手滑把 SWB 错发成放货、忘发 ISF/AMS 吃 $5,000 罚单、海外代理擅自无单放货 USD 100,000、提单填错港口致返运 $15,000——船司一分不赔！③花 USD 4,500/年配置含 **E&O（错误与疏忽）+ 承运人责任 + 代理过错扩展**的 **FFL 货代责任险**，相当于用一单拼箱利润买下几百万美金的企业防破产终极防弹衣！",
+        "subtext": "讲透「代理人 vs 契约承运人（HBL）」法理天堑 + OP 错误与代理误放船司绝不赔，守住 FFL 责任险公司命根！"
+      },
+      {
+        "id": "C",
+        "label": "只要在自家 HBL 底部加印一行“本公司仅为代理人不承担承运人责任”，就能免除一切承运人责任。",
+        "subtext": "最高法海事审判实务明确：以承运人身份在 HBL 承运人签章处盖章签发提单，即便印了免责小字依然依法认定为契约承运人！"
+      },
+      {
+        "id": "D",
+        "label": "让客户买的货运险（Cargo Insurance）直接保货代的操作失误就行。",
+        "subtext": "错！客户买的货运险保的是货物本身，理赔完后保险公司反而会行使**代位求偿权（Subrogation）**反手过来起诉失职的货代赔钱！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "每个准备进阶货代经理/合伙人的必修法务巅峰课：**①签自家 HBL = 法律上的契约承运人（NVOCC），承担全程运输赔偿责任；②哪怕只做纯代理（出 MBL），一旦自家 OP 犯错（错发 SWB、错港、漏报 AMS、错交正本提单），客户和保险公司代位追偿照样告到你倾家荡产！** 一年几千美金的 **FFL（含 E&O 错误疏忽险）**，就是所有正规百强货代的生死底牌！",
+    "pitfall": "买 FFL 货代责任险时务必仔细审读保单扩展条款（Endorsements）：确认涵盖**①E&O（Errors & Omissions，操作与单证失误）②无单放货/代理过错有限扩展 ③海关罚款（Fines & Duties）扩展 ④免赔额（Deductible）合理可控**！",
+    "modelResponse": "Management Risk Memo: Canceling FFL insurance exposes our entire company to existential risk! Whenever we issue our own NVOCC HBL, maritime courts hold us strictly liable as a Contractual Carrier—not a mere agent. Even on direct MBL shipments, carriers NEVER cover our internal E&O mistakes (wrong port, missed AMS/ISF fines, accidental SWB release, or overseas agent misdelivery), and cargo insurers will subrogate directly against us. Spending USD 4,500/year on comprehensive FFL + E&O coverage is our cheapest bankruptcy shield."
+  },
+  {
+    "id": "fr-s4-35",
+    "module": "en-freight",
+    "stage": 4,
+    "depth": "mastery",
+    "kind": "scenario",
+    "category": "货损定责、保函与海损理赔",
+    "title": "国际空运高货值芯片丢件索赔：《蒙特利尔公约》每公斤仅赔 22 SDR（约 USD 30/kg）与 14/21 天严苛异议死线！",
+    "difficulty": "EX硬核",
+    "background": "一位半导体客户走国际空运发运 1 箱高端芯片（毛重仅 **15 kg**，但实际货值高达 **USD 95,000**！），因贪省钱未买航空货运险。结果货物在中转机场离奇破损丢失，客户拖了 18 天才想起来向航空公司发书面破损索赔，并要求航司全额赔偿 USD 95,000！",
+    "promptQuote": "Airline Claims Rejection: 'Notice exceeded the 14-day Montreal Convention damage deadline—and even if timely, statutory liability is capped strictly at 22 SDR/kg (~USD 450 total for 15 kg)!'",
+    "question": "透过这起令人痛心的 9.5 万美金空运裸奔惨案，资深空运经理必须刻进 DNA 的《蒙特利尔公约》三大铁律是？",
+    "options": [
+      {
+        "id": "A",
+        "label": "觉得空运费那么贵，丢了 9.5 万美金芯片航空公司理所当然要按发票全额赔偿 USD 95,000。",
+        "subtext": "彻底错判！国际空运受全球《蒙特利尔公约（Montreal Convention）》严格刚性限额保护，航空公司绝不会按芯片实际价值赔偿！"
+      },
+      {
+        "id": "B",
+        "label": "精准掌握国际空运理赔三大铁血红线并用于事前锁险与事后抢救：①**硬性低额赔偿上限（且不可突破！）**：依据现行《蒙特利尔公约》（经 ICAO 定期通胀调升，最新标准约 **22–26 SDR/kg ≈ USD 30–35/kg**），15 公斤芯片哪怕航司全责弄丢，法定最高总赔偿仅区区 **USD 450–525**（连 9.5 万美金的零头都不到，且不同于海运，《蒙特利尔公约》的空运责任限额几乎是**不可打破的绝对铁顶**！）；②**极其残酷的书面异议时限（超一天彻底丧失诉权！）**：**货损/部分短少必须在签收后 14 个自然日内**书面通知承运人，**航班延误索赔必须在货物交付处置权起 21 个自然日内**书面提出（超过第 14 天提出破损索赔，航司依法直接一票否决零赔付！）；③**终极保命规范**：凡单价高于 USD 30/kg 的轻小高值空运货（芯片、手机、光学镜头、珠宝、精密仪器），接单前**必须强力书面推荐投保 110% 商业航空货运一切险（Air All Risks）**，签收拆箱发现异常务必当场在机场货站签收单（POD）批注破损并 **24 小时内发书面索赔函**！",
+        "subtext": "吃透《蒙特利尔公约》约 22–26 SDR/kg 绝对铁顶 + 货损 14 天/延误 21 天死线 + 高值轻货必投航空一切险！"
+      },
+      {
+        "id": "C",
+        "label": "空运货损的书面异议期跟海运一样只有 3 天，超过 3 天就彻底不能索赔了。",
+        "subtext": "混淆海运与空运公约！海运非明显货损是 3 天，国际空运《蒙特利尔公约》明确规定**货损 14 天、延误 21 天**！"
+      },
+      {
+        "id": "D",
+        "label": "只要在空运单上写一句“高价易碎芯片请小心轻放”，就能打破蒙特利尔公约每公斤限额。",
+        "subtext": "写小心轻放毫无突破限额效力，除非办理高昂的“声明价值（Declared Value for Carriage）”并缴纳额外高额声明价值附加费（远比买商业航空险贵）！"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "海空运高阶理赔对比一张表封神：**海运（海牙-维斯比/中国海商法）**= 666.67 SDR/件或 2 SDR/kg、非明显货损异议期 **3 天**、诉讼时效 **1 年**；**国际空运（蒙特利尔公约）**= 约 **22–26 SDR/kg**（最新 ICAO 调升至 26 SDR/kg，仍仅约 $35/kg 且几乎绝对不可突破！）、货损异议期 **14 天** / 延误 **21 天**、诉讼时效 **2 年**！记住：**高货值轻小件空运裸奔不买商业险 = 拿十万美金赌 $500 赔付！**",
+    "pitfall": "在机场货站提货签收时，如果发现外箱有明显压瘪、撕裂或湿痕，**必须当场在货站交接单（POD）上用英文写明 `Received with crushed carton / wet stain / subject to inspection` 并让货站人员签字留证**——签了空白干净 POD 提回家再报破损，航司和保险极易拒赔！",
+    "modelResponse": "Important Air Freight Liability Notice: Under the Montreal Convention, airline cargo liability is strictly capped by weight (~22–26 SDR/kg, roughly USD 30–35/kg)—meaning a 15 kg shipment of USD 95,000 semiconductors legally recovers only ~USD 450–525 from the airline, AND formal written damage notice MUST be filed within 14 calendar days of receipt (21 days for delay) or claim rights expire completely! For all high-value, low-weight air cargo, we strongly urge adding 110% All Risks Air Cargo Insurance prior to flight departure."
+  }
+]

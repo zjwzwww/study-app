@@ -1,0 +1,558 @@
+[
+  {
+    "id": "tr-s2-workflow",
+    "module": "en-trade",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "workflow",
+    "title": "外贸 B2B 成单全流程 10 步标准 SOP",
+    "badge": "成单全流程SOP(10)",
+    "summary": "从客户背调、询盘分级、精准核算报价到寄样封样、收定排产、验货催尾款与返单激活的完整一线作业闭环。",
+    "pitfall": "外贸跟单最常赔钱的三处断档：①不做背调给套价中介发出最低底价；②没等财务确认定金实收+未签批 PPS 产前样就急着排产；③出货前没留存客户书面确认的 Draft 单证，导致目的港改单卡关产生天价滞港费！",
+    "steps": [
+      {
+        "stepNo": 1,
+        "title": "客户背调与资质核验（Lead Research）",
+        "subtitle": "Website · LinkedIn · Customs Data",
+        "keyAction": "收到询盘 10 分钟内查官网、域名邮箱、社媒/亚马逊店铺及海关进口记录，判断对方是品牌商、进口商、商超还是纯比价中介。",
+        "keyTerm": "ICP Qualification",
+        "tip": "连公司域名都没有的免费邮箱询盘，先用 2 个专业参数问题摸底，绝不直接亮底价。"
+      },
+      {
+        "stepNo": 2,
+        "title": "询盘 ABC 分级与 2 小时极速首回（RFQ Triage）",
+        "subtitle": "Priority Scoring & Fast Response",
+        "keyAction": "A 类（规格量级明确+真实企业）2 小时内给定制阶梯报价；B 类（缺参数）发简短引导问题表；C 类（广撒网）发目录+MOQ 筛选。",
+        "keyTerm": "RFQ Grading",
+        "tip": "欧美买家通常只深入回复最先给出专业解答的前 3 家供应商，响应速度就是成交率。"
+      },
+      {
+        "stepNo": 3,
+        "title": "精准成本核算与三档阶梯报价（Costing & Offer）",
+        "subtitle": "VAT Rebate · Local Charges · FX Buffer",
+        "keyAction": "按含税价扣除退税净额、摊入起运港杂费与保守汇损，报出含 Incoterms 2020 + 三档 MOQ + Lead Time + Validity 的结构化报价单。",
+        "keyTerm": "Tiered Quotation",
+        "tip": "报价同步附上 1–2 个加分项（如 Form E 零关税或预认证模块），避免陷入纯低价内卷。"
+      },
+      {
+        "stepNo": 4,
+        "title": "寄样博弈与物流签收追踪（Sampling & Tracking）",
+        "subtitle": "Sample Fee · Courier Account · Follow-up",
+        "keyAction": "收取合理样品费（首单全额抵扣）并引导用客户 DHL/FedEx 到付账号；发样后附单号、实拍及测试视频，签收后 48 小时内精准回访。",
+        "keyTerm": "Freight Collect",
+        "tip": "样品寄出绝不是结束！在快递签收次日发一句简短测试要点提醒，转化率翻倍。"
+      },
+      {
+        "stepNo": 5,
+        "title": "产前样封样与规格终审（PPS & Artwork Sign-off）",
+        "subtitle": "Golden Sample · Spec Sheet · Pantone",
+        "keyAction": "核死电压插头、材质克重、Pantone 色号、原产地标与彩盒刀模稿，留存双方签字 Golden Sample 并要求邮件书面回复 Approved。",
+        "keyTerm": "Golden Sample",
+        "tip": "未经书面确认最终包装稿和 PPS 严禁开大货，否则出错全算工厂返工。"
+      },
+      {
+        "stepNo": 6,
+        "title": "签发形式发票与催收定金（PI & Deposit）",
+        "subtitle": "PI / SC · OUR Charges · MT103",
+        "keyAction": "签发带防黑客改账号声明及 OUR 手续费条款的 PI/SC，拿到 MT103 后等财务确认公账实收到账，再发正式排产确认函。",
+        "keyTerm": "MT103 Verification",
+        "tip": "定金没入公账前，绝不因一张网银转账截图就提前买定制原料。"
+      },
+      {
+        "stepNo": 7,
+        "title": "锁定 BOM 与 30% 产中巡检（DUPRO）",
+        "subtitle": "Production Tracking & Mid-check",
+        "keyAction": "大货上线产出前 50 件及完工 30% 时，主动拍车间产线、Logo 丝印与功能抽测实拍视频发客户确认，及时纠偏防全批返工。",
+        "keyTerm": "DUPRO Update",
+        "tip": "每周五给客户发一句进度简报，客户全程安心，根本不会天天焦躁催你。"
+      },
+      {
+        "stepNo": 8,
+        "title": "装前验货（AQL）与订舱报关（PSI & Booking）",
+        "subtitle": "SGS/BV FRI · Space · Export Customs",
+        "keyAction": "完工 100% 且装箱 ≥80% 后配合 AQL 2.5/4.0 终检；提前 10–14 天订舱核对三截时间与装柜率（28/58/68 CBM），同步拍监装封柜照。",
+        "keyTerm": "PSI & CLS",
+        "tip": "装柜前务必把外箱正侧唛头、条码扫描可读性与原产地标全部复查一遍。"
+      },
+      {
+        "stepNo": 9,
+        "title": "核单出提单、催尾款与合规放单（Balance & Release）",
+        "subtitle": "Draft Docs · 70% Balance · Telex/Original",
+        "keyAction": "发 Draft CI/PL/BL/CO 给客户书面确认后出正本；发 B/L Copy 催收 70% 尾款，确认尾款实收后再寄全套正本或批电放（Telex Release）。",
+        "keyTerm": "Copy of B/L",
+        "tip": "空运/快递无物权凭证，尾款必须在交付货代发货前 100% 结清！"
+      },
+      {
+        "stepNo": 10,
+        "title": "到港回访与周期返单激活（After-sales & Reorder）",
+        "subtitle": "Quality Feedback · Stock Cycle Trigger",
+        "keyAction": "货物入仓 2 周后主动询问开箱与终端动销反馈；结合客户销售周期 + 60 天产运时效，提前 45 天提醒锁价补货规避旺季爆舱。",
+        "keyTerm": "Reorder Cadence",
+        "tip": "开发一个新客的成本是维护老客的 5 倍，做好返单提醒才是高薪外贸核心。"
+      }
+    ]
+  },
+  {
+    "id": "tr-s2-cold",
+    "module": "en-trade",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "script",
+    "title": "高回复率开发信钩子 & 展会后黄金跟进模板（10 条）",
+    "badge": "开发信与展会跟进(10)",
+    "summary": "彻底告别 “I hope this email finds you well / We are a leading manufacturer” 垃圾箱模板！10 套真实外贸老手都在用的短平快去 AI 味邮件。",
+    "pitfall": "开发信秒进垃圾箱（Spam）的 4 大雷区：①第一封陌生开发信就塞 5MB 大 PDF 目录和 8 张大图（直接触发反垃圾拦截！）；②标题全大写或含 `FREE / CHEAP / BEST PRICE / !!!` 垃圾触发词；③开头废话 10 行吹自家工厂成立于 2005 年，买家 3 秒直接删除；④超过 120 英文单词没人会在手机端看完！",
+    "scripts": [
+      {
+        "id": "tr-tpl-01",
+        "situation": "1. 开发信：精准竞品/店铺调研痛点切入（高回复首选）",
+        "expression": "Subject: Quick question on your [Product Line] — 304 steel option\n\nHi [Name],\n\nNoticed your [Product Name] line on [Website/Amazon]—really clean industrial design. Several US brands we supply recently switched to our 1.2mm 304 steel version to cut transit dents and boost margins by ~8%.\n\nHappy to share a 1-page spec & FOB pricing sheet if you're evaluating backup suppliers for Q3. Worth a quick look?\n\nBest,\n[Your Name]",
+        "translation": "标题：关于贵司 [产品线] 的简短沟通 — 304 不锈钢升级方案\n你好 [名]，看到贵司网站上的 [产品] 设计很干练。我们服务的几家美国品牌近期换用我司 1.2mm 304 钢款，既减少了运输凹损又提升约 8% 毛利。如果贵司 Q3 正在评估备选供应商，方便发份 1 页规格报价给您参考吗？",
+        "usageTip": "全篇不到 75 词！不提公司成立年份，直接给「看过你家产品 + 同行收益 + 低门槛提问」三连击。"
+      },
+      {
+        "id": "tr-tpl-02",
+        "situation": "2. 开发信：海关数据/同市场认证背书直击",
+        "expression": "Subject: CE/RoHS [Product] for EU retail — OEM factory in Ningbo\n\nHi [Name],\n\nSaw that [Company] distributes [Category] across Germany. We manufacture [Product] in Ningbo with full TÜV CE/RoHS reports, BSCI Grade C audit, and ready EU-plug tooling—currently supplying two mid-size German importers.\n\nCould I send our latest 2026 catalog and tiered FOB prices for comparison?\n\nRegards,\n[Your Name]",
+        "translation": "标题：面向欧盟零售的 CE/RoHS [产品] — 宁波 OEM 工厂\n你好 [名]，了解到贵司在德国分销 [品类]。我司宁波工厂专做 [产品]，具备完整 TÜV CE/RoHS 报告、BSCI C 级验厂与现成欧规模具，目前稳定供货两家德国中型进口商。方便发一份 2026 目录和阶梯 FOB 价供您比价吗？",
+        "usageTip": "欧洲买家极看重「认证齐全 + 同区域背书」，绝不泄露具体客户全名，写 “two German importers” 最专业。"
+      },
+      {
+        "id": "tr-tpl-03",
+        "situation": "3. 开发信：超短 3 句电梯直达型（专攻极忙采购总监）",
+        "expression": "Subject: Backup factory for [Specific SKU/Material]?\n\nHi [Name],\n\nAre you open to benchmarking a direct OEM factory for [Product] ahead of next season?\nWe hold UL-listed adapters in stock, MOQ 500 pcs, and 25-day lead time FOB Shenzhen.\n\nIf it's relevant, reply 'yes' and I'll send a clean 1-page quote.\n\nThanks,\n[Your Name]",
+        "translation": "标题：[具体款] 需要备选直供工厂吗？\n你好 [名]，下个采购季前方便评估一家 [产品] 直供 OEM 工厂做备选比价吗？我司常备 UL 认证适配器，MOQ 500 件，深圳 FOB 交期 25 天。如有兴趣回复 “yes”，我立刻发 1 页精简报价。",
+        "usageTip": "高管只在手机上扫 5 秒邮件，低摩擦指令 “reply 'yes'” 回复率极高！"
+      },
+      {
+        "id": "tr-tpl-04",
+        "situation": "4. 开发信：帮东盟/日韩买家省关税钩子（Form E / RCEP）",
+        "expression": "Subject: 0% duty [Product] to [Country] via FORM E / RCEP\n\nHi [Name],\n\nWe supply [Product] directly from our Shenzhen factory and issue FORM E / RCEP certificates so importers in [Country] clear at 0% duty.\n\nIf you're planning restocks this quarter, I can share our top 5 best-sellers with landed cost estimates. Interested?\n\nBest,\n[Your Name]",
+        "translation": "标题：凭 FORM E / RCEP 享 0% 关税出口 [国家] 的 [产品]\n你好 [名]，我司深圳直供 [产品] 并可签发 FORM E / RCEP 产地证，助 [国家] 进口商享 0% 关税清关。若本季度有补货计划，我可以发前 5 款热销品及到岸成本测算供参考，有兴趣吗？",
+        "usageTip": "真金白银的关税减免（0% duty）放进标题，打开率立刻飙升！"
+      },
+      {
+        "id": "tr-tpl-05",
+        "situation": "5. 开发信：首封未回 5 天后极简二次跟进（Bump Email）",
+        "expression": "Subject: Re: Quick question on your [Product Line]\n\nHi [Name],\n\nJust bumping this up in case it got buried this week. Should I reach out to someone else on your sourcing team for [Category]?\n\nBest,\n[Your Name]",
+        "translation": "标题：回复：关于贵司 [产品线] 的简短沟通\n你好 [名]，怕这周邮件太多被淹没，轻轻顶一下。请问 [品类] 采购是否应该联系贵司团队里的其他同事？",
+        "usageTip": "直接用原线程 `Re:` 回复，问“是否该联系采购团队其他人”极易触发对方直接帮你转发给真正采购负责人！"
+      },
+      {
+        "id": "tr-tpl-06",
+        "situation": "6. 展会跟进：展后 24 小时黄金带合照跟进（A 类意向客）",
+        "expression": "Subject: Great meeting you at Canton Fair Booth [No.] — [Product] quote\n\nHi [Name],\n\nGreat talking with you yesterday at our booth (attached our quick photo for memory!).\n\nAs discussed, here is the FOB Ningbo price sheet for the [Model A & Model B] you liked, including the 500-pc trial MOQ. Let me know which color you'd like to sample first—we can ship within 3 days.\n\nSafe travels back to [City]!\n[Your Name]",
+        "translation": "标题：很高兴在广交会 [展位号] 见到您 — [产品] 报价\n你好 [名]，昨天在展位聊得很开心（附合影方便回忆！）。按沟通所附为贵司看中的 A/B 两款宁波 FOB 报价单，含 500 件试单起订量。告诉我您想先测哪个颜色，3 天内即可寄样。祝返程 [城市] 一路平安！",
+        "usageTip": "展后 24–48 小时内发！附上展位合影（压缩到 <500KB），客户看 50 家摊位后一眼就能想起你是谁！"
+      },
+      {
+        "id": "tr-tpl-07",
+        "situation": "7. 展会跟进：展位匆忙换名片、未深聊的 B 类客唤醒",
+        "expression": "Subject: Following up from [Show Name] — [Your Company] ([Product])\n\nHi [Name],\n\nWe briefly exchanged cards at [Show Name] Booth [No.] last week. Knowing your schedule was packed, I put together a quick 2-page PDF highlighting our 3 newest [Products] that drew the most interest at the show.\n\nIf any model fits your 2026 lineup, just reply with the item code and I'll send pricing right over.\n\nBest,\n[Your Name]",
+        "translation": "标题：[展会名] 后跟进 — [我司名]（[产品]）\n你好 [名]，上周我们在 [展会名] 简短交换了名片。知道您行程很满，特意整理了 2 页精简 PDF，列出展会上最受欢迎的 3 款新品。若有契合贵司 2026 产品线的，回复型号代码我马上发价。",
+        "usageTip": "别把 80 页全目录一股脑全发过去，精选 3 款主推爆品做成 2 页轻 PDF，阅读门槛最低。"
+      },
+      {
+        "id": "tr-tpl-08",
+        "situation": "8. 展会跟进：兑现展位承诺发送定制方案与开模估算",
+        "expression": "Subject: Custom [Spec] proposal as promised at [Show Name]\n\nHi [Name],\n\nBack at the factory and checked with our engineer on the [custom feature] you asked about at the show. Good news—we can modify our existing mold with only a USD 800 tooling adjustment instead of opening a full new mold.\n\nAttached is the rough 3D drawing and updated unit cost. Shall we arrange a 15-min call next Tuesday to finalize specs?\n\nBest,\n[Your Name]",
+        "translation": "标题：兑现 [展会名] 承诺 — 定制 [规格] 方案\n你好 [名]，回到工厂后已和工程师核实了您在展会上问的 [定制功能]。好消息——只需在现有模具上花 800 美元改模，不用开全新私模！附件为 3D 草图及更新单价，下周二方便约个 15 分钟电话敲定细节吗？",
+        "usageTip": "帮客户省掉大额开模费的工程反馈，是展后瞬间反超竞争对手的王炸！"
+      },
+      {
+        "id": "tr-tpl-09",
+        "situation": "9. 展会跟进：展会见过面的老客叙旧 + 推新品补货",
+        "expression": "Subject: Awesome catching up at [Show Name] + new Q4 models\n\nHi [Name],\n\nSo good seeing you in person again! Thanks for the candid feedback on our current packaging—our design team is already updating the inner tray for your next batch.\n\nAlso attached the spec sheet for the [New Model] you checked out at the booth. Want us to toss 2 free samples into your upcoming container?\n\nCheers,\n[Your Name]",
+        "translation": "标题：很高兴在 [展会名] 重聚 + Q4 新款资料\n你好 [名]，再次线下见面太开心了！感谢您对现有包装的坦诚建议，设计团队已在为您下批货优化内托。另附您在展位看过的 [新款] 规格书，需要帮您随下个整柜免费塞 2 个样品过去测测吗？",
+        "usageTip": "顺柜免费塞 2 个新品样品（Zero extra freight!），老客几乎 100% 答应且顺势开启新 SKU 订单！"
+      },
+      {
+        "id": "tr-tpl-10",
+        "situation": "10. 展会跟进：展后 10 天未回复的温和二次激活",
+        "expression": "Subject: Re: Great meeting you at Canton Fair Booth [No.]\n\nHi [Name],\n\nHope you've settled back in smoothly after the trip! Just checking if you had a chance to review the [Model] prices we sent over.\n\nWe're locking our June production slots this week—happy to hold sample stock for you if this item is still on your radar.\n\nBest,\n[Your Name]",
+        "translation": "标题：回复：很高兴在广交会 [展位号] 见到您\n你好 [名]，希望您出差回来已安顿妥当！简短确认下不知是否有空看过我们发去的 [型号] 报价。本周我们正在锁 6 月排产档期，若这款仍在您的计划中，很乐意为您预留样品库存。",
+        "usageTip": "展后买家回国前 5 天忙于积压邮件，第 10 天左右礼貌轻推往往收获最多真实回复！"
+      }
+    ]
+  },
+  {
+    "id": "tr-s2-quote",
+    "module": "en-trade",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "script",
+    "title": "专业外贸报价单邮件模板（8 大高频报价场景）",
+    "badge": "专业报价邮件(8)",
+    "summary": "拒绝只丢一个裸单价！覆盖标准 FOB 阶梯价、CIF 含运保、缺参数反问摸底、低 MOQ 试单、A/B 高低配对比与到期锁价提醒。",
+    "pitfall": "报价邮件 3 大硬伤：①正文中把所有文字挤成一大坨，采购员根本找不到单价和 MOQ（必须用清晰 Bullet Points 列清五件套！）；②收到只有一句 “Send me your price list” 的模糊询盘就傻傻发全套底价表；③漏写 Validity 有效期和运费波动免责，后期涨价骑虎难下！",
+    "scripts": [
+      {
+        "id": "tr-tpl-11",
+        "situation": "1. 标准 RFQ 回复：结构化 FOB 阶梯报价邮件",
+        "expression": "Subject: Quotation for [Product Name] — FOB Ningbo ([Your Company])\n\nHi [Name],\n\nThanks for your RFQ on [Product Name]. Please find our formal quotation sheet attached, with key terms summarized below:\n\n- Spec: [Key Material / Power / Certification]\n- Unit Price (FOB Ningbo):\n  • 500–999 pcs: USD [Price 1]\n  • 1,000–2,999 pcs: USD [Price 2]\n  • 3,000+ pcs: USD [Price 3]\n- Packing: Neutral white box (custom color box MOQ 1,000 pcs)\n- Lead Time: 25–30 calendar days upon deposit & PPS sign-off\n- Payment: 30% T/T deposit, 70% balance against copy of B/L\n- Validity: 15 days\n\nWould you like to test a sample first, or do you need any spec adjustments for your market?\n\nBest regards,\n[Your Name]",
+        "translation": "标题：[产品名] 报价 — 宁波 FOB（[我司名]）\n你好 [名]，感谢询价。附件为正式报价单，核心条款摘要如下（规格、三档 FOB 阶梯价、包装、交期、付款、15 天有效期）。请问您想先测样，还是需要根据目标市场微调规格？",
+        "usageTip": "正文放“摘要五件套”+ 附件放带图 Excel/PDF 正式报价表，手机端 3 秒看清重点！"
+      },
+      {
+        "id": "tr-tpl-12",
+        "situation": "2. CIF / DDP 含运费报价（附运费波动与目的港费用边界）",
+        "expression": "Subject: CIF [Destination Port] Offer — [Product Name] (1x20'GP)\n\nHi [Name],\n\nBased on 1x20'GP (approx. 2,400 pcs / 26.5 CBM), here is our CIF [Destination Port] offer under Incoterms 2020:\n\n- FOB Ningbo: USD [X.XX]/pc\n- Est. Ocean Freight & ICC (C) Insurance: USD [Total Freight] (~USD [Y.YY]/pc)\n- Total CIF [Destination Port]: USD [Z.ZZ]/pc\n\nNote: Freight is valid for 7 days subject to carrier rate updates, and CIF excludes destination port charges and import duties. Happy to quote FOB as well if you prefer using your own forwarder.\n\nBest,\n[Your Name]",
+        "translation": "标题：CIF [目的港] 报价 — [产品名]（1×20 尺小柜）\n你好 [名]，按 1 个 20 尺小柜（约 2,400 件/26.5 方）测算，报出 FOB 单价 + 预估海运保费 + 合计 CIF 价，并注明运费 7 天有效且不含目的港港杂与关税；如用指定货代亦可按 FOB 操作。",
+        "usageTip": "把 FOB 和海运费拆开列明，显得极其透明专业，且后续海运费涨价时加价名正言顺！"
+      },
+      {
+        "id": "tr-tpl-13",
+        "situation": "3. 模糊询盘反问摸底（只问 “Price?” 时不盲目报裸价）",
+        "expression": "Subject: Re: Inquiry for [Product Category]\n\nHi [Name],\n\nThanks for reaching out! We make several versions of [Product] ranging from USD 6.50 to USD 11.20 FOB depending on material and certification.\n\nTo quote you accurately right away, could you let me know:\n1. Target market / plug & certification needed (e.g. CE, UL, PSE)?\n2. Estimated order quantity?\n3. Preferred Incoterm (FOB / CIF / DDP + zip code)?\n\nOnce confirmed, I'll send a tailored quote within 2 hours.\n\nBest,\n[Your Name]",
+        "translation": "标题：回复：[产品品类] 询盘\n你好 [名]，感谢联系！该产品按材质认证不同，FOB 区间在 6.50–11.20 美元。为给您精准报价，请确认：1.目标市场与插头认证；2.预估采购量；3.偏好贸易术语。确认后 2 小时内发定制报价。",
+        "usageTip": "先给一个真实价格区间（展现诚意防流失），再用 3 个选择题式短问摸清客户成色！"
+      },
+      {
+        "id": "tr-tpl-14",
+        "situation": "4. 客户采购量低于 MOQ 的灵活试单报价（保利润不拒客）",
+        "expression": "Subject: Flexible trial offer for 200 pcs — [Product Name]\n\nHi [Name],\n\nWhile our regular MOQ is 500 pcs per color, we'd love to support your initial market test. For 200 pcs, we can offer:\n\n- Unit Price: USD [Price +6%] EXW Shenzhen (or FOB with USD 300 LCL handling fee)\n- Packaging: Neutral white box + your custom logo sticker\n- Payment: 100% T/T in advance (saves duplicate bank wire fees)\n\nOnce you reorder 500+ pcs, we'll switch straight to our bulk tier price of USD [Bulk Price]. Does this work for your launch?\n\nBest,\n[Your Name]",
+        "translation": "标题：200 件灵活试单报价 — [产品名]\n你好 [名]，虽常规 MOQ 为单色 500 件，但我们很乐意支持您试销。200 件可按加价 6% 报 EXW（或加 300 美元拼箱费报 FOB），采用中性盒加贴标、全额预付省手续费；后续返单满 500 件立刻切大货价。",
+        "usageTip": "永远不要粗暴回一句 “Sorry, our MOQ is 500, we can't do 200”！加价覆盖成本+简化包装，小单常常养出大客！"
+      },
+      {
+        "id": "tr-tpl-15",
+        "situation": "5. A/B 双配置对比报价（经济版 vs 高配认证版，防纯比低价）",
+        "expression": "Subject: Two spec options for [Product] — Standard vs Pro\n\nHi [Name],\n\nTo give you flexibility on retail positioning, I've quoted two options side by side:\n\n- Option A (Value Spec): 0.8mm housing, standard motor, CE report — USD 8.40 FOB\n- Option B (Pro Spec): 1.2mm virgin ABS, brushless motor, TÜV CE + RoHS + 2-yr warranty — USD 9.90 FOB\n\nMost of our European retail buyers go with Option B for lower return rates. Which tier fits your channel better?\n\nBest,\n[Your Name]",
+        "translation": "标题：[产品] 双配置方案 — 标准版 vs 专业版\n你好 [名]，为方便您匹配零售定位，并列报两套方案：A 经济版 8.40 美元，B 高配认证版 9.90 美元（附 2 年质保）。多数欧洲零售买家选 B 款以降低退货率，您觉得哪档更契合渠道？",
+        "usageTip": "心理学“锚定效应”：给 A/B 两个选择，客户大脑会从「买不买你家」切换为「买 A 还是买 B」！ "
+      },
+      {
+        "id": "tr-tpl-16",
+        "situation": "6. 附优惠原产地证（Form E / RCEP）帮客户算省税账报价",
+        "expression": "Subject: Quotation + 0% duty savings via FORM E — [Product]\n\nHi [Name],\n\nAttached is our FOB Shenzhen offer for [Product] at USD 11.50/pc (MOQ 1,000 pcs).\n\nOne quick highlight: we provide FORM E free of charge for your Vietnam shipment, cutting your import duty from 10% down to 0%—effectively saving you ~USD 1.15/pc on landed cost.\n\nLet me know if you'd like us to send a sample for inspection.\n\nBest,\n[Your Name]",
+        "translation": "标题：报价及凭 FORM E 享 0% 关税测算 — [产品]\n你好 [名]，附件为深圳 FOB 11.50 美元报价。特别提示：发往越南我司免费提供 FORM E，可将您 10% 进口关税降至 0%，相当于单件立省约 1.15 美元到岸成本！",
+        "usageTip": "把优惠产地证折算成“每件立省 $X.XX”，瞬间把你的报价竞争力拉高 10%！"
+      },
+      {
+        "id": "tr-tpl-17",
+        "situation": "7. 欧美商超/大品牌报价（突出验厂、认证与装柜优化）",
+        "expression": "Subject: [Product] Quotation + BSCI / Compliance Dossier\n\nHi [Name],\n\nPlease find attached our formal quote for [Product] along with our compliance summary (ISO 9001, BSCI Grade C, TÜV CE/RoHS/REACH).\n\nContainer optimization: 1x40'HQ loads 5,280 pcs (66.8 CBM) floor-loaded, or 4,400 pcs on Euro pallets (120×80cm).\n\nHappy to walk through the BOM and testing timeline on a brief call whenever convenient.\n\nBest regards,\n[Your Name]",
+        "translation": "标题：[产品] 报价与 BSCI/合规档案\n你好 [名]，附件为正式报价及合规资料包（ISO 9001、BSCI C 级、TÜV CE/RoHS/REACH）。装柜优化：40 尺高柜散装可装 5,280 件（66.8 方），欧标打托可装 4,400 件。随时欢迎电话过一遍 BOM 与测试排期。",
+        "usageTip": "主动替大买家算出散装 vs 欧标打托的 40'HQ 精准装柜数，资深大客经理气场拉满！"
+      },
+      {
+        "id": "tr-tpl-18",
+        "situation": "8. 报价有效期到期前 3 天：温和锁价催单邮件",
+        "expression": "Subject: Re: Quotation for [Product Name] — pricing valid through Friday\n\nHi [Name],\n\nQuick heads-up that our FOB quote from May 2 expires this Friday. Copper/resin costs have edged up ~3% this week, though I can still hold the original USD [Price] for you if we confirm the PO or sample plan before Friday.\n\nAny questions on the spec or payment terms I can help clarify?\n\nBest,\n[Your Name]",
+        "translation": "标题：回复：[产品名] 报价 — 本周五前锁价有效\n你好 [名]，温和提醒 5 月 2 日的 FOB 报价将于本周五到期。本周铜/塑胶原料微涨约 3%，若本周五前敲定订单或打样计划我仍可为您锁定原价。规格或付款条款上有任何需要澄清的吗？",
+        "usageTip": "利用 Validity 到期做合情合理的紧迫感，绝不显得死缠烂打！"
+      }
+    ]
+  },
+  {
+    "id": "tr-s2-sample-spec",
+    "module": "en-trade",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "script",
+    "title": "寄样费引导、追踪与规格交期确认邮件（7 条）",
+    "badge": "寄样与规格确认(7)",
+    "summary": "专业收样品费/到付账号、发样附测试重点、签收 48 小时跟进，以及开工前锁死规格、包装稿与交期防扯皮。",
+    "pitfall": "打样与确认环节 3 大坑：①寄完样品只丢一串单号就彻底不管，客户收到随手扔角落忘了测；②没在排产前发正式 Spec & Packaging Confirmation 让客户书面回 “Approved”，出货发现电压插头或条码印错百口莫辩；③收 PayPal 样品费漏加 5% 手续费！",
+    "scripts": [
+      {
+        "id": "tr-tpl-19",
+        "situation": "1. 礼貌收取样品费（首单全额退还，优雅筛除白嫖党）",
+        "expression": "Subject: Sample arrangement for [Model Name]\n\nHi [Name],\n\nGlad you'd like to evaluate [Model Name]! We have stock ready to ship in 2 working days:\n\n- Sample Fee: USD 45 for 2 pcs (100% credited toward your first bulk order)\n- Express Freight: USD 38 via DHL (3–5 days), or we can ship Freight Collect using your DHL/FedEx account\n- Payment: PayPal (+5% fee) or Wise\n\nPlease confirm your shipping address, recipient phone number, and preferred payment method.\n\nBest,\n[Your Name]",
+        "translation": "标题：[型号] 寄样安排\n你好 [名]，很高兴您准备评估该型号，现货 2 个工作日可发：样品费 2 件共 45 美元（首单全额抵扣）；DHL 运费 38 美元或用贵司快递账号到付；支持 PayPal（加 5%）或 Wise。请确认收件地址、电话及付款方式。",
+        "usageTip": "一定要问清「Recipient Phone Number」，否则国际快递清关派送联系不上收件人极易退件！"
+      },
+      {
+        "id": "tr-tpl-20",
+        "situation": "2. 婉拒免费包运费要求，引导客户提供快递到付账号",
+        "expression": "Subject: Re: Free sample request for [Product]\n\nHi [Name],\n\nWe're happy to waive the sample unit cost for 1 standard piece to support your evaluation—we only ask that you cover express shipping via your DHL/FedEx/UPS collect account (or prepay USD 35 freight).\n\nOnce you share your courier account number, we'll pack and dispatch tomorrow.\n\nBest,\n[Your Name]",
+        "translation": "标题：回复：[产品] 免费样品申请\n你好 [名]，为支持您的评估，我们很乐意免除 1 件标准样品的货值，仅需您提供 DHL/FedEx/UPS 到付账号（或预付 35 美元运费）承担国际快递费。提供账号后明日即可寄出。",
+        "usageTip": "货值低的标准小样可免货值但**绝不免国际运费**——有诚意的真实买家都有自己的快递账号！"
+      },
+      {
+        "id": "tr-tpl-21",
+        "situation": "3. 样品寄出通知（附单号、拆箱实拍与 3 项卖点测评指引）",
+        "expression": "Subject: Samples dispatched! DHL Tracking #[No.] — [Model]\n\nHi [Name],\n\nYour 2 samples shipped today via DHL (Tracking: #[No.], est. delivery May 12). Pre-shipment photos attached.\n\nWhen testing, please pay special attention to:\n1. The upgraded brushless motor noise level (<42 dB)\n2. The 1.2mm thicker housing finish\n3. Drop-resistant inner pulp tray\n\nI'll follow up once DHL shows delivered—let me know your honest thoughts!\n\nBest,\n[Your Name]",
+        "translation": "标题：样品已寄出！DHL 单号 #[No.] — [型号]\n你好 [名]，2 件样品今日已由 DHL 寄出（预计 5 月 12 日达，附装箱实拍）。测评时烦请重点体验：1.升级无刷电机低噪；2.加厚 1.2mm 外壳质感；3.防摔环保内托。签收后我会再来听取您的真实反馈！",
+        "usageTip": "提前锚定 3 个差异化卖点引导客户怎么测，防止客户胡乱测完觉得“跟别家差不多”！"
+      },
+      {
+        "id": "tr-tpl-22",
+        "situation": "4. 样品签收 48 小时后跟进（不催单、聊测评体验）",
+        "expression": "Subject: Re: Samples dispatched! DHL Tracking #[No.]\n\nHi [Name],\n\nSaw that DHL delivered the samples on Tuesday—hope they arrived in perfect shape! Have you had a chance to run a quick test yet?\n\nIf you'd like any tweaks on color, packaging, or accessories before moving to a trial batch, just let me know.\n\nBest,\n[Your Name]",
+        "translation": "标题：回复：样品已寄出！DHL 单号 #[No.]\n你好 [名]，看到 DHL 周二已签收，希望完好无损！不知是否有空初步测试了？在进试单前，若颜色、包装或配件有任何需要微调的地方，随时告诉我。",
+        "usageTip": "把问句从“你要不要下单？”换成“颜色包装要不要微调？”，客户更愿意敞开心扉提真实意见！"
+      },
+      {
+        "id": "tr-tpl-23",
+        "situation": "5. 排产前产品规格、电压插头与认证终审确认邮件",
+        "expression": "Subject: [ACTION REQUIRED] Final Spec Confirmation before Production — PO #[No.]\n\nHi [Name],\n\nBefore we lock raw materials for PO #[No.], please reply 'APPROVED' to confirm the final production specs below:\n\n- Model & Color: [Model] / Matte Black (Pantone Black 6 C)\n- Power & Plug: 220–240V, 50Hz, EU Type-C 2-pin plug\n- Marking: Silk-screened logo + CE/RoHS/WEEE + 'Made in China'\n- Accessories: 1x USB-C cable, 1x EN/DE manual\n\nAny change after material lock may affect cost or lead time. Thanks!\n\nBest,\n[Your Name]",
+        "translation": "标题：【需确认】排产前最终产品规格确认 — PO #[No.]\n你好 [名]，锁定原料前请回复 'APPROVED' 确认以下最终规格（型号色号、电压插头、机身丝印与认证标、配件语种）。锁料后变更可能影响成本与交期，感谢配合！",
+        "usageTip": "标题加 `[ACTION REQUIRED]` 且让客户明确回复 `APPROVED`，这是排产零事故的黄金护身符！"
+      },
+      {
+        "id": "tr-tpl-24",
+        "situation": "6. 彩盒刀模线、Pantone 色号与外箱唛头印前确认邮件",
+        "expression": "Subject: Final Packaging Proof & Shipping Mark Sign-off — PO #[No.]\n\nHi [Name],\n\nAttached are the print-ready color box proof and master carton shipping mark layout. Kindly check:\n1. All text spelling, barcode scannability (EAN #[No.]), and 'Made in China' marking\n2. Pantone codes (PMS 286C / Cool Gray 8C)\n3. Carton weight limit (18.2 kg/ctn, 12 pcs/ctn)\n\nPlease confirm in writing by Wednesday so we stay right on schedule for ETD June 18.\n\nBest,\n[Your Name]",
+        "translation": "标题：最终包装印刷稿与外箱唛头签批 — PO #[No.]\n你好 [名]，附件为彩盒终稿及外箱唛头图，烦请核对：1.文字拼写、条码可扫性与原产地标；2.潘通色号；3.单箱毛重与装箱数。请于周三前书面确认，以确保按期赶上 6 月 18 日船期。",
+        "usageTip": "用“确保赶上 ETD 船期”倒逼客户准时回复确认稿件，极其有效！"
+      },
+      {
+        "id": "tr-tpl-25",
+        "situation": "7. 定金实收到账后：正式确认排产与里程碑交期邮件",
+        "expression": "Subject: Deposit received! Production Schedule Confirmed — PO #[No.]\n\nHi [Name],\n\nHappy to confirm your 30% deposit (USD [Amount]) has cleared into our account today. Your order is now officially scheduled:\n\n- Material Lock & PPS: May 15\n- 30% Production Check (DUPRO photos): May 24\n- Goods Ready for SGS Inspection: June 5\n- Target ETD [Port]: June 12\n\nI'll keep you posted at each milestone—no need to chase!\n\nBest,\n[Your Name]",
+        "translation": "标题：定金已收悉！排产计划正式确认 — PO #[No.]\n你好 [名]，很开心确认 30% 定金今日已入我司账户。订单已正式排产，四大关键里程碑如下（锁料封样日、30%产中实拍日、待验货日、目标开船日）。每个节点我都会主动同步，您完全无需催问！",
+        "usageTip": "一句 “I'll keep you posted at each milestone—no need to chase!” 瞬间把专业度和大客户服务体验拉到天花板！"
+      }
+    ]
+  },
+  {
+    "id": "tr-s2-payment-ship",
+    "module": "en-trade",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "script",
+    "title": "后端催定金/催尾款、装柜实拍与放单邮件模板（8 条）",
+    "badge": "催款与装柜单证(8)",
+    "summary": "不卑不亢催定金与催尾款、发监装照核提单、预警滞港费收款与电放确认的标准外贸后端邮件。",
+    "pitfall": "催款与放单 3 大翻车点：①催款语气太卑微写 “Please help us pay ASAP, our boss is angry” 显得极不专业（要锚定排产档期/船期/滞港费替客户算账！）；②尾款未实入公账就轻信水单截图提前电放或寄正本提单；③少到账 $40 银行费直接吞声不提，导致每单都被固定薅羊毛！",
+    "scripts": [
+      {
+        "id": "tr-tpl-26",
+        "situation": "1. 签完 PI 5 天未付定金：借排产档期温和催定金",
+        "expression": "Subject: Re: PI #[No.] — Holding your June production slot\n\nHi [Name],\n\nJust checking in on the 30% deposit for PI #[No.]. Our assembly line is filling up fast for June, so if you can share the MT103 copy by Thursday, I'll make sure your raw materials are locked in right away to protect your target ETD.\n\nLet me know if your finance team needs any extra bank info from our side.\n\nBest,\n[Your Name]",
+        "translation": "标题：回复：PI #[No.] — 正在为您保留 6 月排产档期\n你好 [名]，跟进下 PI #[No.] 的 30% 定金。6 月产线排期紧张，若周四前能提供 MT103 水单，我立刻为您锁原料保目标船期。财务如需任何补充银行资料请随时告知。",
+        "usageTip": "不催“怎么还不给钱”，而是“为了保您的 6 月船期与锁料”——把催款变成替客户服务！"
+      },
+      {
+        "id": "tr-tpl-27",
+        "situation": "2. 发货前结清尾款（Pre-shipment Balance）：附完工验货照催款",
+        "expression": "Subject: Goods Ready & QC Passed! Balance Payment for PO #[No.]\n\nHi [Name],\n\nGreat news—your order under PO #[No.] is 100% finished and passed final AQL inspection (photos & report attached!).\n\nTo catch our booked vessel (MV [Vessel], ETD May 22), please arrange the 70% balance of USD [Amount] by Monday and send the MT103 copy. Once cleared, we'll load the container right on schedule.\n\nBest,\n[Your Name]",
+        "translation": "标题：大货完工且验货合格！PO #[No.] 尾款安排\n你好 [名]，好消息——PO #[No.] 大货已 100% 完工并通过终检（附实拍与报告！）。为赶上已订船期（5 月 22 日开船），请于周一前安排 70% 尾款并回传 MT103，到账即按期装柜。",
+        "usageTip": "随邮件附上整齐堆放的大货照和检测报告，让买家眼见为实、打款干脆利落！"
+      },
+      {
+        "id": "tr-tpl-28",
+        "situation": "3. 发送监装照、封条号与 Draft B/L 核单确认",
+        "expression": "Subject: Container Loaded! Photos + Draft B/L Check — PO #[No.]\n\nHi [Name],\n\nYour 40'HQ was smoothly loaded today (CNTR: [No.] / Seal: [No.]). Attached are the empty, half-loaded, full, and sealed container photos for your records.\n\nPlease review the attached Draft B/L, CI, and PL and confirm everything looks good by 16:00 tomorrow so we can finalize originals without amendment fees.\n\nBest,\n[Your Name]",
+        "translation": "标题：装柜完成！监装实拍 + 提单草本核对 — PO #[No.]\n你好 [名]，40 尺高柜今日已顺利装柜（附柜号、封条号及空/半/满/封柜四步实拍）。请于明日 16:00 前核对确认提单、发票与箱单草本，避免后续改单费。",
+        "usageTip": "发「空柜→半柜→满柜→关门封条」四连拍，既显专业又提前锁死货数与箱况证据！"
+      },
+      {
+        "id": "tr-tpl-29",
+        "situation": "4. 开船后发 B/L 副本催付 70% 尾款（明确 7 天付款期限）",
+        "expression": "Subject: Vessel Departed! B/L Copy & Balance Invoice — PO #[No.]\n\nHi [Name],\n\nYour shipment sailed on MV [Vessel] (ETD May 10 / ETA June 2). Please find attached the scanned copy of B/L, final Commercial Invoice, and Packing List.\n\nPer our PI terms, kindly arrange the 70% balance (USD [Amount], bank charges OUR) within 7 days. As soon as funds clear, we'll immediately process Telex Release / courier the original set.\n\nBest regards,\n[Your Name]",
+        "translation": "标题：已开船！提单副本与尾款发票 — PO #[No.]\n你好 [名]，货物已搭 [船名] 开船（ETD 5/10，ETA 6/2），附件为提单扫描件及最终发票箱单。按 PI 条款请于 7 天内安排 70% 尾款（手续费选 OUR），款到即刻办电放/寄正本。",
+        "usageTip": "同时写明 ETA 和付款期限，提醒客户款清才放单。"
+      },
+      {
+        "id": "tr-tpl-30",
+        "situation": "5. 尾款逾期未付、船即将靠港：预警滞港费（D&D）强硬不失礼催款",
+        "expression": "Subject: [URGENT] Balance Overdue — Vessel Arriving in 5 Days (Avoid Demurrage)\n\nHi [Name],\n\nFollowing up urgently on the 70% balance of USD [Amount] for B/L #[No.]. The vessel is scheduled to arrive at [POD] in 5 days.\n\nOur finance policy strictly requires full balance clearance before we can authorize Telex Release or release original B/L. Please prioritize this transfer today and send the MT103 so you can clear customs smoothly without incurring destination demurrage.\n\nThanks for your prompt action,\n[Your Name]",
+        "translation": "标题：【加急】尾款逾期 — 船 5 天后到港（避免产生滞港费）\n你好 [名]，加急跟进提单 #[No.] 的 70% 尾款，船预计 5 天后抵港。公司财务硬性规定尾款实收后方可电放或放正本提单。请今日优先汇出并提供 MT103，以免耽误清关产生目的港滞港费。",
+        "usageTip": "搬出 `finance policy` 守住红线 + 拿目的港每日 $250 滞港费倒逼客户立刻打款！"
+      },
+      {
+        "id": "tr-tpl-31",
+        "situation": "6. 尾款到账确认：通知电放生效或发 DHL 正本快递单号",
+        "expression": "Subject: Balance Cleared — Telex Release Confirmed / Original Docs Dispatched\n\nHi [Name],\n\nThank you! We confirm full receipt of the balance today. We have already instructed our forwarder to execute Telex Release for B/L #[No.] (confirmation copy attached) [OR: couriered the full set of original docs via DHL Tracking #[No.]].\n\nPlease let us know once the cargo arrives safely at your warehouse!\n\nBest,\n[Your Name]",
+        "translation": "标题：尾款已清 — 电放已确认 / 正本单据已寄出\n你好 [名]，感谢付款！今日已确认全额收悉尾款，我司已通知货代完成电放（附确认件）[或已由 DHL 寄出全套正本，附单号]。货物安全入仓后请随时告知！",
+        "usageTip": "收钱干脆、放单迅速，留下极佳履约体验为返单铺路。"
+      },
+      {
+        "id": "tr-tpl-32",
+        "situation": "7. 空运/快递急单发货前催全款（明确无款不交航司）",
+        "expression": "Subject: Air Shipment Ready — Final Balance Required Prior to Handover\n\nHi [Name],\n\nYour air cargo (18 cartons / 245 kg) is packed and ready for airport drop-off tomorrow morning. Because Air Waybills are non-negotiable, our policy requires the remaining USD [Amount] to clear before carrier handover.\n\nPlease share the wire receipt today so we don't miss tomorrow's direct flight!\n\nBest,\n[Your Name]",
+        "translation": "标题：空运货已备妥 — 交航司前须结清尾款\n你好 [名]，空运 18 箱货已打包妥当拟明早送机场。因空运单非物权凭证，公司规定须在交付承运人前收清尾款。请今日回传水单，以免错过明日直飞航班！",
+        "usageTip": "直接坦诚写出 “Because Air Waybills are non-negotiable”，懂行的欧美买家完全尊重且立刻打款。"
+      },
+      {
+        "id": "tr-tpl-33",
+        "situation": "8. 银行中转行扣了 $45 少到账：优雅提醒 OUR 并顺延下票结算",
+        "expression": "Subject: Deposit Received (Quick Note on USD 45 Bank Fee)\n\nHi [Name],\n\nConfirming receipt of your deposit today—thank you! Just a quick heads-up that USD 45 was deducted by an intermediary bank along the way.\n\nNo need to wire this small difference separately—we'll simply add USD 45 to your final balance invoice. For future wires, selecting 'OUR' avoids intermediary deductions. Thanks!\n\nBest,\n[Your Name]",
+        "translation": "标题：定金已收悉（关于 45 美元中转行扣费简注）\n你好 [名]，确认定金已到账，感谢！简短说明中转行途中扣除了 45 美元。您无需单独补汇小额差款，我们并入尾款发票即可；下次汇款选择 'OUR' 即可避免中转扣费。",
+        "usageTip": "既大气免去客户再跑一次银行，又温和立住规矩并保住这 45 美元利润！"
+      }
+    ]
+  },
+  {
+    "id": "tr-s2-retention",
+    "module": "en-trade",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "script",
+    "title": "节假日备货预警 & 老客户周期复购唤醒邮件（7 条）",
+    "badge": "节假日备货与复购(7)",
+    "summary": "用春节/国庆/欧美旺季节点自然创造锁单紧迫感，并靠到港回访与库存周期提醒把老客户变成稳定现金牛。",
+    "pitfall": "老客维系 2 大败笔：①过节只会群发一张土味祝福图、连客户名字都不写；②出完货就彻底失联，等客户库存见底早被别人抢走单子——老外贸都在 CRM 里记好「发货日 + 海运天数 + 预计售罄前 60 天」自动触发补货提醒！",
+    "scripts": [
+      {
+        "id": "tr-tpl-34",
+        "situation": "1. 春节（CNY）提前 6 周锁单备货预警通知",
+        "expression": "Subject: [Planning Notice] Chinese New Year Holiday & Pre-Holiday Cutoff\n\nHi [Name],\n\nQuick planning heads-up: our factory will be closed for Chinese New Year from [Start Date] to [End Date], and production slots before the holiday always fill up fast.\n\nTo ensure your Q1 stock ships before the break (avoiding a 4-week gap), please confirm any upcoming orders by [Cutoff Date]. Want me to reserve raw materials for your regular SKUs?\n\nBest,\n[Your Name]",
+        "translation": "标题：【备货提醒】春节放假安排与节前截单日\n你好 [名]，提前同步排期：我司工厂将于 [起止日期] 放春节假，节前排产通常极快约满。为保您 Q1 不断货（避开 4 周空窗），请在 [截单日] 前确认补货单，需要为您常购款先锁原料吗？",
+        "usageTip": "春节前 6–8 周发这封信，往往是全年单月成单最猛的一波！"
+      },
+      {
+        "id": "tr-tpl-35",
+        "situation": "2. 国庆黄金周（Golden Week）放假与在途订单保障通知",
+        "expression": "Subject: October Holiday Schedule — Your Order PO #[No.] Stays on Track\n\nHi [Name],\n\nOur factory will observe China's National Day holiday from Oct 1 to Oct 7. Good news: we have already pre-booked your production and vessel space for PO #[No.], so your ETD Oct 14 remains unaffected.\n\nI'll still check urgent emails daily during the break. Wishing you a great week!\n\nBest,\n[Your Name]",
+        "translation": "标题：国庆放假通知 — 贵司订单 PO #[No.] 交期不受影响\n你好 [名]，我司 10 月 1–7 日放国庆假。好消息是您 PO #[No.] 的排产与船期均已提前锁定，10 月 14 日开船不受影响。假期我会每日查收加急邮件，祝本周愉快！",
+        "usageTip": "主动告诉客户“你的在途订单交期稳如泰山”，这种确定性极其加分！"
+      },
+      {
+        "id": "tr-tpl-36",
+        "situation": "3. 欧美黑五/圣诞旺季前：提前备货避开海运爆舱涨价提醒",
+        "expression": "Subject: Q4 Peak Season Prep — Locking Space & Current FOB Pricing\n\nHi [Name],\n\nPeak shipping season for Black Friday / Christmas is right around the corner, and ocean carriers are already signaling GRI rate hikes starting next month.\n\nIf you're planning a Q4 restock of [Product], placing the PO in early August lets us ship before peak congestion and hold current FOB pricing. Shall I send a quick restock estimate?\n\nBest,\n[Your Name]",
+        "translation": "标题：Q4 旺季备货前瞻 — 锁定舱位与当前 FOB 价\n你好 [名]，黑五/圣诞出运旺季临近，船司已释放下月 GRI 涨价信号。若 Q4 有补货计划，8 月初下单可避开旺季爆舱并锁住现价，需要发份补货测算吗？",
+        "usageTip": "GRI = General Rate Increase（综合费率上涨附加费），用行业真词瞬间拉高可信度！"
+      },
+      {
+        "id": "tr-tpl-37",
+        "situation": "4. 到港入仓 2 周后：纯关心开箱体验与品质回访（零推销）",
+        "expression": "Subject: Checking in on your recent shipment (PO #[No.])\n\nHi [Name],\n\nSaw that your container cleared customs and arrived at your warehouse about two weeks ago. Just wanted to check—did all cartons arrive intact, and how is the market feedback on the new batch so far?\n\nAlways appreciate any candid suggestions so we can keep improving for your next run.\n\nBest,\n[Your Name]",
+        "translation": "标题：回访近期到货情况（PO #[No.]）\n你好 [名]，看到贵司货柜约两周前已清关入仓。简短关心一下外箱是否完好、市场对这批货的初步反馈如何？随时欢迎坦诚建议，方便我们下批做得更好。",
+        "usageTip": "在售后零问题时主动回访，客户会顺嘴告诉你“卖得超好，下个月准备再补一柜”！"
+      },
+      {
+        "id": "tr-tpl-38",
+        "situation": "5. 按客户动销周期提前 45 天：精准触发老客返单",
+        "expression": "Subject: Time to plan your next restock of [Model]? (Fast-track lead time)\n\nHi [Name],\n\nBased on your usual 4-month restock cycle, I figured your inventory of [Model] might be getting ready for a top-up soon. Since we already have your custom packaging dieline and PPS on file, we can fast-track repeat production in 20 days.\n\nWant to keep the same qty as last PO, or add our new [Color/Version]?\n\nBest,\n[Your Name]",
+        "translation": "标题：准备规划 [型号] 的下一波补货了吗？（返单极速交期）\n你好 [名]，按您通常 4 个月的补货周期，猜想库存快到补货节点了。鉴于贵司包装刀模与封样都在档，返单可走 20 天快速通道。这次按上单数量复购，还是顺带加测新款配色？",
+        "usageTip": "记住客户补货周期 + 强调“返单 20 天快速通道”，让老客觉得跟你合作无比省心！"
+      },
+      {
+        "id": "tr-tpl-39",
+        "situation": "6. 沉睡 6 个月未复购老客唤醒（借升级款/降本方案破冰）",
+        "expression": "Subject: Quick update on [Product] — 6% cost improvement for 2026\n\nHi [Name],\n\nHope business has been strong this year! We recently automated part of our [Product] line, which allowed us to trim unit costs by ~6% while keeping the exact same 304 steel spec you tested last year.\n\nNo pressure at all—just wanted to put this updated rate on your desk in case [Product] comes back into your buying plan.\n\nBest,\n[Your Name]",
+        "translation": "标题：[产品] 近况同步 — 2026 年成本优化约 6%\n你好 [名]，祝今年生意红火！近期我们升级了自动化产线，在保持您去年测过的 304 不锈钢同规格下成本优化了约 6%。毫无压力，仅发您留底，若后续重回采购计划随时找我。",
+        "usageTip": "唤醒沉默老客千万别问“为什么不买了？”，带着「降本 6% / 新升级款 / 无压力（No pressure）」的真价值敲门！"
+      },
+      {
+        "id": "tr-tpl-40",
+        "situation": "7. 圣诞/新年走心轻问候（有温度、不硬销）",
+        "expression": "Subject: Warmest wishes for the holidays & 2027, [Name]!\n\nHi [Name],\n\nAs the year wraps up, just wanted to say a genuine thank you for your trust and smooth partnership across our 4 shipments this year.\n\nWishing you, your team, and your family a restful holiday season and a thriving 2027. Looking forward to building even bigger wins together next year!\n\nWarm regards,\n[Your Name]",
+        "translation": "标题：节日与新年暖心祝福，[名]！\n你好 [名]，岁末之际真心感谢今年 4 票合作中的信任与默契！祝您、贵司团队及家人节日舒心、2027 蒸蒸日上，期待明年一起再创佳绩！",
+        "usageTip": "提到具体细节（“our 4 shipments this year”），一眼看出是走心定制而非群发模板！"
+      }
+    ]
+  },
+  {
+    "id": "tr-s2-negotiation",
+    "module": "en-trade",
+    "stage": 2,
+    "depth": "high_freq",
+    "kind": "script",
+    "title": "价格谈判、涨价沟通与条款博弈地道话术（15 条）",
+    "badge": "价格谈判与博弈(15)",
+    "summary": "外贸高薪核心技能：不卑微讨好、不生硬顶撞，覆盖体面拒降、解释原料/汇率涨价、阶梯价换量、低 MOQ 替代与付款条款拉扯。",
+    "pitfall": "外贸谈判 3 大致命让步后果：①客户刚喊贵就无条件秒降 8%，客户立刻认定你暴利并接着砍第二刀、第三刀；②为抢单轻易放弃 30% 定金或接受无信保 O/A 赊销，一单坏账亏掉全年辛辛苦苦赚的 10 单纯利；③调价不提前给缓冲窗口期，直接硬涨导致老客户赌气转投竞品！",
+    "scripts": [
+      {
+        "id": "tr-tpl-41",
+        "situation": "1. 体面拒绝无理砍价（锚定品质与售后成本，绝不白降）",
+        "expression": "We genuinely want to win your business, but at USD 7.20 we'd have to cut corners on material thickness and skip 100% aging tests—which ends up costing you far more in returns and bad reviews. Our USD 8.40 quote is already our tightest margin for certified quality.",
+        "translation": "我们真心想与贵司合作，但 7.20 美元只能减薄料厚并省去 100% 老化测试，最终高退货率和差评会让贵司损失更大。8.40 美元已是达标品质下的极限实价。",
+        "usageTip": "把坚持价格翻译成“保护客户品牌口碑与低退货率”，买家反而对你肃然起敬！"
+      },
+      {
+        "id": "tr-tpl-42",
+        "situation": "2. 客户甩竞品低价施压：用 BOM/认证对比表优雅反击",
+        "expression": "Thanks for being upfront about the competing quote. Before comparing apples to apples, could you check if their USD 8.50 offer includes virgin ABS housing, a UL-listed adapter, and 1% FOC spares? We're happy to build an itemized spec comparison so you can evaluate total landed value.",
+        "translation": "感谢坦诚告知竞品报价。在同标准比价前，可否确认对方 8.50 美元是否含全新 ABS 外壳、UL 认证适配器及 1% 免费备品？我们很乐意列一份逐项规格对比表帮您评估综合价值。",
+        "usageTip": "绝不贬低同行！用 “apples to apples（同维度对比）” 引导客户发现低价背后的减配猫腻。"
+      },
+      {
+        "id": "tr-tpl-43",
+        "situation": "3. 原材料大涨发正式调价函（给老客 10 天旧价锁单缓冲期）",
+        "expression": "Due to a 14% surge in aluminum and copper costs over the past quarter, we can no longer absorb the full increase and will adjust prices by 4.5% starting June 1. As a valued partner, we're honoring your current price on any PO placed before May 31.",
+        "translation": "鉴于上季度铝材与铜材暴涨 14%，我司已无法继续全额消化，将于 6 月 1 日起调价 4.5%。作为重要伙伴，5 月 31 日前下单仍为您保留现价。",
+        "usageTip": "涨价黄金三要素：客观原料数据 + 自己已先消化大部分（涨 14% 只调 4.5%）+ 给老客旧价窗口期（往往直接逼出一波锁价大单！）。"
+      },
+      {
+        "id": "tr-tpl-44",
+        "situation": "4. 人民币汇率骤升导致美元报价上调的专业解释",
+        "expression": "Our previous quote was calculated at USD/CNY 7.25. With the RMB appreciating over 3.5% to 6.98, our USD export cost has risen directly. We're only passing on half of the FX impact (+2%), and we're happy to review downward if the exchange rate rebounds.",
+        "translation": "先前报价按 7.25 汇率核算，现人民币升值逾 3.5% 至 6.98，直接推高了美元出口成本。我们仅传导一半汇损（+2%），且若后续汇率回升愿同步下调。",
+        "usageTip": "强调 “only passing on half” 与 “汇率回弹同步下调”，展现共担风险的诚信伙伴格局！"
+      },
+      {
+        "id": "tr-tpl-45",
+        "situation": "5. 绝不白降！顺势抛出阶梯价（Tiered Pricing）用加量换折扣",
+        "expression": "I can't drop the price at 500 pcs without compromising quality, but if we consolidate your next two batches into 2,000 pcs, our procurement savings allow me to bring the unit price down from USD 10.20 to USD 9.55.",
+        "translation": "500 件实在无法在不降品质前提下降价；但如果能把您后续两批需求合并成 2,000 件，批量采购省出的成本能帮我把单价从 10.20 美元降到 9.55 美元。",
+        "usageTip": "谈判铁律：**每一次让价都必须换回等价筹码（加量、缩短交期、提高定金比例）！**"
+      },
+      {
+        "id": "tr-tpl-46",
+        "situation": "6. 不伤毛利贴合目标价：靠减配包装/配件做价值工程优化",
+        "expression": "To hit your target of USD 8.80 without touching core product reliability, we can switch from the magnetic gift box to a clean kraft retail box (saving USD 0.45) and replace the 2m braided cable with a standard 1m cable (saving USD 0.25). Would that fit your retail plan?",
+        "translation": "为在不牺牲核心稳定性的前提下贴合您 8.80 美元目标价，可将磁吸礼盒换为极简牛皮零售盒（省 0.45 美元）、2 米编织线换 1 米标准线（省 0.25 美元），不知是否符合您的零售规划？",
+        "usageTip": "这叫 Value Engineering（价值工程降本）——把客户拉成一起省钱的同盟，成交率极高！"
+      },
+      {
+        "id": "tr-tpl-47",
+        "situation": "7. 婉拒超低 MOQ 定制要求（如只要 50 件改色），给务实替代方案",
+        "expression": "Custom shell injection requires a minimum batch of 1,000 pcs from our molding line, so 50 pcs isn't viable for custom color. Instead, we can supply 50 pcs from our ready Matte Black stock with laser-engraved branding so you can test sell immediately.",
+        "translation": "外壳定制注塑产线起做量需 1,000 件，50 件无法定制配色。作为替代，我们可用现货哑光黑提供 50 件并做激光镭雕 Logo，助您立刻试销。",
+        "usageTip": "拒绝小单定制的完美公式：客观产线原因 + 现货镭雕/贴纸替代方案！"
+      },
+      {
+        "id": "tr-tpl-48",
+        "situation": "8. 坚守 30% 定金底线（客户想只付 10% 或 0 定金先开产）",
+        "expression": "Since we procure dedicated raw materials and custom-printed packaging specifically for your PO, a 30% deposit is the minimum needed to release production. To give you full peace of mind, we welcome third-party SGS inspection prior to final balance payment.",
+        "translation": "因需为您本单专采原料及定制包装，30% 定金是启动排产的最低底线。为让您完全放心，我们欢迎尾款前安排 SGS 第三方验货。",
+        "usageTip": "用“定制原料专采成本”讲清 30% 定金合理性，用“尾款前验货”打消买家怕货不对板的顾虑！"
+      },
+      {
+        "id": "tr-tpl-49",
+        "situation": "9. 婉拒新客 O/A 60 天赊销，抛出 3 单后授信路线图",
+        "expression": "Our credit insurance policy doesn't allow Open Account terms on initial shipments. Let's start with 30% T/T + 70% against B/L copy for the first 3 orders—once we build a solid track record, I'll personally sponsor your application for Sinosure-backed O/A 60 days.",
+        "translation": "我司信用保险政策不允许首单放 O/A 账期。前 3 单我们先按 30% 定金加 70% 见提单副本磨合，建立稳定记录后我亲自为您申请中信保背书的 O/A 60 天。",
+        "usageTip": "把拒绝推给 `credit insurance policy`，再把“我亲自帮你申请账期”作为长期合作的胡萝卜！"
+      },
+      {
+        "id": "tr-tpl-50",
+        "situation": "10. 防指定货代无单放货：争取发货前付尾款或转 CIF",
+        "expression": "Because you're shipping FOB with a nominated forwarder on a first order, our risk control team requires the 70% balance before loading (right after you approve the SGS inspection report). Alternatively, we can handle freight under CIF with 70% against B/L copy—whichever is easier for you.",
+        "translation": "鉴于首次合作走 FOB 指定货代，风控部门要求在您确认 SGS 验货报告后、装柜前付清 70% 尾款；或者改由我司做 CIF 并沿用见提单副本付尾款，您看哪种更方便？",
+        "usageTip": "给两个都保护己方货权的选项让客户二选一，既有专业气场又不让对方觉得被怀疑！"
+      },
+      {
+        "id": "tr-tpl-51",
+        "situation": "11. 拒绝白嫖免开模费：守住先收模费、达量全额退还条款",
+        "expression": "The USD 5,000 tooling cost goes straight to our precision mold shop, so we can't waive it upfront. However, we're happy to write into the contract that the full USD 5,000 will be rebated once your cumulative orders hit 30,000 pcs—making the mold effectively free as you scale.",
+        "translation": "5,000 美元开模费须直接付给精密模具厂，实在无法前期免除。不过我们很乐意写进合同：累计订单达 3 万件时全额退还，起量后相当于免费拥有专属模具。",
+        "usageTip": "把开模费说成「累计达量全额返还的押金」，既过滤骗子又激励客户长期复购！"
+      },
+      {
+        "id": "tr-tpl-52",
+        "situation": "12. 拒绝 1 年固定美元死价：反推季度锁价 + ±2% 汇率联动",
+        "expression": "Locking a fixed USD rate for 12 months exposes both of us to unpredictable FX and commodity swings. A fairer approach our key accounts love is quarterly price locking, paired with an FX band: prices hold steady within ±2% of USD/CNY 7.10, with any excess variance split 50/50.",
+        "translation": "锁死 12 个月固定美元价会让双方暴露在汇率和大宗波动风险下。大客户更认可季度锁价搭配汇率浮动带：以 7.10 为基准 ±2% 内价格不变，超出部分双方各担一半。",
+        "usageTip": "汇率 50/50 共担机制是大客户经理的标配专业武器！"
+      },
+      {
+        "id": "tr-tpl-53",
+        "situation": "13. 婉拒无条件独家代理：绑定年度保底采购量考核",
+        "expression": "We're open to granting you sole distribution rights for Spain, provided it's paired with a mutually agreed annual target (e.g., USD 150,000 in Year 1) after a successful 2-shipment trial. That keeps both sides fully invested in growing the market.",
+        "translation": "我们愿意在顺利合作 2 票试单后授予贵司西班牙独家经销权，前提是配套双方认可的年度目标（如首年 15 万美元），让双方都全力投入做大市场。",
+        "usageTip": "用 “keeps both sides fully invested” 把考核条款说成双赢承诺，优雅又强势！"
+      },
+      {
+        "id": "tr-tpl-54",
+        "situation": "14. 客户临时要加急插单（Rush Order）：守住品质并谈妥加急/空运差价",
+        "expression": "Our standard lead time is 25 days, and cutting corners on QC isn't an option. If you need 1,000 pcs urgently in 14 days, we can authorize weekend overtime for a USD 450 rush surcharge—or air-ship 300 pcs first to bridge your launch while the remaining 700 go by sea.",
+        "translation": "标准交期 25 天，我们绝不为了赶工牺牲质检。若急需 14 天交付 1,000 件，可安排周末加班（加急费 450 美元）；或先空运 300 件救急上架，剩余 700 件走海运省运费。",
+        "usageTip": "“先空运 30% 救急上架 + 剩余 70% 走海运（Split Air/Sea）”是外贸老手最受买家赞赏的救火神策！"
+      },
+      {
+        "id": "tr-tpl-55",
+        "situation": "15. 谈判陷入胶着僵局：用“小步保底试单”破冰成交",
+        "expression": "I hear where you're coming from on budget, and I don't want a 3% gap to hold up a great long-term partnership. How about we meet halfway at USD [Mid Price] for an initial 500-pc trial order so you can verify our quality and turnaround firsthand?",
+        "translation": "我理解您的预算考量，也不想因 3% 的分歧耽误一次优质长期合作。不如各退一步按 [折中价] 先跑一票 500 件试单，让您亲眼验证我司品质与履约速度？",
+        "usageTip": "当分歧仅剩 2%–4% 且客户意向极强时，用 “meet halfway on an initial trial” 干脆利落收网成交！"
+      }
+    ]
+  }
+]

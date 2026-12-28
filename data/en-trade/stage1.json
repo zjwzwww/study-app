@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "tr-s1-01",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "Incoterms 2020",
+    "frontTitle": "EXW (Ex Works) — 工厂交货",
+    "frontSubtitle": "Minimum obligation for Seller; Buyer handles loading, export clearance & main freight",
+    "difficulty": "核心",
+    "coreLogic": "卖方只需在自己工厂/仓库备好货并通知买方自提，费用与风险即刻转移。理论上连装上提货卡车和起运国出口报关都由买方承担，是 11 个术语中卖方责任最小的一个。",
+    "mnemonic": "EXW 卖方躺平厂里交，装车报关海运全归买；出口退税怕出事，其实改做 FCA 更稳妥。",
+    "pitfall": "外贸新人常栽的两个大坑：①名义报 EXW，实操中帮买方货代装货时叉车把货摔坏了——权责扯皮赔死；②中国出口若走 EXW 由买方代理买单报关，卖方拿不到正规报关单，直接丧失出口退税资格，还可能被税务稽查视同内销补税！",
+    "examples": [
+      {
+        "text": "Our unit price is USD 4.80/pc EXW Dongguan Factory, excluding export customs clearance and loading fees.",
+        "translation": "我司单价为东莞工厂 EXW 每件 4.80 美元，不含出口报关及装车费。",
+        "note": "EXW 后必须精确到工厂/仓库地址"
+      },
+      {
+        "text": "Since overseas buyers rarely hold a China export license, we recommend switching from EXW to FCA Shenzhen so we can handle export clearance cleanly.",
+        "translation": "鉴于境外买方通常无中国出口资质，建议将 EXW 改为 FCA 深圳，由我司合规办理出口报关。",
+        "note": "地道老手常用话术，顺手解决退税合规隐患"
+      }
+    ],
+    "tags": ["Incoterms 2020", "EXW", "出口退税坑"]
+  },
+  {
+    "id": "tr-s1-02",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "Incoterms 2020",
+    "frontTitle": "FCA (Free Carrier) — 货交承运人",
+    "frontSubtitle": "Recommended replacement for FOB on containerized sea & air shipments",
+    "difficulty": "核心",
+    "coreLogic": "卖方负责出口报关，并将货物交给买方指定的承运人。交货与风险转移分两种情况：①若约定在卖方工厂交货，卖方负责装上买方提货车即完成交货；②若约定在机场/港口堆场/拼箱仓交货，卖方运到指定点且车上待卸（无需卸货）即转移风险。",
+    "mnemonic": "集装箱/空运选 FCA，卖家管出口报关；厂内交货包上车，送到堆场不用卸。",
+    "pitfall": "做 FOB 拼箱（LCL）或空运时，货物进拼箱仓/货站后尚未装船/装机，若仓库起火受损，FOB 条款下风险仍在卖方！而改用 FCA 则在交给指定货代仓库那一刻风险就干净转移给买方，并可按 Incoterms 2020 约定签发带 On-board 批注的提单满足 L/C 交单。",
+    "examples": [
+      {
+        "text": "For this air shipment, we quote USD 18.20/unit FCA Shanghai Pudong Airport, with export clearance included.",
+        "translation": "本票空运我司报 FCA 上海浦东机场 18.20 美元/台，包含出口报关。",
+        "note": "空运/快递/铁路/整拼箱均适用 FCA"
+      },
+      {
+        "text": "Under FCA our warehouse, we will load the cargo onto your nominated carrier's truck and complete export customs formalities.",
+        "translation": "在 FCA 我司仓库条款下，我们将把货物装上贵司指定承运人的卡车并完成出口报关。",
+        "note": "比 EXW 更适合需要正常核销退税的中国出口商"
+      }
+    ],
+    "tags": ["Incoterms 2020", "FCA", "空运与拼箱"]
+  },
+  {
+    "id": "tr-s1-03",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "Incoterms 2020",
+    "frontTitle": "FOB (Free On Board) — 装运港船上交货",
+    "frontSubtitle": "Sea & inland waterway only; Seller clears export and loads goods on board vessel",
+    "difficulty": "核心",
+    "coreLogic": "仅适用于海运及内河运输！卖方承担货物在指定装运港装上买方指派船只（on board the vessel）前的一切费用（拖车、报关、起运港港杂费）与风险；货物装上船后，海运费、保险费及全程运输风险全部转移给买方。",
+    "mnemonic": "FOB 仅限海运走，装运港船上切风险；海运订舱买家管，起运港杂卖家兜。",
+    "pitfall": "FOB 新手赔钱两大重灾区：①客户指定货代（Nominated Forwarder）高报起运港 FOB Local Charges（如文件费、THC 乱加价），报 FOB 价前必须核算好当地港杂并警惕小货量拼箱高额进仓费；②FOB + 客户指定货代 + 后 T/T 尾款极易遭遇无单放货！",
+    "examples": [
+      {
+        "text": "Our quotation is USD 12.50/pc FOB Ningbo based on a full 20'GP container; LCL shipments will incur an extra USD 350 local handling fee.",
+        "translation": "我司报价为宁波港 FOB 每件 12.50 美元（按 20 尺整柜测算）；若走拼箱将额外收取 350 美元起运港操作费。",
+        "note": "小批量报 FOB 务必写明拼箱操作费，否则单票白干还倒贴！"
+      },
+      {
+        "text": "Under FOB Shenzhen, risk transfers to the buyer once the container is placed on board the vessel.",
+        "translation": "在 FOB 深圳条款下，集装箱装船后风险即转移至买方。",
+        "note": "FOB 后跟装运港名称，切勿写成目的港"
+      }
+    ],
+    "tags": ["Incoterms 2020", "FOB", "港杂费坑"]
+  },
+  {
+    "id": "tr-s1-04",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "Incoterms 2020",
+    "frontTitle": "CFR (Cost and Freight) — 成本加运费",
+    "frontSubtitle": "Seller pays ocean freight to POD; Buyer bears transit risk & arranges insurance",
+    "difficulty": "核心",
+    "coreLogic": "仅适用于海运！卖方负责出口报关、订舱并支付运至指定目的港的海运费（Cost + Ocean Freight），但**风险转移节点仍在装运港船上**（与 FOB 一致），海运保险由买方自行购买。CFR 属于典型的「费用点与风险点分离」条款。",
+    "mnemonic": "CFR 卖家多包海运费，但不含保险风险仍船上切；装船立刻发通知，漏发害人漏保卖家赔！",
+    "pitfall": "CFR 超级隐蔽的赔钱雷区：**卖方装船后必须第一时间向买方发送装船通知（Shipping Advice）**！如果卖方拖延或忘记通知装船信息（船名、提单号、开船日、货值），导致买方来不及购买海运保险而货物在海上沉船受损，依法由卖方承担全额货损赔偿！",
+    "examples": [
+      {
+        "text": "We can offer USD 13.80/pc CFR Rotterdam, valid for 10 days subject to ocean freight adjustments.",
+        "translation": "我司可报 CFR 鹿特丹每件 13.80 美元，有效期 10 天（视海运费波动而定）。",
+        "note": "海运费暴涨暴跌期，报 CFR/CIF 务必加注运费波动提示"
+      },
+      {
+        "text": "Please find below the Shipping Advice for your CFR shipment so you can arrange marine insurance immediately.",
+        "translation": "以下为您 CFR 货物的装船通知，请尽快据此安排海运保险。",
+        "note": "发完 Shipping Advice 留存邮件底稿，彻底免除漏保追责"
+      }
+    ],
+    "tags": ["Incoterms 2020", "CFR", "装船通知坑"]
+  },
+  {
+    "id": "tr-s1-05",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "Incoterms 2020",
+    "frontTitle": "CIF (Cost, Insurance and Freight) — 成本加保险费、运费",
+    "frontSubtitle": "Sea only; Seller buys minimum marine insurance (ICC-C) at 110%, risk passes on board",
+    "difficulty": "核心",
+    "coreLogic": "仅适用于海运！卖方承担起运港出口报关、运至目的港海运费及基础海运保险（按 Incoterms 2020 默认最低险别 ICC Clause C、按合同价 110% 投保）。**核心真相：CIF 是装运合同而非到达合同，风险在装运港装上船时即转移给买方！**",
+    "mnemonic": "CIF 海运加运保，最低 C 险保一百一（110%）；船上已把风险切，途中受损买方找险司赔。",
+    "pitfall": "新手两大高频翻车坑：①误以为 CIF 要包赔海运途中的一切货损——错！装船后风险已归买方，只需协助买方凭保单向保险公司索赔；②客户把 CIF 当成送货上门，到港后拒绝支付目的港码头杂费（Port Charges）——报价时务必注明“CIF excludes destination port charges, customs duties, and local delivery”。",
+    "examples": [
+      {
+        "text": "Our price is USD 14.10/pc CIF Hamburg, covering ocean freight and ICC (C) marine insurance at 110% of invoice value.",
+        "translation": "我司报价为 CIF 汉堡每件 14.10 美元，含海运费及按发票金额 110% 投保的协会平安险（C 险）。",
+        "note": "如需一切险（All Risks / ICC-A），需在报价中写明并加计保费"
+      },
+      {
+        "text": "Please note CIF covers transit to the named port only; destination terminal handling and import customs clearance are for the buyer's account.",
+        "translation": "请注意 CIF 仅含至目的港的运保费，目的港码头操作费及进口清关由买方承担。",
+        "note": "提前一句澄清，挡掉 90% 目的港费用扯皮"
+      }
+    ],
+    "tags": ["Incoterms 2020", "CIF", "风险划分"]
+  },
+  {
+    "id": "tr-s1-06",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "Incoterms 2020",
+    "frontTitle": "CPT (Carriage Paid To) — 运费付至",
+    "frontSubtitle": "Multimodal / Air equivalent of CFR; risk passes when handed to first carrier",
+    "difficulty": "高频",
+    "coreLogic": "适用于任何运输方式（空运、铁路、多式联运、集装箱海运）！相当于多式联运版的 CFR：卖方负责出口报关并支付运至指定目的地的运费，但**风险在起运地将货物交给第一承运人（first carrier）时就已转移给买方**。",
+    "mnemonic": "CPT 是多式联运版 CFR：运费付到目的地，风险早在起运地交给第一承运人就切完。",
+    "pitfall": "做空运或中欧班列报价时，新手常脱口而出报成“CFR Frankfurt Airport”——大错特错！CFR/CIF/FOB 法律上只能用于海运，空运/铁路包运费不含保险规范写法是「CPT Frankfurt Airport」，且同样须第一时间发发运通知提醒买方投保！",
+    "examples": [
+      {
+        "text": "For air freight to Germany, we quote USD 24.50/unit CPT Frankfurt Airport; transit insurance is to be arranged by the buyer.",
+        "translation": "发往德国空运我司报 CPT 法兰克福机场每台 24.50 美元，运输保险由买方自行安排。",
+        "note": "空运含运费不含保险的标准专业写法"
+      }
+    ],
+    "tags": ["Incoterms 2020", "CPT", "空运术语"]
+  },
+  {
+    "id": "tr-s1-07",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "Incoterms 2020",
+    "frontTitle": "CIP (Carriage and Insurance Paid To) — 运费和保险费付至",
+    "frontSubtitle": "Incoterms 2020 key change: Seller MUST buy All-Risks (ICC Clause A) insurance!",
+    "difficulty": "高频",
+    "coreLogic": "适用于任何运输方式（尤其推荐集装箱海运、高货值空运与中欧班列）！卖方支付至目的地的运费及运输保险，风险在起运地交第一承运人时转移。**Incoterms 2020 重大变动：CIP 强制要求卖方投保最高险别「ICC Clause A（一切险）」，而 CIF 仍仅需最低险别 C 险！**",
+    "mnemonic": "CIP 是全能版 CIF，2020 新规强制上最高 A 险（一切险），高货值空运/集装箱最规范！",
+    "pitfall": "用老黄历套新规会直接赔钱：许多业务员以为 CIP 和 CIF 保费一样便宜，按 C 险核算报价，结果按 Incoterms 2020 强制要买一切险（ICC-A），遇货损若未买 A 险，卖方需自掏腰包赔付差额！报价时务必按一切险费率算成本。",
+    "examples": [
+      {
+        "text": "Under Incoterms 2020 CIP Chicago, we include multimodal freight and ICC (A) all-risks cargo insurance at 110% of contract value.",
+        "translation": "按 2020 版通则 CIP 芝加哥条款，我司报价含多式联运运费及按合同额 110% 投保的协会一切险（A 险）。",
+        "note": "明确写明 Incoterms 2020 展现一线专业度"
+      }
+    ],
+    "tags": ["Incoterms 2020", "CIP", "ICC-A险"]
+  },
+  {
+    "id": "tr-s1-08",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "Incoterms 2020",
+    "frontTitle": "DAP (Delivered at Place) — 目的地交货",
+    "frontSubtitle": "Seller delivers ready for unloading at named place; Buyer handles import clearance & duty",
+    "difficulty": "核心",
+    "coreLogic": "适用于任何运输方式，属于**真正的到达合同**：卖方承担全程运输费用与运输风险，直到把货物运抵买方指定目的地（如海外仓库门口）处于待卸状态（on the arriving means of transport ready for unloading）才转移风险。**卖方不负责卸货，也不承担目的国进口清关和关税！**",
+    "mnemonic": "DAP 送货到门口，全程风险卖家兜；到达车上不负责卸，进口清关关税买家掏。",
+    "pitfall": "DAP 致命暗坑：如果买方在目的国拖延办理进口清关导致集装箱滞留港口，产生高额滞港滞箱费（D&D）或查验费，谁承担？合同里务必写明“Buyer is responsible for timely import clearance and any demurrage/detention caused by customs delay”！否则买方赖账卡住卡车送货。",
+    "examples": [
+      {
+        "text": "We quote USD 16.40/pc DAP your warehouse in Dallas, excluding unloading, import customs clearance, and US import duties.",
+        "translation": "我司报 DAP 贵司达拉斯仓库每件 16.40 美元，不含卸货、进口清关及美国进口关税。",
+        "note": "发快递（DHL/FedEx）给客户包运费不包税，实质就是 DAP！"
+      }
+    ],
+    "tags": ["Incoterms 2020", "DAP", "到达合同"]
+  },
+  {
+    "id": "tr-s1-09",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "Incoterms 2020",
+    "frontTitle": "DPU (Delivered at Place Unloaded) — 卸货地交货",
+    "frontSubtitle": "Renamed from DAT in 2020; the ONLY Incoterm requiring Seller to unload at destination",
+    "difficulty": "高频",
+    "coreLogic": "由 2010 版的 DAT（运输终端交货）在 Incoterms 2020 正式更名为 DPU，将卸货地点从“码头/终端”拓宽到“任何约定地点”。它是 **11 个术语中唯一要求卖方在目的地承担卸货费用与卸货过程风险**的术语！进口清关与关税仍由买方负责。",
+    "mnemonic": "DPU 唯一包卸货（Unloaded），2020 由 DAT 改名来；清关缴税仍归买，卸货吊装风险卖家扛。",
+    "pitfall": "卖大型机械设备或重货时，客户要求做 DPU 送到其工厂并卸下车——如果你没确认对方现场有没有重型叉车/吊机，卡车开到门口卸不下来产生高额等待费、租吊车费，且卸货滑落摔坏设备全算卖方赔！做 DPU 前务必先核实目的地卸货条件并把吊装费算进报价。",
+    "examples": [
+      {
+        "text": "Under DPU Rotterdam Terminal, we cover transit and terminal unloading, while import customs clearance and VAT remain the buyer's responsibility.",
+        "translation": "在 DPU 鹿特丹终端条款下，我司承担运费及终端卸货费，进口清关与增值税仍由买方负责。",
+        "note": "确认买方具备卸货条件再接 DPU，否则建议改 DAP"
+      }
+    ],
+    "tags": ["Incoterms 2020", "DPU", "卸货风险"]
+  },
+  {
+    "id": "tr-s1-10",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "Incoterms 2020",
+    "frontTitle": "DDP (Delivered Duty Paid) — 完税后交货",
+    "frontSubtitle": "Maximum obligation for Seller: freight, import clearance, duties & VAT all included",
+    "difficulty": "核心",
+    "coreLogic": "11 个术语中卖方义务与风险最大的术语！卖方包办出口报关、国际干线运输、目的国**进口清关、缴纳进口关税与增值税（VAT/GST）**并送达指定目的地（待卸状态），全程风险直至送抵买方门口才转移。",
+    "mnemonic": "DDP 卖家全包送到家，连清关带关税 VAT 全扛下；欧美无本地税号千万别瞎接！",
+    "pitfall": "外贸界赔掉底裤第一大深坑：①很多国家（如欧盟/英国/美国）要求进口商（IOR）具备当地税号/EORI/Bond 才能清关，且欧美对华常有突发性**高额加征关税/反倾销税（301 关税等）**，盲目给客户报固定 DDP 价结果关税翻倍直接血亏！②若走“双清包税灰色渠道”被查扣整柜血本无归！接 DDP 务必先找专业货代核死 HS 税率并加注“subject to tariff changes”。",
+    "examples": [
+      {
+        "text": "Our DDP Amazon FBA warehouse quote includes ocean freight, US customs clearance, current Section 301 tariffs, and truck delivery, valid for 7 days.",
+        "translation": "我司报 DDP 亚马逊 FBA 仓价格含海运、美国清关、现行 301 关税及卡派，有效期 7 天。",
+        "note": "跨境电商 B2B 客户极爱问 DDP，务必锁定税率变动免责条款"
+      },
+      {
+        "text": "Since we are not registered for local VAT in your country, we suggest DAP instead of DDP so you can reclaim import VAT locally.",
+        "translation": "鉴于我司未在贵国注册本地增值税号，建议由 DDP 改为 DAP，贵司还可正常抵扣进口增值税。",
+        "note": "极高明的话术：替客户算“能抵扣 VAT”的账，轻松把 DDP 劝回 DAP！"
+      }
+    ],
+    "tags": ["Incoterms 2020", "DDP", "关税风险"]
+  },
+  {
+    "id": "tr-s1-11",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "Incoterms 2020",
+    "frontTitle": "FAS (Free Alongside Ship) — 船边交货",
+    "frontSubtitle": "Sea only; Seller places goods alongside vessel at POL (for bulk / heavy machinery)",
+    "difficulty": "高频",
+    "coreLogic": "仅适用于海运与内河运输，专用于散装货（煤炭、谷物、钢材）或超大件不装集装箱的件杂货。卖方办妥出口清关并将货物放置到买方指定船只的船边码头或驳船上，即完成交货，**不含装船吊装费**。",
+    "mnemonic": "FAS 散货船边交，出口报关卖家包；吊装上船归买家，集装箱货千万别用它。",
+    "pitfall": "集装箱货物根本无法直接堆在“船边”交接（必须提前交进集装箱堆场 CY），若对集装箱货错用 FAS，货物放在堆场期间的风险归属会陷入法律真空！集装箱货请用 FCA 或 FOB。",
+    "examples": [
+      {
+        "text": "For the 40-ton steel coils shipped by breakbulk vessel, we quote USD 680/MT FAS Tianjin Port.",
+        "translation": "针对散杂船出运的 40 吨钢卷，我司报价为天津港 FAS 每公吨 680 美元。",
+        "note": "仅用于散货船（Breakbulk / Bulk Carrier）大宗贸易"
+      }
+    ],
+    "tags": ["Incoterms 2020", "FAS", "散杂货"]
+  },
+  {
+    "id": "tr-s1-12",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "Incoterms 2020",
+    "frontTitle": "Incoterms 2020 费用与风险分界总览（E/F/C/D 四组心法）",
+    "frontSubtitle": "4 Maritime-only terms (FAS/FOB/CFR/CIF) vs 7 Any-mode terms; C-group split rule",
+    "difficulty": "核心",
+    "coreLogic": "11 大术语分两类运输方式：4 个仅限海运（FAS/FOB/CFR/CIF），7 个全运输方式通用（EXW/FCA/CPT/CIP/DAP/DPU/DDP）。四组演进逻辑：E 组厂内交 → F 组起运地交买方承运人 → **C 组费用延至目的港/地但风险仍在起运港/地转移（两节点分离！）** → D 组真正到达合同，全程费用风险直达目的地。",
+    "mnemonic": "水运四兄弟 FAS/FOB/CFR/CIF；其余七个海陆空全通；C 组独有“费到目的、险留起运”双分离！",
+    "pitfall": "报价表最常见低级失误：①只写价格和术语不写地点（如只写 “USD 10 FOB” 没写哪个港口）；②只写 “Incoterms” 没标版本（务必标注 `Incoterms® 2020`，因为 2010 与 2020 的 CIP 险别和 DPU/DAT 名称不同！）。",
+    "examples": [
+      {
+        "text": "All prices are quoted in USD under Incoterms® 2020; sea freight terms are strictly based on named ports.",
+        "translation": "所有价格均按《2020 年国际贸易术语解释通则》以美元计价，海运术语严格以指定港口为准。",
+        "note": "正式合同与 PI 底部务必加注 Incoterms® 2020 版本声明"
+      }
+    ],
+    "tags": ["Incoterms 2020", "术语总览", "C组分离"]
+  },
+  {
+    "id": "tr-s1-13",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "结算与付款",
+    "frontTitle": "100% T/T in Advance (Full Prepayment)",
+    "frontSubtitle": "Safest term for small orders, trial shipments & highly customized goods",
+    "difficulty": "核心",
+    "coreLogic": "买方在卖方排产或发货前，通过银行电汇一次性付清 100% 全额货款。最适用于 USD 5,000 以下小额试单、现货快发单、或带客户专属 Logo/模具的不可转售定制品。",
+    "mnemonic": "小单现货全预付，省掉两笔中转费，资金零风险最省心。",
+    "pitfall": "小额订单若签成 30% 定金 + 70% 尾款分两次电汇，光两次国际电汇银行手续费就会吃掉 USD 70–100！老手都会借“帮客户省一次银行手续费”为由，优雅谈成 USD 3,000 以下 100% T/T in advance！",
+    "examples": [
+      {
+        "text": "For trial orders under USD 3,000, we require 100% T/T in advance to help both sides save duplicate bank transfer fees.",
+        "translation": "3,000 美元以下的试单我司需 100% 前 T/T 预付，这也能帮双方省去重复的银行电汇手续费。",
+        "note": "站在“替客户省手续费”角度提全款，接受度极高"
+      }
+    ],
+    "tags": ["付款方式", "前T/T", "试单谈判"]
+  },
+  {
+    "id": "tr-s1-14",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "结算与付款",
+    "frontTitle": "30% T/T Deposit + 70% Against Copy of B/L",
+    "frontSubtitle": "Industry standard split payment balancing Buyer trust & Seller title control",
+    "difficulty": "核心",
+    "coreLogic": "外贸界使用率最高的黄金付款条款：下单收 30% 定金覆盖备料及弃货风险，出货取得提单后发扫描副本（B/L Copy）给客户验明已装船，客户付清 70% 尾款后，卖方再寄正本提单或做电放（Telex Release）。",
+    "mnemonic": "三成定金防毁单，七成见副不给正；款到公司公账上，再寄正本或电放。",
+    "pitfall": "致命两坑：①合同里绝不能少写 `copy of` 三个词——写成 `against B/L` 或 `against original B/L` 等于没收钱先交货权！②如果遇到客户指定货代（FOB）或高风险目的港（如允许无正本提单提货的南美部分港口），30/70 见提单副本依然不安全，必须改发货前付清！",
+    "examples": [
+      {
+        "text": "Payment Terms: 30% T/T deposit upon PI confirmation, 70% balance against scanned copy of B/L within 7 days of vessel departure.",
+        "translation": "付款条款：确认 PI 付 30% 定金，开船后 7 天内见提单扫描副本付清 70% 尾款。",
+        "note": "加上 within 7 days of vessel departure 防止客户故意拖到船靠港才打款！"
+      }
+    ],
+    "tags": ["付款方式", "30/70 T/T", "提单控货"]
+  },
+  {
+    "id": "tr-s1-15",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "结算与付款",
+    "frontTitle": "Balance Before Shipment (Pre-shipment T/T)",
+    "frontSubtitle": "Essential shield for FOB nominated forwarders, air freight & custom-branded cargo",
+    "difficulty": "高频",
+    "coreLogic": "30% 定金排产，大货完工验货合格后、**装柜发货之前付清 70% 尾款**。特别适用于：①走空运（空运单 AWB 非物权凭证，货到机场收货人凭身份证就能提走！）；②走客户指定货代；③深度定制无法转卖给第三方的产品。",
+    "mnemonic": "空运无货权、指定货代险、定制难转卖，尾款必须装柜发货前结清！",
+    "pitfall": "无数新人栽在「空运 + 70% 见空运单副本付尾款」！**空运提单（AWB）不是物权凭证**，货飞到目的机场后收货人根本不需要正本 AWB 就能直接清关提走，尾款瞬间变死账！走空运/国际快递一律要求 100% 发货前结清！",
+    "examples": [
+      {
+        "text": "Since this order ships by air freight and carries your custom logo, the 70% balance must be settled prior to dispatch after your QC inspection approval.",
+        "translation": "鉴于本单走空运且印有贵司定制 Logo，70% 尾款须在贵司验货合格后、发货前结清。",
+        "note": "搭配“欢迎发大货实拍/派人验货”打消买家付款顾虑"
+      }
+    ],
+    "tags": ["付款方式", "发货前尾款", "空运风控"]
+  },
+  {
+    "id": "tr-s1-16",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "结算与付款",
+    "frontTitle": "Irrevocable L/C at Sight — 不可撤销即期信用证",
+    "frontSubtitle": "Bank credit governed by UCP 600; Issuing Bank pays upon compliant presentation",
+    "difficulty": "核心",
+    "coreLogic": "由买方银行（开证行 Issuing Bank）出具的书面有条件付款承诺，适用国际惯例 UCP 600。只要卖方在有效期内提交**完全符合信用证条款（单证一致、单单一致）**的全套单据，即便买方反悔不想要货，开证行也必须无条件在见单 5 个银行工作日内付款！",
+    "mnemonic": "信用证靠银行信，见单相符必付款；只认单据不认货，审证改证在产前。",
+    "pitfall": "信用证三大隐形深坑：①L/C 银行费用高（通知费、审单费、议付费、不符点费），通常只建议 **USD 30,000–50,000 以上大单**接受 L/C；②孟加拉/巴基斯坦/非洲小银行信誉极差，哪怕单证相符也可能恶意拖延拒付，须要求加具保兑（Confirmed L/C）或一流大行开立；③装船前不仔细审证，交单出现不符点等于银行信用失效！",
+    "examples": [
+      {
+        "text": "We accept 100% irrevocable L/C at sight issued by a top-tier international bank, with all banking charges outside China for Applicant's account.",
+        "translation": "我司接受国际一流银行开立的 100% 不可撤销即期信用证，中国境外一切银行费用由开证申请人承担。",
+        "note": "务必约定境外银行费用由买方（Applicant）承担"
+      }
+    ],
+    "tags": ["付款方式", "即期信用证", "UCP 600"]
+  },
+  {
+    "id": "tr-s1-17",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "结算与付款",
+    "frontTitle": "Usance L/C & Fake Usance L/C — 远期信用证与假远期",
+    "frontSubtitle": "Deferred payment (30/60/90 days after B/L date) vs Buyer-funded discount",
+    "difficulty": "高频",
+    "coreLogic": "远期信用证（Usance L/C，如 60 days after B/L date）指银行审核单据相符后先「承兑（Acceptance）」，到期日再付款，相当于卖方给买方提供带银行担保的账期。**假远期信用证（Usance L/C Payable at Sight）**则规定由买方承担贴现利息，卖方交单即可按即期全额收钱！",
+    "mnemonic": "真远期卖家等账期、算利息进单价；假远期贴现息买家出、卖家即期照拿全款。",
+    "pitfall": "接真远期 L/C（如 90 天）的新手常忘记把 **90 天资金占用利息 + 汇率贬值风险**算进报价单里，结果原本 5% 的利润被银行贴现息和汇率波动全吞光！报价时遇到远期 L/C 必须把财务成本加上去（通常每 30 天加 0.8%–1.5%），或要求开成假远期由买方承担贴现息。",
+    "examples": [
+      {
+        "text": "If you require a 60-day usance L/C, please note our unit price will be adjusted by 1.5% to cover financing costs, unless issued as a usance L/C payable at sight with discount interest for Buyer's account.",
+        "translation": "若需 60 天远期信用证，单价将上调 1.5% 以覆盖融资成本；除非开立买方承担贴现息的假远期信用证。",
+        "note": "地道外贸老手谈账期资金成本的教科书级话术"
+      }
+    ],
+    "tags": ["付款方式", "远期信用证", "资金成本"]
+  },
+  {
+    "id": "tr-s1-18",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "结算与付款",
+    "frontTitle": "L/C Discrepancies & Amendment — 信用证不符点与改证",
+    "frontSubtitle": "Zero-tolerance spelling/date checks, USD 80–150 discrepancy fees & amendment control",
+    "difficulty": "核心",
+    "coreLogic": "信用证交单实行极其严苛的「表面相符」原则：哪怕客户公司地址拼错一个字母、提单晚交超过最迟装运日（Latest Shipment Date）一天、或漏盖一个印章，即构成**不符点（Discrepancy）**。一旦产生不符点，开证行有权拒付（除非买方书面接受不符点）并每套单据扣 USD 80–150 不符点费！",
+    "mnemonic": "信用证审单像素级，多错一字变不符；发现难办提前改（Amendment），死等交单必挨宰。",
+    "pitfall": "做 L/C 两大血泪坑：①收到信用证草本（L/C Draft）不核对“最迟装运期、交单期（默认装船后 21 天内）、分批/转运（Partial Shipment / Transshipment）、软条款”就贸然排产；②发现错证后没有要求买方发正式银行改证（L/C Amendment），轻信客户邮件口头说“没关系到时候我接受不符点”——行情一跌客户翻脸不认账！",
+    "examples": [
+      {
+        "text": "Please review our L/C checklist and arrange an official bank amendment to extend the latest shipment date by 10 days and allow transshipment.",
+        "translation": "请查收我司审证清单，并安排银行正式改证，将最迟装运日延后 10 天并允许转运。",
+        "note": "开证前先让客户发 L/C Draft 预审，可省去昂贵的改证费！"
+      }
+    ],
+    "tags": ["付款方式", "信用证不符点", "审证改证"]
+  },
+  {
+    "id": "tr-s1-19",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "结算与付款",
+    "frontTitle": "D/P (Documents Against Payment) — 付款交单",
+    "frontSubtitle": "Collection via banks (commercial credit ONLY — bank does NOT guarantee payment!)",
+    "difficulty": "核心",
+    "coreLogic": "托收方式之一，分即期 D/P at Sight 与远期 D/P after Sight：卖方发货后将全套正本单据通过托收行寄给买方当地代收行，指示银行「买方付清货款才交出正本提单」。**核心本质：D/P 是纯商业信用，银行只当邮差不承担任何付款担保责任！**",
+    "mnemonic": "D/P 银行只递单、绝不担保付货款；买方拒付货滞港，远期 D/P 欧美还易变 D/A！",
+    "pitfall": "外贸界三大 D/P 致命暗坑：①货物已运到目的港，买方突然反悔拒付赎单，卖方不仅一分钱拿不到，还要背负天价往返海运费和目的港滞港费（D&D）！②**远期 D/P（D/P 60 days）在欧美及南美银行惯例中往往直接按 D/A 放单**，买方签字不付钱就把货提走了！做 D/P 务必收 20%-30% 前 T/T 定金 + 仅做即期 D/P at sight + 投保中信保！",
+    "examples": [
+      {
+        "text": "We do not accept pure D/P for new accounts, but we can consider 30% T/T deposit plus 70% D/P at sight covered by Sinosure credit insurance.",
+        "translation": "新客户我司不接受纯 D/P，但可考虑 30% 前 T/T 定金加 70% 即期 D/P（需投保中信保）。",
+        "note": "30% T/T + 70% D/P at sight 能有效覆盖退运成本，大幅降低拒付风险"
+      }
+    ],
+    "tags": ["付款方式", "D/P托收", "商业信用坑"]
+  },
+  {
+    "id": "tr-s1-20",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "结算与付款",
+    "frontTitle": "D/A (Documents Against Acceptance) — 承兑交单",
+    "frontSubtitle": "High-risk term: Buyer gets Original B/L simply by signing acceptance of a time draft",
+    "difficulty": "高频",
+    "coreLogic": "远期托收方式：代收行无需收到一分钱，只要买方在远期汇票上签字「承兑（承诺到期日付款）」，银行就把全套正本提单交给买方提货。货物一旦被提走，卖方手里只剩一张商业汇票，完全丧失货权控制！",
+    "mnemonic": "D/A 签字就拿单，货权瞬间全撒手；风险堪比纯赊销，没有信保绝不接。",
+    "pitfall": "新手极易把 D/A 误认为“有银行介入很安全”——大错特错！D/A 银行不担保买方到期履约，风险几乎等同于 O/A 赊销！除非是合作多年且通过中信保（Sinosure）授信额度审批的优质大买家，否则对新客户坚决拒绝 D/A！",
+    "examples": [
+      {
+        "text": "D/A 60 days is only available to long-term partners once their credit limit is approved by our export credit insurer (Sinosure).",
+        "translation": "D/A 60 天仅对经我司出口信用保险（中信保）批复授信额度的长期合作客户开放。",
+        "note": "用“中信保批额度”做挡箭牌，拒绝高危账期既专业又体面"
+      }
+    ],
+    "tags": ["付款方式", "D/A承兑交单", "高危收汇"]
+  },
+  {
+    "id": "tr-s1-21",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "结算与付款",
+    "frontTitle": "O/A (Open Account) — 赊销账期（Net 30 / 60 / 90）",
+    "frontSubtitle": "Ship & release title first, collect later; common with Walmart/Aldi-tier big retailers",
+    "difficulty": "核心",
+    "coreLogic": "先发货并直接给正本单据或电放让买方提货，买方在约定账期（如 O/A 60 days from B/L date / Net 30 after receipt）后通过 T/T 付款。欧美大型商超、上市品牌商采购高度依赖 O/A，是外贸大客户进阶必经门槛。",
+    "mnemonic": "大买家标配 O/A 账期，先货后款零控货；没有中信保限额审批，千万别裸奔放账！",
+    "pitfall": "做 O/A 两大保命铁律：①必须明确账期起算点——写 `O/A 60 days from B/L date`（从开船日算），绝不要含糊写成 `60 days after arrival / warehouse receipt`（海运延误+清关慢能白白多拖 40 天！）；②必须提前查买方资信并投保「中信保（Sinosure）」，且严格遵守限额与出运申报时效，漏报一天出险拒赔！",
+    "examples": [
+      {
+        "text": "We can offer O/A 60 days from B/L date up to USD 100,000 once Sinosure approves your credit limit.",
+        "translation": "待中信保批复贵司信用额度后，我司可提供提单日起 60 天、上限 10 万美元的 O/A 账期。",
+        "note": "起算日锚定 B/L date + 设定信用上限（Credit Limit）"
+      }
+    ],
+    "tags": ["付款方式", "O/A赊销", "中信保"]
+  },
+  {
+    "id": "tr-s1-22",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "结算与付款",
+    "frontTitle": "PayPal / Western Union / Wise — 样品费与小额收款",
+    "frontSubtitle": "Fast low-value settlement; watch PayPal 4.4% fees & buyer chargeback disputes",
+    "difficulty": "高频",
+    "coreLogic": "收取 USD 50–1,000 样品费或快递费时，走传统公账 T/T 银行中转费太高且慢，行业常采用 PayPal、Western Union（西联汇款）、Wise 或阿里信保链接收款，几分钟到账。",
+    "mnemonic": "样品小钱走 PayPal/西联快，但大货绝不用 PayPal（手续费高防拒付）！",
+    "pitfall": "PayPal 两大经典赔钱坑：①PayPal 跨境商业收款扣约 **4.4% + $0.30** 手续费外加提现费，发样品发票时须注明额外加 5% 手续费由买方承担；②**绝对不要用 PayPal 收大额货款**！PayPal 高度偏向买家，买家收货后 180 天内若恶意发起 Dispute/Chargeback，资金会被立刻冻结且跨境举证胜率极低！",
+    "examples": [
+      {
+        "text": "For the USD 120 sample and courier fee, you may pay via PayPal (please add 5% PayPal handling fee) or Wise for instant confirmation.",
+        "translation": "120 美元的样品及快递费您可通过 PayPal（请另加 5% 手续费）或 Wise 支付以便即时确认。",
+        "note": "收样品费后务必保存快递单号与签收底单（POD）防 PayPal 争议"
+      }
+    ],
+    "tags": ["付款方式", "样品费", "PayPal避坑"]
+  },
+  {
+    "id": "tr-s1-23",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "结算与付款",
+    "frontTitle": "Bank Charges (OUR / SHA / BEN) & MT103 汇款水单",
+    "frontSubtitle": "Preventing mysterious USD 30–60 short payments & verifying real wire transfers",
+    "difficulty": "核心",
+    "coreLogic": "国际电汇（SWIFT）扣费分三种指令：**OUR**（汇款人承担所有汇出及中转行费用，收款人全额到账）；**SHA**（共同承担，中转行费用从货款里扣 USD 20–50）；**BEN**（全部费用从货款扣除）。**MT103** 是银行真实发出的 SWIFT 汇款报文凭证，含唯一追踪码（UETR）。",
+    "mnemonic": "PI 必写费用 OUR（全额到账防少钱）；水单要看 MT103，真钱入公账再排产！",
+    "pitfall": "两大高频实战坑：①不写 `OUR` 导致每票货款少到 USD 35–60，年底财务对账一堆烂尾差额；②骗子用 PS 伪造网银转账申请截图（Payment Confirmation）催你立刻发空运急货——申请截图随时可撤单！真汇款要看带 SWIFT 报文编号的 **MT103**，且大货发货前必须等财务确认实收入账！",
+    "examples": [
+      {
+        "text": "Please select 'OUR' for bank charges so the net amount arrives in full, and share the SWIFT MT103 copy once wired.",
+        "translation": "汇款时银行费用请选择 'OUR' 以确保净额全额到账，汇出后烦请提供 SWIFT MT103 水单副本。",
+        "note": "MT103 可直接用于银行追踪卡在中转行的货款"
+      }
+    ],
+    "tags": ["付款方式", "OUR费用", "MT103验真"]
+  },
+  {
+    "id": "tr-s1-24",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "结算与付款",
+    "frontTitle": "外贸收汇方式安全天梯 & 阶梯授信风控策略",
+    "frontSubtitle": "100% Prepay > 30/70 Pre-ship > Sight L/C > 30/70 B/L Copy > D/P > D/A > O/A",
+    "difficulty": "核心",
+    "coreLogic": "按卖方收汇安全度从高到低排序：①100% 前 T/T → ②30% 定金 + 70% 发货前付清 → ③一流银行即期不可撤销 L/C → ④30% 定金 + 70% 见提单副本（己方控货）→ ⑤即期 D/P → ⑥远期 L/C → ⑦D/A → ⑧纯 O/A 赊销。成熟外贸团队对新老客采取「阶梯解锁」：首单 100% 或 30/70 控货，稳定合作 3 单且查清资信后再谈账期。",
+    "mnemonic": "安全天梯：全预付 > 发货前结清 > 即期L/C > 30/70见副本 > 即期D/P > D/A > O/A。",
+    "pitfall": "新手谈单最易犯的致命错误：被客户“我有 50 万美金大单但只做 O/A 90 天”的大饼冲昏头脑，直接跳过背调和中信保裸奔发货！记住：**不收钱的“大单”不是订单，是把工厂送进火坑的定时炸弹**！",
+    "examples": [
+      {
+        "text": "Our credit ladder starts with 30% T/T + 70% against B/L copy for the first 3 shipments; afterward we can apply for Sinosure-backed O/A terms.",
+        "translation": "我司授信阶梯为前 3 票采用 30% 定金加 70% 见提单副本，后续稳定合作后即可为您申请中信保支持的 O/A 账期。",
+        "note": "给客户明确的合作升级路线图，既守底线又留住大买家"
+      }
+    ],
+    "tags": ["付款方式", "收汇风控", "阶梯授信"]
+  },
+  {
+    "id": "tr-s1-25",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "外贸核心单证",
+    "frontTitle": "PI (Proforma Invoice) — 形式发票",
+    "frontSubtitle": "Preliminary invoice issued before shipment to trigger deposit & L/C opening",
+    "difficulty": "核心",
+    "coreLogic": "卖方在成交确认后、大货生产前签发给买方的「准合同/预估发票」，买方凭 PI 向银行购汇打定金或申请开立信用证。必备要素：买卖双方完整抬头、品名规格、数量单价总价、Incoterms 术语、交期、付款条款、完整公账收款信息与双方签章。",
+    "mnemonic": "PI 下单前先发，催定金开信用证全靠它；品名价格银行账，有效期加防诈骗！",
+    "pitfall": "PI 签发两大赔钱坑：①发完 PI 忘记加注**防邮箱黑客篡改收款账号声明**（外贸钓鱼黑客专挑发 PI 节点冒充业务员发假银行账号，客户一旦转错几万美金血本无归！）；②PI 里没写清「报价/交期从定金实际入账日起算」，客户拖 20 天才打定金却要求按原日期交货导致违约！",
+    "examples": [
+      {
+        "text": "Please find attached Proforma Invoice #PI-20260418 for your confirmation and 30% deposit remittance. Kindly sign and return a stamped copy.",
+        "translation": "附件为形式发票 #PI-20260418，请确认并安排 30% 定金汇款，烦请签字盖章回传。",
+        "note": "务必让买方签字盖章回传，PI 才具备完整法律约束力"
+      },
+      {
+        "text": "Security Notice: We never change our beneficiary bank details by email alone—always verify any account update via phone/video call.",
+        "translation": "安全提示：我司绝不单凭邮件变更收款账户信息，任何账号变动请务必电话/视频核实。",
+        "note": "老外贸人每份 PI 底部必加的保命条款"
+      }
+    ],
+    "tags": ["外贸单证", "PI形式发票", "防诈骗"]
+  },
+  {
+    "id": "tr-s1-26",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "外贸核心单证",
+    "frontTitle": "SC (Sales Contract) vs PO (Purchase Order)",
+    "frontSubtitle": "Legally binding bilateral contract vs Buyer's order confirmation",
+    "difficulty": "核心",
+    "coreLogic": "PO（Purchase Order，采购订单）由**买方**发出，列明其采购规格、交期与采购条款；SC（Sales Contract，销售合同）由**卖方**拟定，除交易明细外更完整涵盖质量检验标准（AQL）、包装要求、不可抗力（Force Majeure）、索赔时效（Claim Period）及争议仲裁地（Arbitration）。小单常用 PI 代替 SC，大额或首次大单务必签正式 SC！",
+    "mnemonic": "买家发 PO 下采购，卖家出 SC 定条款；大单别光靠 PI 凑，索赔仲裁写进 SC 才兜底！",
+    "pitfall": "新人签买方 PO 最容易踩的暗坑：欧美大买家的 PO 背面/附页常带一长串「Buyer's Standard Terms & Conditions」（如延迟交货每天罚 1% 货款、无上限售后连带赔偿、争议强制在买方当地法院诉讼）！收到客户 PO 绝不能看一眼金额就直接盖章回传，必须核查违约金上限、质量检验标准与索赔窗口期（通常约定到港后 15–30 天内书面提出）！",
+    "examples": [
+      {
+        "text": "Thank you for your PO #450091. We have prepared our formal Sales Contract incorporating the agreed AQL 2.5 inspection standard and 30-day claim period.",
+        "translation": "感谢贵司采购订单 #450091。我司已拟定正式销售合同，纳入双方约定的 AQL 2.5 验货标准及 30 天索赔期。",
+        "note": "把索赔期限、免责和质检标准白纸黑字锁进 SC"
+      }
+    ],
+    "tags": ["外贸单证", "SC与PO", "合同风控"]
+  },
+  {
+    "id": "tr-s1-27",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "外贸核心单证",
+    "frontTitle": "CI (Commercial Invoice) — 商业发票",
+    "frontSubtitle": "Final customs & settlement invoice issued after actual production/loading",
+    "difficulty": "核心",
+    "coreLogic": "大货实际生产装箱完毕后由卖方签发的**正式结汇与清关凭证**！区别于 PI（预估/下单前），CI 体现的是「实际装运数量与实付金额」，是目的国海关核算进口关税（Customs Duty）和增值税（VAT）的核心法定计税依据，且用于出口报关退税与银行 L/C 议付。",
+    "mnemonic": "下单前用 PI 催定金，装柜后用 CI 报关清关算关税；金额抬头品名件数，全套单据丝毫不差！",
+    "pitfall": "外贸老手都警惕的法律红线：部分客户为了少缴进口关税，会要求你在清关 CI 上「低报货值（Under-invoicing，如实收 $20,000 要求发票只写 $8,000）」！一旦目的港海关查验核价，不仅整柜扣货重罚，在涉案或拒付打官司时，法庭只认清关 CI 金额，且低报可能导致你出口退税对不上账！务必拒绝明显违法低报，如客户坚持须提醒其自行承担一切清关风险且绝不篡改我方报关金额。",
+    "examples": [
+      {
+        "text": "Attached are the final Commercial Invoice and Packing List matching the actual loaded quantities and B/L details for your import customs clearance.",
+        "translation": "附件为与实际装柜数量及提单信息完全一致的最终商业发票与装箱单，供贵司进口清关使用。",
+        "note": "CI 必须标注准确 HS Code、原产国（Country of Origin: China）及 Incoterms"
+      }
+    ],
+    "tags": ["外贸单证", "CI商业发票", "低报红线"]
+  },
+  {
+    "id": "tr-s1-28",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "外贸核心单证",
+    "frontTitle": "PL (Packing List) — 装箱单与外箱唛头（Shipping Mark）",
+    "frontSubtitle": "Detailed breakdown of carton count, N.W., G.W., CBM & carton dimensions (NO prices!)",
+    "difficulty": "核心",
+    "coreLogic": "商业发票的补充单据，详细列明每款货物的包装方式、总箱数（Total Cartons/Packages）、每箱数量、净重（Net Weight, N.W.）、毛重（Gross Weight, G.W.）、外箱尺寸与总体积（CBM）及唛头（Shipping Mark）。供海关查验点货、码头理货及买方仓库收货核对。**规范装箱单不显示单价和总金额！**",
+    "mnemonic": "箱单不写价，专盯件毛净体唛（件数/毛重/净重/体积/唛头）；毛重必大于净重，合计数必须算准！",
+    "pitfall": "单证员高频翻车低级错误：①Excel 表格拖公式失误，导致分项毛重相加不等于 Total Gross Weight，或净重竟然写得比毛重还大——L/C 交单直接判不符点、海关直接触发布控查验！②忘记标明木质包装是否经过熏蒸（IPPC 标识），货到欧美澳直接整柜原路退运或天价销毁！",
+    "examples": [
+      {
+        "text": "Total: 420 Cartons | N.W.: 7,560 KGS | G.W.: 8,400 KGS | Measurement: 26.8 CBM. Shipping Mark: N/M or per Buyer's instruction.",
+        "translation": "合计：420 箱｜净重：7,560 公斤｜毛重：8,400 公斤｜体积：26.8 立方米。唛头：无唛头或按买方要求刷印。",
+        "note": "无唛头规范写 N/M（No Mark），切勿留空白"
+      }
+    ],
+    "tags": ["外贸单证", "PL装箱单", "件毛净体"]
+  },
+  {
+    "id": "tr-s1-29",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "外贸核心单证",
+    "frontTitle": "CO (Certificate of Origin — General) — 一般原产地证",
+    "frontSubtitle": "Proves 'Made in China' origin; does NOT grant preferential tariff reduction",
+    "difficulty": "核心",
+    "coreLogic": "证明货物原产于中国（非优惠性原产地证书），由中国国际贸易促进委员会（CCPIT，贸促会）或海关签发。本身**不能帮买方减免进口关税**，但广泛用于目的国海关统计、贸易管制、信用证强制交单条款以及证明不涉特定国家禁运。",
+    "mnemonic": "一般 CO 证“中国造”，海关或贸促会都能出；不减关税但常必交，中东非洲客户最爱要！",
+    "pitfall": "中东（沙特/埃及/阿联酋等）及部分南美客户常要求 CO 和商业发票做「贸促会认证」甚至「使馆加签（Embassy Legalization）」——办理周期长达 7–15 个工作日且费用高昂（RMB 800–2,000+）！签单前务必确认是否要使馆加签及由谁出钱，否则开船后办不出来导致客户无法清关产生天价滞港费！",
+    "examples": [
+      {
+        "text": "We will issue a CCPIT-certified Certificate of Origin (CO) matching the exact shipper, consignee, and HS code on the B/L and CI.",
+        "translation": "我司将办理贸促会签发的一般原产地证（CO），确保抬头及 HS 编码与提单、发票完全一致。",
+        "note": "CO 签发日期不可早于商业发票日期"
+      }
+    ],
+    "tags": ["外贸单证", "CO产地证", "使馆加签坑"]
+  },
+  {
+    "id": "tr-s1-30",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "外贸核心单证",
+    "frontTitle": "FORM E & RCEP / FTA — 优惠原产地证（关税减免利器）",
+    "frontSubtitle": "Duty reduction/exemption for ASEAN (Form E), Japan/Korea/ANZ (RCEP), Chile (Form F), etc.",
+    "difficulty": "核心",
+    "coreLogic": "基于中国与各国签署的自贸协定（FTA）签发的**优惠原产地证书**，买方凭此清关可享受 **0% 零关税或大幅减税**！高频必记对应表：东盟十国（越南/泰国/印尼/马来等）→ **FORM E**；中日韩澳新东盟 15 国 → **RCEP**；澳大利亚 → 中澳 FTA；韩国 → 中韩 FTA；智利 → **FORM F**；巴基斯坦 → 中巴 FTA。",
+    "mnemonic": "东盟用 Form E，中日韩澳用 RCEP；帮老外省下 5%–15% 关税，就是你谈价的超级筹码！",
+    "pitfall": "Form E / RCEP 两大退证补税雷区：①**第三方发票（Third Party Invoicing）**：如果离岸香港公司抬头收款出 CI、大陆工厂出 Form E，必须勾选「Third Party Invoicing」栏并正确填列离岸公司名称，漏勾目的港海关直接退证不给免税！②**直运规则（Direct Consignment）**：若经香港/新加坡中转，须备妥未再加工证明（Non-manipulation Certificate），否则免税失效！",
+    "examples": [
+      {
+        "text": "Good news—since your shipment goes to Thailand, we can provide FORM E so you can enjoy 0% import duty under the China-ASEAN FTA.",
+        "translation": "好消息——由于贵司货物发往泰国，我司可提供 FORM E 产地证，助您享受中国—东盟自贸协定 0% 进口关税！",
+        "note": "谈判时主动提免费帮办优惠产地证，帮客户省税瞬间拉高成交率"
+      }
+    ],
+    "tags": ["外贸单证", "FORM E", "RCEP免税"]
+  },
+  {
+    "id": "tr-s1-31",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "外贸核心单证",
+    "frontTitle": "HS Code (Harmonized System Code) — 海关商品编码",
+    "frontSubtitle": "First 6 digits universal globally; digits 7–10+ vary by country for duties & rebates",
+    "difficulty": "核心",
+    "coreLogic": "国际通用的海关商品分类编码：世界海关组织规定**前 6 位全球统一**，中国出口报关用 10 位（或 13 位含检验检疫码），美国用 10 位 HTS Code，欧盟用 8 位 CN / 10 位 TARIC。HS Code 直接决定：①中国出口退税率（0%–13%）与是否需要商检/出口许可证；②目的国进口关税率及是否涉反倾销/301 关税。",
+    "mnemonic": "前六位全球通用，后几位各国自定；报关退税看中国 10 位，清关算税按买家目的国编码！",
+    "pitfall": "外贸经典翻车坑：①只按中国 10 位编码强行印在给美国/欧盟客户的清关发票上——目的国后 4 位可能根本不存在或对应更高税率！正确做法是起运港报关用中国 HS Code，**清关 CI 与 CO 上优先确认买方提供的目的国 6–10 位 HS Code（只要前 6 位合规相符）**；②千万别为多拿退税故意乱归错 HS Code（归类申报不实），海关查验罚款+降信用等级！",
+    "examples": [
+      {
+        "text": "Our China export HS code is 8509.40.9000. Please confirm the exact 6-digit or 8-digit HS code you prefer on the CI and CO for smooth import clearance.",
+        "translation": "我司中国出口 HS 编码为 8509.40.9000，烦请确认清关发票与产地证上贵司希望显示的 6 位或 8 位编码以便顺利清关。",
+        "note": "提前和客户核对清关 HS Code 是资深外贸跟单标准动作"
+      }
+    ],
+    "tags": ["外贸单证", "HS Code", "退税与清关"]
+  },
+  {
+    "id": "tr-s1-32",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "外贸核心单证",
+    "frontTitle": "Marine Insurance Policy — 海运保险单（110% & 险别）",
+    "frontSubtitle": "ICC (A) All Risks vs ICC (C) Minimum; Policy date must NOT be later than B/L date!",
+    "difficulty": "高频",
+    "coreLogic": "在 CIF 或 CIP 条款下由卖方代买方投保并背书转让的货运保险凭证。国际惯例按发票金额（CIF/CIP 价）的 **110%** 投保（多出的 10% 覆盖买方预期利润）。三大协会条款：ICC (A) 一切险（承保范围最广，含偷窃、雨淋、破损等）> ICC (B) 水渍险 > ICC (C) 平安险（仅保重大海难/全损）。",
+    "mnemonic": "投保惯例保 110%，A 险最全 C 险最省；保单签发日必早于或等于开船日，晚一天直接倒签拒赔！",
+    "pitfall": "L/C 与 CIF 两大血泪雷区：①**倒签保单陷阱**：忘记在开船前投保，船开了 3 天才去补买保险导致保单签发日（Issuing Date）晚于提单装船日（On-board Date）——信用证交单 100% 判不符点，且若海上出事保险公司直接拒赔！②投保币种必须与信用证/发票币种完全一致（美元发票投美元保单）！",
+    "examples": [
+      {
+        "text": "The cargo has been insured under ICC (A) for 110% of the CIF invoice value, with claims payable at destination in USD.",
+        "translation": "货物已按 CIF 发票金额的 110% 投保协会一切险（ICC-A），理赔地为目的港，赔付币种为美元。",
+        "note": "开船前至少提前 1 个工作日出保单，绝对不能晚于 B/L On-board Date"
+      }
+    ],
+    "tags": ["外贸单证", "海运保单", "110%投保"]
+  },
+  {
+    "id": "tr-s1-33",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "外贸核心单证",
+    "frontTitle": "PSI / SGS / Intertek & COC — 第三方验货与强制清关认证",
+    "frontSubtitle": "AQL 2.5/4.0 pre-shipment inspection & mandatory country-specific COC (SABER/PVOC/SONCAP)",
+    "difficulty": "高频",
+    "coreLogic": "两类高频证书：①**品质验货报告（PSI, Pre-Shipment Inspection）**：买方委托 SGS/BV/Intertek/TUV 在出货前按抽样标准（常见 AQL: Critical 0 / Major 2.5 / Minor 4.0）验货出具报告；②**目的国强制清关符合性证书（COC）**：出口沙特（SABER/SCOC）、肯尼亚/坦桑尼亚（PVOC）、尼日利亚（SONCAP）、阿尔及利亚等国，**装船前必须办妥 COC 证书，否则目的港海关严禁清关直接退运！**",
+    "mnemonic": "出货前验货看 AQL，中东非洲必查 COC（沙特 SABER / 尼日利亚 SONCAP / 东非 PVOC），漏办整柜卡死！",
+    "pitfall": "出口中东/非洲新手第一惨案：没问清楚目的国是否要求装船前 COC 认证就直接把货发走了，船到沙特/肯尼亚港口后才发现没有 SABER/PVOC 证书根本清不了关（且 COC 原则上要求装柜前现场验货，开船后极难补办），最终货柜滞港产生巨额 D&D 甚至被迫弃货！",
+    "examples": [
+      {
+        "text": "We welcome SGS pre-shipment inspection based on AQL Major 2.5 / Minor 4.0, and we can coordinate SABER/PCOC testing prior to shipment.",
+        "translation": "我司欢迎按 AQL 严重缺陷 2.5 / 轻微缺陷 4.0 进行 SGS 装前验货，并可在出货前协助配合沙特 SABER/PCOC 认证。",
+        "note": "报价前明确第三方验货费与认证费归属（通常由买方承担，若首次验货不通过的复验费由卖方承担）"
+      }
+    ],
+    "tags": ["外贸单证", "SGS验货", "COC清关证"]
+  },
+  {
+    "id": "tr-s1-34",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "外贸核心单证",
+    "frontTitle": "Shipping Advice & Full Set of Shipping Docs — 装船通知与全套清关单证",
+    "frontSubtitle": "Standard post-shipment package (CI + PL + B/L + CO + Policy) & courier tracking",
+    "difficulty": "高频",
+    "coreLogic": "货物装船后 24–48 小时内，外贸业务须第一时间发送「装船通知（Shipping Advice）」列明船名航次、柜封号、ETD/ETA 及提单副本，并同步准备全套清关单证包（Full Set of Shipping Documents）：通常包含 CI、PL、全套正本提单（3/3 Original B/L 或电放确认件）、CO/Form E、保单（CIF/CIP）及特殊清关证。",
+    "mnemonic": "开船立刻发通知（船名/柜号/ETD/ETA），收齐尾款寄正本（CI/PL/BL/CO 全齐发单号）。",
+    "pitfall": "寄正本单据（DHL/FedEx）两大致命失误：①尾款尚未实际入公账就急着把正本提单寄走了——货权彻底失控！②忘记留存正本单据的高清彩色扫描件且未把快递单号（AWB Tracking No.）及时发给买方，万一途中丢件，补办正本提单需向船司押 1–2 倍货值保证金长达一年！",
+    "examples": [
+      {
+        "text": "Your shipment departed on MV COSCO FAITH (ETD May 6 / ETA May 28). Once the 70% balance clears, we will courier the full set of original docs (CI, PL, 3/3 B/L, CO) via DHL immediately.",
+        "translation": "贵司货物已搭 COSCO FAITH 轮开船（ETD 5月6日 / ETA 5月28日）。待 70% 尾款到账后，我司将立刻通过 DHL 寄出全套正本清关单证。",
+        "note": "近洋航线（航程 < 7 天）建议引导客户选电放（Telex Release）防单据晚于船到港产生滞港费"
+      }
+    ],
+    "tags": ["外贸单证", "装船通知", "全套清关单"]
+  },
+  {
+    "id": "tr-s1-35",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "外贸核心单证",
+    "frontTitle": "外贸单证「四一致」交叉核单铁律（Zero-Error Checklist）",
+    "frontSubtitle": "Cross-checking CI, PL, B/L, CO & L/C across Party, Cargo, Weight & Dates",
+    "difficulty": "核心",
+    "coreLogic": "寄出清关单据或向银行交单（L/C）前的终极保命核单四一致：①**抬头一致**（Shipper / Consignee / Notify Party 全称、地址、税号逐字母匹配）；②**货描一致**（品名、HS Code、型号、唛头一致）；③**数量重量一致**（总件数、总毛重、总净重、总体积在 PL/CI/B/L/CO 间零偏差）；④**逻辑日期一致**（发票日 ≤ 保单日 ≤ 提单装船日 ≤ 产地证/交单日）。",
+    "mnemonic": "寄单交单前必核四一致：抬头逐字对、品名编一致、件毛净体同、日期顺不倒！",
+    "pitfall": "外贸跟单最痛的教训：发给客户的清关 CI 写了 `420 Cartons`，货代出的提单却写了 `402 Cartons`，或者保单日期比提单晚了一天——目的港清关直接卡扣，改单费 + 查验费 + 滞港费轻轻松松烧掉 USD 1,000+！养成“先发草本（Draft Docs）让客户书面确认再出正本”的习惯，能避开 99% 的单证赔款！",
+    "examples": [
+      {
+        "text": "Please review the attached Draft CI, PL, CO, and B/L carefully and confirm all details by 17:00 today before we issue the originals.",
+        "translation": "请仔细核对附件中的发票、箱单、产地证及提单草本，并于今日 17:00 前确认所有细节，确认后我司即签发正本。",
+        "note": "“先发 Draft 确认再出正本”是外贸跟单最高性价比的风控习惯"
+      }
+    ],
+    "tags": ["外贸单证", "交叉核单", "零失误清单"]
+  },
+  {
+    "id": "tr-s1-36",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "报价与生产黑话",
+    "frontTitle": "RFQ, MOQ & MOV — 询价单、起订量与起订金额",
+    "frontSubtitle": "Minimum Order Quantity (per SKU / per color) vs Minimum Order Value",
+    "difficulty": "核心",
+    "coreLogic": "RFQ（Request for Quotation）为正式询价单；MOQ（Minimum Order Quantity）是单品最小起订量；MOV（Minimum Order Value）是整单最小起订金额（如允许客户多款混批，但整单需满 USD 5,000）。报价时必须明确 MOQ 是「per SKU / per color」还是「mixed models」！",
+    "mnemonic": "报 MOQ 必写清“单款单色”还是“可混批”；小单不想丢客户，用 MOV 凑金额或收小单操作费！",
+    "pitfall": "新人只写 “MOQ: 500 pcs” 没加 “per color/per design”，客户直接下单 5 个颜色每个只要 100 件还要求定制彩盒——工厂换色洗机+彩盒开机费直接让你倒亏！必须写清 `MOQ: 500 pcs per SKU/color`。",
+    "examples": [
+      {
+        "text": "Our standard MOQ is 500 pcs per color; for your trial order, we can accept 200 pcs per color provided the total MOV reaches USD 5,000.",
+        "translation": "我司标准起订量为单色 500 件；试单可放宽至单色 200 件，前提是整单总金额满 5,000 美元。",
+        "note": "用 MOV 既守住起运港摊薄成本，又灵活留住试单买家"
+      }
+    ],
+    "tags": ["报价黑话", "MOQ", "MOV"]
+  },
+  {
+    "id": "tr-s1-37",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "报价与生产黑话",
+    "frontTitle": "Lead Time & ETD — 生产交货期与旺季排期红线",
+    "frontSubtitle": "Binding production countdown to deposit receipt + PPS/artwork sign-off",
+    "difficulty": "核心",
+    "coreLogic": "Lead Time 指从满足开工条件到货物完工可出运所需的生产周期（常见 25–35 calendar days / working days）。千万分清 **Calendar Days（自然日）** 与 **Working Days（工作日）**，且旺季（9–11 月圣诞季、春节前 1 月）必须额外预留 7–10 天缓冲！",
+    "mnemonic": "交期绝不写死某月某日，必须绑定「定金到账 + 产前样/包装稿确认」双触发！",
+    "pitfall": "赔违约金第一惨案：跟客户承诺 “Delivery before Oct 15”，结果客户 9 月 25 日才磨磨蹭蹭确认彩盒印刷稿和打定金，工厂 20 天根本赶不出来，客户反手要求你自费走天价空运赶黑五！必须写死 `30 days after receipt of deposit AND final artwork/PPS approval`。",
+    "examples": [
+      {
+        "text": "Production lead time is 25–30 calendar days upon receipt of the 30% deposit and final sign-off on both the PPS and packaging artwork.",
+        "translation": "生产交期为收到 30% 定金且产前样与包装稿双双终审确认后的 25–30 个自然日。",
+        "note": "明确 calendar days 还是 working days，彻底消除理解偏差"
+      }
+    ],
+    "tags": ["报价黑话", "Lead Time", "交期风控"]
+  },
+  {
+    "id": "tr-s1-38",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "报价与生产黑话",
+    "frontTitle": "OEM vs ODM vs OBM — 贴牌、原创代工与自主品牌",
+    "frontSubtitle": "Custom branding on existing models vs full R&D/tooling vs own-brand distribution",
+    "difficulty": "核心",
+    "coreLogic": "①**OEM（Original Equipment Manufacturer）**：客户给设计图纸/规格，工厂按图生产并贴客户品牌（广义外贸中也常指私模定制）；②**ODM（Original Design Manufacturer）**：工厂自有研发设计和公模成品，客户挑选款式并换 Logo/配色/包装出货（快且省开模费）；③**OBM（Original Brand Manufacturer）**：工厂直接出口推广自家注册品牌。",
+    "mnemonic": "ODM 用厂现成款换标快，OEM 按客图纸专开模，OBM 卖自家品牌寻代理。",
+    "pitfall": "接 OEM/ODM 定制单的知识产权巨坑：①务必在合同明确「客户提供的 Logo/外观专利由客户保证无侵权（IP Indemnity）」，否则出口欧美被海关查扣品牌侵权，工厂被罚到破产；②如果客户支付了专属开模费（Private Mold），必须书面约定该模具产权归客户且工厂绝不卖给第三家（Non-disclosure & Exclusivity）！",
+    "examples": [
+      {
+        "text": "We support both ODM (private labeling on our existing molds with low MOQ) and full OEM customization including new tooling development.",
+        "translation": "我司既支持 ODM（基于现有公模低起订量贴牌），也支持包含全新开模在内的全流程 OEM 定制。",
+        "note": "报价前先问清客户要公模改标（ODM）还是重新开私模（OEM）"
+      }
+    ],
+    "tags": ["报价黑话", "OEM", "ODM"]
+  },
+  {
+    "id": "tr-s1-39",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "报价与生产黑话",
+    "frontTitle": "Sample Fee & Tooling / Mold Cost (NRE) — 样品费与开模费",
+    "frontSubtitle": "Filtering genuine buyers & structuring refundable tooling/setup charges",
+    "difficulty": "高频",
+    "coreLogic": "Sample Fee（打样费）覆盖手工打样、调机及定制丝印版费；Tooling/Mold Cost（开模费，工程界常称 NRE — Non-Recurring Engineering 一次性工程费）用于注塑/压铸模具开发。外贸老手常规操作：**打样费和开模费必须预收 100%，并设定「大货订单累计满 X 数量可全额退还」**。",
+    "mnemonic": "打样开模必收钱，真客愿意掏；设定大货达量退，既防白嫖又锁单！",
+    "pitfall": "新手最易犯错：客户口头画饼说“一年采购 50 万件，模具费先免了吧”，工厂垫资 10 万开完模客户嫌贵跑路了！记住：没收钱的承诺一文不值；开模费至少收 50% 开工 + 50% 试模样（T1 Sample）确认，并注明模具寿命（如 300,000 shots）与归属。",
+    "examples": [
+      {
+        "text": "The custom injection mold cost (NRE) is USD 6,500 (50% upfront, 50% upon T1 sample approval), 100% refundable once cumulative orders reach 50,000 pcs.",
+        "translation": "定制注塑模具费为 6,500 美元（预付 50%，T1 试模样确认付 50%），累计订单达 5 万件时全额退还。",
+        "note": "T1 Sample = 第一次试模打出的样品"
+      }
+    ],
+    "tags": ["报价黑话", "开模费NRE", "样品费"]
+  },
+  {
+    "id": "tr-s1-40",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "报价与生产黑话",
+    "frontTitle": "Golden Sample, PPS & Counter Sample — 封样、产前样与确认样",
+    "frontSubtitle": "The ONLY physical gold standard for mass production QC & dispute arbitration",
+    "difficulty": "核心",
+    "coreLogic": "打样全链路关键术语：①**Initial / Prototype Sample**（初样，测功能外观）；②**PPS（Pre-Production Sample，产前样）**：大货正式开工前用最终大货材质、工艺、包装做出的确认样；③**Golden Sample / Sealed Sample（封样）**：双方签字封存两份（客户留一份、工厂留一份），作为大货验货唯一实物仲裁基准！",
+    "mnemonic": "产前必做 PPS，签字留存双封样（Golden Sample）；大货品质起争议，拆封对比最有理！",
+    "pitfall": "血泪教训：大货直接按 3 个月前口头改过三次规格的初样上线，没有让客户书面签批最终 PPS 封样——结果验货时客户说颜色深了一点、按键手感不对直接拒收整柜！**严禁未签批 PPS 就开大货！** 必须邮件让客户明确回复 `PPS approved for mass production`。",
+    "examples": [
+      {
+        "text": "We have dispatched 2 sets of Pre-Production Samples (PPS); please sign and seal one as the Golden Sample for SGS inspection reference.",
+        "translation": "我司已寄出 2 套产前样（PPS），请签字封存一套作为封样（Golden Sample），供后续 SGS 验货对照。",
+        "note": "工厂自己也必须留存一套一模一样的 Counter Sample（留底样）"
+      }
+    ],
+    "tags": ["生产黑话", "PPS产前样", "Golden Sample"]
+  },
+  {
+    "id": "tr-s1-41",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "报价与生产黑话",
+    "frontTitle": "Export Tax Rebate (退税率) & FOB 精准报价核算公式",
+    "frontSubtitle": "Calculating real export cost with VAT (13%), rebate rate, domestic freight & FX margin",
+    "difficulty": "核心",
+    "coreLogic": "中国一般贸易出口（含 13% 增值税专用发票）核心换汇成本公式：`实际人民币成本 = 含税采购价 × (1 - 退税率 / 1.13) + 国内拖车报关港杂费`；再除以安全保守汇率（如当前牌价减 0.1–0.15 防汇损）并加上目标利润率即得 FOB 美元单价！",
+    "mnemonic": "含税价扣退税净额（÷1.13×退税率），加上港杂和利润，除以保守汇率得 FOB！",
+    "pitfall": "外贸新人算报价三大赔本神坑：①直接拿“含税价 × 退税率”扣退税——错了！退税是按**不含税价（含税价 ÷ 1.13）**算的！②报价时直接拿百度实时中间价（如 7.25）除，没算银行现汇买入价差和 30 天结汇贬值，结果单子做完汇率跌到 7.05 直接白干！③忘记把 FOB 起运港拖车、报关、THC、文件费摊进单价！",
+    "examples": [
+      {
+        "text": "Internal Pricing Check: RMB 113 tax-inclusive cost (13% VAT, 13% rebate) -> net cost RMB 100 + RMB 5 local charges -> / 7.05 conservative FX / 0.85 (15% margin) = USD 17.52 FOB.",
+        "translation": "内部报价自查：113 元含税价（13%退税）净成本 100 元 + 5 元港杂 ÷ 保守汇率 7.05 ÷ (1-15%利润) = FOB 17.52 美元。",
+        "note": "退税率仅用于我方内部核算，绝不要在对外英文报价单上给客户列退税明细！"
+      }
+    ],
+    "tags": ["报价核算", "出口退税", "FOB公式"]
+  },
+  {
+    "id": "tr-s1-42",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "报价与生产黑话",
+    "frontTitle": "Quotation Validity & Tiered Pricing — 报价有效期与阶梯价",
+    "frontSubtitle": "Protecting margins against FX/material swings & anchoring higher volume orders",
+    "difficulty": "高频",
+    "coreLogic": "专业报价单永远标配两招：①**Validity（报价有效期）**：常规写 `Valid for 15 days`（海运费/大宗金属原料波动期写 7 days）；②**Tiered Pricing（阶梯报价）**：按数量给 3 档价（如 500 / 1,000 / 3,000 pcs），既用小档价承接试单，又用大档甜头诱使客户加量！",
+    "mnemonic": "有效期是防涨价安全阀 + 合理催单借口；三档阶梯价既保利润又诱客加量！",
+    "pitfall": "报价不写有效期，客户拿着你半年前的报价单突然甩过来一张 PO 要求按旧价接单——当时铝材便宜、汇率 7.3，现在涨了 12%，拒接得罪客户、硬接亏死！写死 Validity 就能优雅回复“该报价已过期，现为您核最新优惠价”。",
+    "examples": [
+      {
+        "text": "Tiered FOB Ningbo Pricing: 500–999 pcs: USD 9.80 | 1,000–2,999 pcs: USD 9.20 | 3,000+ pcs: USD 8.75. Valid for 15 days.",
+        "translation": "宁波港 FOB 阶梯价：500–999 件 9.80 美元｜1,000–2,999 件 9.20 美元｜3,000 件以上 8.75 美元。有效期 15 天。",
+        "note": "三档阶梯价差控制在 4%–6% 最具心理锚定效果"
+      }
+    ],
+    "tags": ["报价黑话", "阶梯报价", "有效期"]
+  },
+  {
+    "id": "tr-s1-43",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "报价与生产黑话",
+    "frontTitle": "BOM (Bill of Materials) & Spec Sheet — 物料清单与规格书",
+    "frontSubtitle": "Locking down exact material grade, weight, components & accessories before quoting",
+    "difficulty": "高频",
+    "coreLogic": "BOM（物料清单）列出产品每个零部件的材质、规格、克重与供应商等级；Spec Sheet / Tech Pack（规格书/工艺单）详细约定尺寸公差、表面处理、功率电压、配件清单与测试标准。它是防止“客户说我以为含充电头/以为是 304 不锈钢”的唯一防扯皮铁证！",
+    "mnemonic": "无规格不报价，材质克重配件全写死；口头约定最易忘，Spec Sheet 签字才开工！",
+    "pitfall": "惨痛翻车案例：报价时没写清电源插头制式（美规 UL / 欧规 VDE / 英规 BS）或不锈钢牌号（201 vs 304），大货发到欧洲客户测出 201 生锈或发成美规扁插头，全柜返工赔掉全年利润！报价单和 PI 必须附上核心参数表。",
+    "examples": [
+      {
+        "text": "Please double-check the attached Spec Sheet (304 stainless steel, 220V EU plug, 1.5m power cord) before we lock the BOM and place material orders.",
+        "translation": "请仔细核对附件规格书（304 不锈钢、220V 欧规插头、1.5 米电源线），确认无误后我司即锁定 BOM 并采购原料。",
+        "note": "电子电器必核四件套：电压（110V/220V）、频率（50/60Hz）、插头制式、说明书语种"
+      }
+    ],
+    "tags": ["生产黑话", "BOM", "规格确认"]
+  },
+  {
+    "id": "tr-s1-44",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "包装与出运黑话",
+    "frontTitle": "Neutral Packing vs Custom Color Box — 中性包装与定制彩盒",
+    "frontSubtitle": "Plain white/brown box (low MOQ) vs full-color retail box (CMYK printing MOQ & dieline)",
+    "difficulty": "核心",
+    "coreLogic": "①**Neutral Packing（中性包装）**：无任何品牌 Logo、无厂商信息的纯白盒（White Box）或牛皮纸盒（Brown Kraft Box），起订量极低、交期快；②**Custom Color Box（定制彩盒）**：四色印刷（CMYK）零售彩盒，需提供**刀模线（Dieline / Die-cut Template）**给客户设计师排版，印刷厂通常要求 MOQ ≥ 1,000–2,000 个！",
+    "mnemonic": "试单小批量推中性盒+不干胶贴标省钱快；做定制彩盒先发刀模线（Dieline），并核死印刷起订量！",
+    "pitfall": "报价大坑：按中性白盒算的报价，客户下单 300 套时顺嘴说“帮我免费做成定制彩盒加吸塑内托吧”——300 个彩盒开机费+吸塑模具费直接贵出 RMB 10–15/个！报价单必须写明 `Packing: Standard Neutral White Box (Custom color box MOQ 1,000 pcs)`。",
+    "examples": [
+      {
+        "text": "For 300 pcs trial order, we recommend neutral white boxes with custom logo stickers; custom color boxes require an MOQ of 1,000 pcs. Please find the box dieline attached.",
+        "translation": "300 套试单建议采用中性白盒配定制 Logo 贴纸；定制彩盒起订量为 1,000 个。附件为彩盒刀模线。",
+        "note": "用「中性盒 + 定制贴纸（Sticker/Sleeve 纸套）」帮小单客户省下高昂彩盒开机费，客户超爱！"
+      }
+    ],
+    "tags": ["包装黑话", "中性包装", "彩盒刀模"]
+  },
+  {
+    "id": "tr-s1-45",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "包装与出运黑话",
+    "frontTitle": "Master Carton, Inner Box & Drop Test — 外箱、内盒与摔箱测试",
+    "frontSubtitle": "5-ply corrugated export cartons (K=K / A=A), ISTA-1A drop test & Amazon 50 lb limit",
+    "difficulty": "高频",
+    "coreLogic": "外贸三级包装体系：Unit Pack（单品彩盒/PE袋）→ **Inner Box（中盒/内盒）** → **Master Carton（外箱/大箱）**。海运出口外箱通常要求 **5 层双瓦楞加硬纸箱（5-ply corrugated export carton，常用 K=K 或 A=A 材质）**防海运潮湿压塌；电商/易碎品常要求通过 **ISTA-1A / 3A 跌落测试（Drop Test：一角三棱六面跌落不破损）**。",
+    "mnemonic": "海运外箱五层加硬防潮塌，亚马逊 FBA 单箱严控 50 磅（22.7 kg）与 63.5 cm 边长线！",
+    "pitfall": "做跨境电商/亚马逊客户必踩大坑：外箱单箱毛重做到 26 kg（超过美国 FBA 50 lb = 22.68 kg 标准限重且没贴「Team Lift」超重标），或单边长度超 25 inches（63.5 cm）——货物到亚马逊仓库直接被**拒收或收巨额超重超尺罚金**！打包前务必向客户确认仓配限重限尺！",
+    "examples": [
+      {
+        "text": "Each unit is packed in a color box, 12 pcs per 5-ply export master carton (G.W. 18.5 kg, within Amazon FBA 50 lb limit), passing 76cm ISTA-1A drop test.",
+        "translation": "单品彩盒装，12 件装入五层出口加硬外箱（毛重 18.5 公斤，符合亚马逊 FBA 50 磅限重），通过 76 厘米 ISTA-1A 跌落测试。",
+        "note": "纸箱外箱接缝用工字型封箱（H-taping）并视情况加打包带（Strapping）更牢固"
+      }
+    ],
+    "tags": ["包装黑话", "五层外箱", "FBA限重"]
+  },
+  {
+    "id": "tr-s1-46",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "包装与出运黑话",
+    "frontTitle": "Shipping Mark (正唛/侧唛) & Barcodes (UPC / EAN / FNSKU)",
+    "frontSubtitle": "Carton identification marks, 'Made in China' origin label & retail barcodes",
+    "difficulty": "核心",
+    "coreLogic": "①**Main Mark（正唛）**：收货人缩写、目的港、PO 号、箱号（如 `C/NO. 1–420`）；②**Side Mark（侧唛）**：品名、SKU、装箱数（QTY）、毛重（G.W.）、净重（N.W.）、外箱尺寸（MEAS）及防潮易碎图标；③**原产地标（Made in China）**：发往美国/欧盟/日本，**每个单品最小零售包装及外箱均必须清晰印有或贴有 `MADE IN CHINA`**；④条码：北美零售用 UPC、欧洲用 EAN-13、亚马逊 FBA 专贴 FNSKU。",
+    "mnemonic": "正唛写客港单箱号，侧唛写品数毛净尺；出口美欧日必印「Made in China」，少贴海关直接扣！",
+    "pitfall": "出口美国头号惨痛罚单：客户嫌不好看要求产品和外箱都别印 `Made in China`——结果货到美国海关被抽检，违反美国原产地标记法（19 U.S.C. 1304），直接整柜扣押并处以 **10% 货值罚款 + 强制当地雇人天价贴标费（每箱 $5–$10）**！切记：无论客户怎么说，出口美国必须贴合规原产地标！",
+    "examples": [
+      {
+        "text": "Please send your Shipping Mark layout and FNSKU barcode PDFs before packaging printing; per US customs rules, 'Made in China' must appear on both unit boxes and master cartons.",
+        "translation": "包装印刷前烦请发来外箱唛头图及 FNSKU 条码 PDF；按美国海关规定，单品盒与外箱均须标注 'Made in China'。",
+        "note": "出货前务必用手机扫码枪测试条形码清晰可读，防止打印模糊被海外仓拒收"
+      }
+    ],
+    "tags": ["包装黑话", "外箱唛头", "原产地标坑"]
+  },
+  {
+    "id": "tr-s1-47",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "包装与出运黑话",
+    "frontTitle": "CBM Calculation & Container Loading Plan — 方数与装柜率测算",
+    "frontSubtitle": "20'GP (~28 CBM) / 40'GP (~58 CBM) / 40'HQ (~68 CBM) practical loadable volumes",
+    "difficulty": "核心",
+    "coreLogic": "单箱体积公式：`长(m) × 宽(m) × 高(m) = 单箱 CBM`；总方数 = 单箱 CBM × 总箱数。海运常用柜型**实际可装有效方数（非理论容积！）**：①**20'GP**：约 `26–28 CBM`（理论 33，限重通常约 17.5–21 吨）；②**40'GP**：约 `56–58 CBM`（理论 67）；③**40'HQ（高柜）**：约 `66–68 CBM`（理论 76，性价比最高！）。",
+    "mnemonic": "实装方数口诀「二八、五八、六八」（20小柜28方、40平柜58方、40高柜68方），千万别按理论容积算爆柜！",
+    "pitfall": "新人算柜量翻车惨案：按 20'GP 理论容积 33 CBM 给客户排了 31.5 CBM 的货，结果拖车来装柜时有 45 箱死活塞不进去！甩在工厂的 45 箱要么发高价拼箱、要么重新报关改单赔几千块！永远按「28 / 58 / 68 CBM」且留 5% 纸箱鼓包余量给客户做装箱建议！",
+    "examples": [
+      {
+        "text": "Your order totals 64.5 CBM, which fits smoothly into 1x40'HQ container (approx. 68 CBM loadable capacity) with room for 30 extra cartons if you'd like to top it up.",
+        "translation": "贵司本单共 64.5 立方米，可轻松装入 1 个 40 尺高柜（实装约 68 方），还可再补 30 箱凑满柜摊薄运费。",
+        "note": "主动帮客户算“还能多装 X 箱凑满柜（Top up the container）”，轻松把订单金额拉高 10%！"
+      }
+    ],
+    "tags": ["包装黑话", "CBM方数", "装柜测算"]
+  },
+  {
+    "id": "tr-s1-48",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "包装与出运黑话",
+    "frontTitle": "Palletization & ISPM-15 Fumigation — 打托与木质熏蒸",
+    "frontSubtitle": "US pallet (120×100cm) vs Euro pallet (120×80cm); plywood/plastic exempt vs solid wood IPPC",
+    "difficulty": "高频",
+    "coreLogic": "欧美仓库因人工极贵，常要求打托出运（Palletized）：①美标托盘 `120 × 100 cm`（48×40 in），欧标托盘 `120 × 80 cm`；②凡使用**原木实木托盘或实木木箱**出口欧美澳日等国，必须做 **ISPM-15 热处理/熏蒸并加盖 IPPC 麦穗标识**；③更省心的替代方案：**使用免熏蒸胶合板托盘（Plywood Pallet）或塑料托盘（Plastic Pallet）**，彻底免熏蒸证！",
+    "mnemonic": "欧美仓库爱打托（美 120×100、欧 120×80）；实木必须熏蒸盖 IPPC 标，改用胶合板/塑料托省钱又免检！",
+    "pitfall": "出口澳大利亚、新西兰、美国、欧盟的致命环保红线：哪怕只在集装箱里顺手塞了两根没经过熏蒸的实木垫条/木楔子加固货物，目的港检验检疫查出虫卵或无 IPPC 标识，直接整柜原船退回中国或天价熏蒸销毁！一律使用免熏蒸胶合板或充气袋加固！",
+    "examples": [
+      {
+        "text": "To avoid ISPM-15 fumigation delays and extra fees, we will pack your cargo on fumigation-free plywood Euro pallets (120×80cm) wrapped with stretch film.",
+        "translation": "为避免 ISPM-15 熏蒸延误及额外费用，我司将采用免熏蒸胶合板欧标托盘（120×80 厘米）打托并缠绕拉伸膜。",
+        "note": "打托会减少集装箱约 15%–20% 装载率，报价和算柜前务必确认是地板散装（Floor-loaded）还是打托（Palletized）"
+      }
+    ],
+    "tags": ["包装黑话", "打托尺寸", "ISPM-15熏蒸"]
+  },
+  {
+    "id": "tr-s1-49",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "包装与生产黑话",
+    "frontTitle": "Artwork Approval & Pantone Color Code — 稿件确认与潘通色号",
+    "frontSubtitle": "Vector files (AI/PDF/CDR) + Pantone C/U codes instead of screen-viewing colors",
+    "difficulty": "高频",
+    "coreLogic": "定制 Logo 丝印、彩盒印刷或机身注塑配色时，绝不能靠微信/电脑屏幕截图对颜色（不同屏幕色差极大）！必须让客户：①提供矢量源文件（Vector File: `.ai` / `.pdf` / `.eps`）；②指定国际标准 **Pantone 色号（如 Pantone 286C，C 代表光面铜版纸，U 代表哑面）**；③对排好版的最终稿（Final Artwork Proof）邮件书面确认！",
+    "mnemonic": "矢量源文件（AI/PDF）加潘通色号（Pantone C/U），终稿书面签批后再开版印刷！",
+    "pitfall": "赔掉整批定制包装的经典坑：客户发了一张模糊 JPG 说“就要这个蓝色”，印刷厂凭感觉调色印了 5,000 个彩盒，客户收货后说颜色偏紫要求全批免费重印！开印前务必让客户确认 Pantone 色号，并在邮件说明“±5%–10% Delta-E commercial color tolerance applies across different materials”。",
+    "examples": [
+      {
+        "text": "Please provide your logo in vector AI/PDF format along with exact Pantone C color codes so we can prepare the digital proof for your final approval.",
+        "translation": "请提供矢量 AI/PDF 格式 Logo 及准确的潘通 C 卡色号，以便我司制作数码样稿供您最终确认。",
+        "note": "印前核对四大细节：文字拼写、条码数字、原产地标、警示语（如窒息警告）"
+      }
+    ],
+    "tags": ["生产黑话", "Pantone色号", "印前确认"]
+  },
+  {
+    "id": "tr-s1-50",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "报价与生产黑话",
+    "frontTitle": "Mass Production & Quantity Tolerance — 大货与溢短装条款",
+    "frontSubtitle": "Handling ±3%–5% production variance cleanly on printing, textiles & bulk goods",
+    "difficulty": "高频",
+    "coreLogic": "大货（Mass Production / Bulk Order）在纺织面料、印刷彩盒、注塑或大宗散货生产中，因开机损耗和裁片误差，很难精准卡死到“正好 10,000 件不多不少”。因此在 PI/SC 和信用证中常约定 **Quantity Tolerance（溢短装条款，如 `±5% allowed, invoiced at actual shipped quantity`）**。",
+    "mnemonic": "纺织印刷大宗货，合同提前加溢短（±5%）；按实装数量结算，防少十件变违约！",
+    "pitfall": "做 L/C 信用证时，如果合同与 L/C 未约定溢短装条款且产品是按「件/箱（Pieces/Cartons）」计数的成品，UCP 600 **不允许数量短装或溢装**！哪怕 5,000 件里少装了 2 件，交单照样判不符点拒付！务必在开证前核实数量精准，或争取在 L/C 加上 ±5% 容差。",
+    "examples": [
+      {
+        "text": "Due to custom printing setup waste, a ±5% quantity tolerance applies, with final billing based on actual shipped quantity.",
+        "translation": "因定制印刷存在开机损耗，适用 ±5% 数量溢短装公差，最终按实际出运数量结算。",
+        "note": "整箱包装产品尽量凑整箱出货（Full Cartons），避免散尾箱丢失破损"
+      }
+    ],
+    "tags": ["生产黑话", "大货公差", "溢短装"]
+  },
+  {
+    "id": "tr-s1-51",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "报价与生产黑话",
+    "frontTitle": "Exclusivity & Territory Rights — 独家代理权谈判防坑",
+    "frontSubtitle": "Never grant free country exclusivity—tie it to minimum annual purchase volume!",
+    "difficulty": "高频",
+    "coreLogic": "海外经销商（Distributor）经常在试单阶段就要求签「独家代理协议（Exclusive Distribution Agreement）」，要求你不得再向其所在国家/区域销售同款产品。正确商业交换原则：**独家权必须绑定可量化的「年度最低采购额（Minimum Annual Target）」与「考核淘汰机制」**！",
+    "mnemonic": "要独家代理可以谈，首单先跑市场看；真签独家必绑保底年销量，完不成自动解独家！",
+    "pitfall": "外贸老坑：为了拿下一张 USD 15,000 首单，轻率签了“德国 3 年独家代理”且没写年度保底采购量——结果这个小客户一年只买两单，却合法锁死了你整个德国市场，后面来了年采 50 万美金的大买家你根本不敢卖！",
+    "examples": [
+      {
+        "text": "We would be glad to discuss regional exclusivity after 2–3 trial orders, tied to an agreed minimum annual purchase target of USD 200,000.",
+        "translation": "我们很乐意在完成 2–3 票试单后商讨区域独家代理权，届时将与双方约定的 20 万美元年度最低采购目标挂钩。",
+        "note": "既给客户画下可预期的独家激励，又牢牢守住市场主动权"
+      }
+    ],
+    "tags": ["报价黑话", "独家代理", "商务谈判"]
+  },
+  {
+    "id": "tr-s1-52",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "报价与生产黑话",
+    "frontTitle": "FOC Spare Parts, Warranty & RMA — 免费备品与售后质保",
+    "frontSubtitle": "Using 0.5%–1% FOC spares to eliminate expensive cross-border return shipping",
+    "difficulty": "高频",
+    "coreLogic": "跨境 B2B 退货回中国运费与关税极其高昂且报关繁琐，成熟外贸售后很少做“退回维修（RMA）”，而是采用：**①随大货免费赠送 `0.5%–1% FOC (Free of Charge)` 易损件/整机备品**；②质保期（通常 12 months from B/L date）内凭不良品照片/视频核实后，随下批订单补发或开具 Credit Note（货款折让单）！",
+    "mnemonic": "跨境退货成本高，随柜送 1% 免费备品（FOC）最省心；质保期锚定开船日，售后折让锁返单！",
+    "pitfall": "售后质保两大暗坑：①不要盲目承诺“2年无条件免费换新并由卖方承担国际来回运费”，一次小批量质量波动运费就能吃光全部利润！②免费赠送的 FOC 备品在清关发票（CI）上不能写金额 `USD 0`（海关拒接零元发票），应标注 `No Commercial Value — Value for Customs Purposes Only`！",
+    "examples": [
+      {
+        "text": "We offer a 12-month warranty from B/L date and include 1% FOC spare units with each shipment to handle any minor field replacements promptly.",
+        "translation": "我司提供自提单日起 12 个月质保，并每票随货附赠 1% 免费备品整机，以便快速处理零星售后更换。",
+        "note": "FOC = Free of Charge；给 1% 备品成本极低却极大增强海外买家安全感"
+      }
+    ],
+    "tags": ["售后黑话", "FOC备品", "质保条款"]
+  },
+  {
+    "id": "tr-s1-53",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "报价与生产黑话",
+    "frontTitle": "Factory Audit (BSCI / SEDEX / ISO 9001) — 欧美大客验厂体系",
+    "frontSubtitle": "Social compliance audits (labor/safety) vs Quality management (ISO 9001)",
+    "difficulty": "高频",
+    "coreLogic": "欧美商超与品牌商下单前常要求提供验厂报告：①**ISO 9001**：国际质量管理体系认证（证明生产流程规范）；②**BSCI（欧洲主流） / SEDEX (SMETA, 英国/欧美通用) / WRAP（北美纺织）**：社会责任验厂（核查无童工、工时合规、社保、消防安全通道）；③**C-TPAT / SCAN**：美国反恐安全验厂（监控、门禁、封柜记录）。",
+    "mnemonic": "质量看 ISO 9001，欧洲社会责任看 BSCI，英美通用看 SEDEX，美国反恐看 C-TPAT！",
+    "pitfall": "大客询盘问 “Do you hold a valid BSCI report (Grade C or above)?” 时，新手千万别拿过期报告或别的工厂借来的报告去糊弄！BSCI 报告带唯一 DBID 编号，买家在官方平台 3 秒就能查出工厂地址与抬头是否匹配，一旦造假直接永久拉黑！",
+    "examples": [
+      {
+        "text": "Our factory is ISO 9001 certified and holds a valid BSCI Grade C report (DBID available upon request for your compliance verification).",
+        "translation": "我司工厂已通过 ISO 9001 认证并持有有效的 BSCI C 级验厂报告（可按需提供 DBID 编号供贵司合规核验）。",
+        "note": "外贸公司借用合作工厂 BSCI 报告时，务必提前坦诚说明贸易商与合作工厂关系"
+      }
+    ],
+    "tags": ["验厂黑话", "BSCI", "ISO9001"]
+  },
+  {
+    "id": "tr-s1-54",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "质检与国际认证",
+    "frontTitle": "AQL (Acceptable Quality Limit — 0 / 2.5 / 4.0) 国际抽检标准",
+    "frontSubtitle": "ANSI/ASQ Z1.4 sampling: Critical 0, Major 2.5, Minor 4.0 pass/fail thresholds",
+    "difficulty": "核心",
+    "coreLogic": "国际贸易大货抽检通用标准（ISO 2859-1 / ANSI Z1.4 General Inspection Level II），将缺陷分三级：①**Critical（致命缺陷，AQL = 0，发现 1 个即整批拒收！）**：触电、锐利毛刺伤人、严重发霉/虫害、标签法规缺失；②**Major（严重缺陷，常规 AQL 2.5）**：功能失效、明显划痕色差、Logo 印歪；③**Minor（轻微缺陷，常规 AQL 4.0）**：细微线头、不显眼小瑕疵。允收数（Ac）与拒收数（Re）按批量查表决定。",
+    "mnemonic": "AQL 三级线：致命 0 容忍（见 1 全退），严重 2.5，轻微 4.0；抽检超标全批返工并赔复验费！",
+    "pitfall": "签合同时新手常忽略客户写的 `AQL Major 1.0 / Minor 2.5`（极严苛医疗/高端品牌级标准！）——普通消费品按 1.0 抽检几乎必挂！合同必须提前议定常规 `Level II, Critical 0 / Major 2.5 / Minor 4.0`，并提前做厂内 100% 全检防验货挂科！",
+    "examples": [
+      {
+        "text": "Pre-shipment inspection will follow ISO 2859-1 Level II with AQL Critical 0, Major 2.5, and Minor 4.0 against the signed Golden Sample.",
+        "translation": "装前验货将对照签字封样，按 ISO 2859-1 一般检验二级标准（致命 0、严重 2.5、轻微 4.0）执行。",
+        "note": "验货前务必确保大货至少 80% 已装箱且 100% 完工，否则第三方验货员会直接判 Fail！"
+      }
+    ],
+    "tags": ["质检标准", "AQL抽检", "验货必备"]
+  },
+  {
+    "id": "tr-s1-55",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "质检与国际认证",
+    "frontTitle": "IQC / IPQC / FQC / OQC & DUPRO — 生产全链路质检节点",
+    "frontSubtitle": "Catching defects during production (DUPRO at 20%–30%) before all cartons are sealed",
+    "difficulty": "高频",
+    "coreLogic": "工厂内部四道防线：**IQC**（来料检）→ **IPQC**（产中巡检）→ **FQC**（成品检）→ **OQC**（出货检）。外贸大单常用三阶段外部验货：**IPC**（产前查料）→ **DUPRO（During Production Inspection，完工 20%–40% 时产中验货）** → **PSI / FRI（装前终检）**。",
+    "mnemonic": "来料 IQC、产中 IPQC、成品 FQC、出货 OQC；新厂大单必加 DUPRO 产中验，别等封箱才返工！",
+    "pitfall": "外贸跟单最惨痛的翻车：全程不盯车间、不看产中实拍，等到交期前 2 天全部封箱打包完才去验货，结果发现 5,000 个产品全印错了一个字母或颜色偏黄——拆箱返工直接延误 15 天错过船期！大货生产刚出前 50 件必须拍高清图文+测试视频做产中确认！",
+    "examples": [
+      {
+        "text": "In addition to our internal IQC and IPQC checks, we will share live photos and videos at 30% production completion (DUPRO) so any adjustments can be made immediately.",
+        "translation": "除我司内部来料及产中巡检外，完工 30% 时我们将发产中实拍视频（DUPRO），确保有问题立刻微调。",
+        "note": "主动在 30% 进度发车间实拍给客户，信任感爆棚且把风险掐死在摇篮里"
+      }
+    ],
+    "tags": ["质检标准", "DUPRO", "跟单风控"]
+  },
+  {
+    "id": "tr-s1-56",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "质检与国际认证",
+    "frontTitle": "SGS / BV / Intertek / TÜV & CLS — 第三方验货与监装",
+    "frontSubtitle": "Man-day fees (~USD 250–400), Container Loading Supervision & re-inspection cost rule",
+    "difficulty": "核心",
+    "coreLogic": "国际四大权威第三方检测验货机构：**SGS（瑞士通用公证行）**、**BV（法国必维）**、**Intertek（天祥）**、**TÜV（德国莱茵/南德）**。除了 PSI 验货，大货出运还常用 **CLS（Container Loading Supervision，监装）**：现场核查空柜无漏水异味、点清实际装柜箱数并拍半柜/满柜/封条照防少货扯皮！",
+    "mnemonic": "四大公证行 SGS/BV/ITS/TÜV；首检费用买家付，挂科复验费卖家掏！",
+    "pitfall": "验货预约两大赔钱坑：①工厂货还没做好（完工不足 80%）就草率确认验货日期，验货员到场无法验货算「Missed Inspection」，客户直接把 USD 300–400/人天的空跑费和复验费（Re-inspection Fee）从你货款里扣掉！②合同务必明确「首次验货费由买方承担，若因我方质量不合格导致的复验费由我方承担」。",
+    "examples": [
+      {
+        "text": "We are ready to schedule SGS Final Random Inspection (FRI) on Thursday; 100% of goods are finished and 90% packed in master cartons.",
+        "translation": "我司已准备好于周四预约 SGS 装前终检（FRI），大货已 100% 完工且 90% 完成外箱打包。",
+        "note": "FRI = Final Random Inspection，与 PSI 基本同义"
+      }
+    ],
+    "tags": ["质检标准", "SGS/BV", "CLS监装"]
+  },
+  {
+    "id": "tr-s1-57",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "质检与国际认证",
+    "frontTitle": "CE Marking & EU Authorized Rep (欧代) — 欧盟强制安全准入",
+    "frontSubtitle": "Mandatory EU passport (LVD/EMC/RED/MD); fake certificates & missing EU Rep risk seizure",
+    "difficulty": "核心",
+    "coreLogic": "进入欧盟 27 国及欧洲经济区的**强制性产品安全准入标志**（非质量标，而是安全法规合规标！）。涵盖低电压指令（LVD）、电磁兼容（EMC）、无线电设备（RED）、机械（MD）、玩具（EN71）等。合规三件套：①合规测试报告（Test Report）；②签署的 **DoC（Declaration of Conformity，符合性声明）**；③**EU Authorized Representative（欧代）**信息印于包装上！",
+    "mnemonic": "进欧盟必带 CE 标，报告 + DoC 声明 + 欧代三件套缺一不可；严防野鸡机构 1000 块假 CE！",
+    "pitfall": "外贸界最大认证骗局坑：花几百/一千元找无资质皮包机构买了张花花绿绿的“CE 证书”（实为无效非公告号机构签发的虚假文件），既无真实实验室测试报告又无欧代——货到德国/荷兰海关直接被扣押销毁，亚马逊欧洲站直接下架封店！接单前务必核实是否需要欧盟公告机构（NB, Notified Body）证书并核真报告标准年份！",
+    "examples": [
+      {
+        "text": "This model complies with EU CE directives (LVD, EMC & RED), and we can supply the full TÜV test report and signed Declaration of Conformity (DoC).",
+        "translation": "该型号符合欧盟 CE 指令（LVD、EMC 及 RED），我司可提供完整 TÜV 测试报告及签字版符合性声明（DoC）。",
+        "note": "出口英国现行适用 UKCA（多数品类欧盟 CE 亦获英国长期认可，但需按具体品类核实）"
+      }
+    ],
+    "tags": ["国际认证", "欧盟CE", "欧代DoC"]
+  },
+  {
+    "id": "tr-s1-58",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "质检与国际认证",
+    "frontTitle": "RoHS 2.0 & REACH (SVHC) — 欧盟有害物质环保双红线",
+    "frontSubtitle": "10 restricted substances in electronics (RoHS) vs 240+ chemical SVHCs across all goods (REACH)",
+    "difficulty": "核心",
+    "coreLogic": "欧盟两大环保法规：①**RoHS 2.0**：主要针对**电子电气产品**，严格限制铅、汞、镉、六价铬、多溴联苯、多溴二苯醚及 4 种邻苯二甲酸酯共 10 项有害物质（属于 CE 体系强制指令之一）；②**REACH**：适用范围极广（塑料、纺织、五金、鞋包、玩具、电子全涵盖），管控超过 240 项高度关注物质（SVHC）及邻苯/偶氮/重金属限值！",
+    "mnemonic": "电子电器必查 RoHS 十项，塑胶纺织百货全查 REACH（SVHC）；环保超标欧洲全网召回！",
+    "pitfall": "血泪翻车案例：样品送检过了 RoHS/REACH，大货生产时供应商为了每件省 5 毛钱偷偷换了劣质 PVC 电源线或含重金属油墨，货到欧盟被市场抽检（RAPEX 预警）直接强制全欧召回并面临天价罚单！大货务必锁死通过检测的合规原料供应商并留存批次原料声明！",
+    "examples": [
+      {
+        "text": "All electronic components and PVC cables are RoHS 2.0 and REACH SVHC compliant; latest SGS chemical test reports are available for your review.",
+        "translation": "所有电子元器件及 PVC 线材均符合 RoHS 2.0 及 REACH 高度关注物质标准，可提供最新 SGS 化学检测报告供查阅。",
+        "note": "REACH SVHC 清单每年更新 2 次，提供给欧洲大客的报告最好在 1–2 年内"
+      }
+    ],
+    "tags": ["国际认证", "RoHS", "REACH"]
+  },
+  {
+    "id": "tr-s1-59",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "质检与国际认证",
+    "frontTitle": "FCC (FCC sDoC vs FCC ID) — 美国电子与无线产品强制准入",
+    "frontSubtitle": "Non-wireless electronics (sDoC) vs Bluetooth/Wi-Fi/RF devices (mandatory FCC ID grant)",
+    "difficulty": "核心",
+    "coreLogic": "美国联邦通信委员会（FCC）对电子电器电磁干扰的**强制准入认证**，必须严分两类：①**FCC sDoC**：适用于普通不带无线发射功能的电子产品（如 LED 灯、有线家电、充电宝），需合规测试报告 + 美国本地责任方声明；②**FCC ID**：凡带 **Bluetooth / Wi-Fi / 4G / 2.4G 遥控无线射频模块**的产品，必须申请官方注册的 **FCC ID 编码**并丝印在产品机身及外包装上！",
+    "mnemonic": "进美国电子必看 FCC：不带无线做 sDoC，带蓝牙/Wi-Fi 必拿 FCC ID（网上可查真伪）！",
+    "pitfall": "出口美国蓝牙耳机/智能家居高频扣货雷区：产品明明内置蓝牙/Wi-Fi，工厂却只做了便宜的普通 FCC sDoC 报告而没拿官方 FCC ID——货到美国海关或上架亚马逊美国站立刻被查扣下架！接无线电子单时若不想重花几万元重新测 FCC ID，可直接采购**已自带完整 FCC ID 认证的成熟蓝牙模块**大幅降本提速！",
+    "examples": [
+      {
+        "text": "Our smart speaker uses a pre-certified Bluetooth module and carries a valid FCC ID registered in the official FCC database.",
+        "translation": "我司智能音箱采用预认证蓝牙模块，拥有已在 FCC 官方数据库注册的有效 FCC ID。",
+        "note": "任何客户都可在 fccid.io 或 FCC 官网秒查 FCC ID 真伪，切勿造假"
+      }
+    ],
+    "tags": ["国际认证", "美国FCC", "FCC ID"]
+  },
+  {
+    "id": "tr-s1-60",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "质检与国际认证",
+    "frontTitle": "UL / ETL / CSA — 北美电气安全认证与 UL 报告区别",
+    "frontSubtitle": "UL Listing (factory follow-up audits) vs UL Test Report (Amazon compliance)",
+    "difficulty": "高频",
+    "coreLogic": "北美最权威的电气防火安全标准：**UL**（美国保险商实验室）、**ETL**（Intertek 颁发的北美安规标，与 UL 具备同等法律效力但费用更低周期更快）、**CSA**（加拿大）。核心区分：①**UL 列名认证（UL Listed）**：需昂贵测试 + **定期审厂（每年4次）**，沃尔玛/Home Depot 线下大商超强要求；②**UL 测试报告（UL Test Report）**：由 ISO 17025 实验室按 UL 标准（如 UL 2054 / UL 62368）出具测试报告，广泛用于**亚马逊美国站审核**，费用远低于 UL 列名！",
+    "mnemonic": "北美安规 UL/ETL 同等效力；线下大商超要 UL 列名审厂，亚马逊审核多认 ISO17025 实验室 UL 报告！",
+    "pitfall": "报价与接单巨坑：客户问 “Is your charger UL certified?”，如果你手里只有一份 5,000 元做的「UL 标准测试报告（UL Test Report）」却直接吹牛说 “Yes, UL Listed!”，或者未经授权私自在外壳打上 `UL` 圆形标——不仅涉商标侵权被 UL 官方起诉，大商超验货直接拒收整柜！务必如实区分 `UL Listed`、`ETL Listed` 与 `tested to UL standards`！",
+    "examples": [
+      {
+        "text": "Our power adapter is UL Listed (File No. EXXXXXX), and the finished unit comes with an ISO 17025 UL 62368-1 test report suitable for Amazon US compliance.",
+        "translation": "我司电源适配器为 UL 列名认证（档案号 EXXXXXX），整机配有符合亚马逊美国站合规要求的 ISO 17025 实验室 UL 62368-1 测试报告。",
+        "note": "外置电源适配器直接采购已带 UL/ETL 认证的成品适配器，是最省钱合规的行业秘籍！"
+      }
+    ],
+    "tags": ["国际认证", "UL/ETL", "北美安规"]
+  },
+  {
+    "id": "tr-s1-61",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "质检与国际认证",
+    "frontTitle": "FDA (美国) & LFGB (德国) — 食品接触与个护医疗准入",
+    "frontSubtitle": "Food-contact testing (cups/kitchenware) vs FDA establishment registration & 510(k)",
+    "difficulty": "核心",
+    "coreLogic": "出口水杯、餐具、厨具、小家电（咖啡机/空气炸锅）、化妆品及医疗器械必懂：①**美国 FDA**：食品接触材料（塑料/硅胶/不锈钢/涂层）须通过 FDA 21 CFR 溶出测试；医疗器械（哪怕是一类按摩仪/绷带）须做 **FDA 企业注册 + 产品列名 + 美国代理（US Agent）**，二类（如额温枪/血压计）须过昂贵的 **510(k)**！②**德国 LFGB**：欧洲最严苛的食品级接触测试（含气味口感感官测试），通过 LFGB 基本横扫全欧洲！",
+    "mnemonic": "入口贴肤看 FDA，德国厨具最高标看 LFGB；医疗器械别乱卖，先查一类注册还是二类 510(k)！",
+    "pitfall": "超级高频低级笑话与扣货坑：①**FDA 根本不发所谓“FDA 认证证书”**！合规形式是「FDA 实验室测试报告」或「FDA 官网注册号（Registration No.）」，严禁在产品包装上私印 FDA 官方 Logo（违反美国联邦法会被海关直接扣押！）；②普通美容仪/理疗仪如果在彩盒英文文案里乱写 “Cure/Treat disease（治疗疾病）”，会被美国海关瞬间判定为未注册非法医疗器械整批没收！",
+    "examples": [
+      {
+        "text": "Our food-grade silicone baking mats pass both US FDA 21 CFR and German LFGB food-contact tests; SGS test reports are ready upon request.",
+        "translation": "我司食品级硅胶烘焙垫同时通过美国 FDA 21 CFR 及德国 LFGB 食品接触测试，随时可提供 SGS 检测报告。",
+        "note": "提醒客户：包装文案严禁出现非法医疗疗效宣称（Medical Claims）"
+      }
+    ],
+    "tags": ["国际认证", "FDA", "LFGB食品级"]
+  },
+  {
+    "id": "tr-s1-62",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "质检与国际认证",
+    "frontTitle": "PSE (菱形/圆形) & TELEC (技适) — 日本电气与无线强制准入",
+    "frontSubtitle": "Diamond PSE (adapters/high-risk) vs Circle PSE (appliances) + METI filing & GITEKI",
+    "difficulty": "核心",
+    "coreLogic": "日本市场（含亚马逊日本站/乐天）准入极其严苛：①**菱形 PSE（特定电气用品，116种）**：高风险产品（如 AC 电源适配器、电线插头、直流电源装置），必须经日本授权机构做工厂审核+发证；②**圆形 PSE（非特定电气用品，341种）**：如锂电池、小家电、LED 灯具，须测试报告 + **METI 备案（日本经济产业省备案，需日本进口商抬头！）**；③**TELEC / GITEKI（技适マーク）**：凡带蓝牙/Wi-Fi 无线功能进入日本必须贴带编号的邮筒状「技适标」！",
+    "mnemonic": "进日本电源必做「菱形 PSE」，小家电锂电做「圆形 PSE + METI 备案」，蓝牙 Wi-Fi 必贴「技适标」！",
+    "pitfall": "对日外贸两大致命雷区：①只做了圆形 PSE 测试报告却没做日本 **METI 备案**，亚马逊日本站直接禁售锁仓！②产品带蓝牙发往日本没拿 **TELEC（技适）认证**——在日本使用无技适标的无线发射设备直接触犯日本《电波法》（违法！），日本买家绝不会接货！同时注意日本电压为 **100V（东日本 50Hz / 西日本 60Hz）**！",
+    "examples": [
+      {
+        "text": "Our Japan-version model operates at 100V 50/60Hz with a Diamond PSE-certified power adapter, Circle PSE + METI filing, and TELEC (GITEKI) mark for Bluetooth.",
+        "translation": "我司日本版机型适配 100V 50/60Hz，配备菱形 PSE 认证适配器、整机圆形 PSE 及 METI 备案，并持有蓝牙 TELEC（技适）标识。",
+        "note": "日英双赛道联动加分项：懂日本 PSE/METI/技适，谈日本大客户专业度碾压同行！"
+      }
+    ],
+    "tags": ["国际认证", "日本PSE", "TELEC技适"]
+  },
+  {
+    "id": "tr-s1-63",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "质检与国际认证",
+    "frontTitle": "UN38.3 & MSDS / SDS — 锂电池与带电/化工品运输通行证",
+    "frontSubtitle": "Mandatory air/sea transport safety dossier (UN38.3 + 1.2m drop test + MSDS + Transport ID)",
+    "difficulty": "核心",
+    "coreLogic": "凡含锂离子/锂金属电池的产品（耳机、充电宝、电动工具、扫地机）或液体/粉末/化妆品/化工品，无论海运还是空运，发货前必须备齐运输安全四件套：①**UN38.3 测试报告与测试概要（Test Summary）**（高空模拟、热冲击、振动、短路等 8 项安全测试）；②**1.2 米跌落测试报告**；③**MSDS / SDS（16 项化学品安全技术说明书）**；④**海运/空运运输条件鉴定书**（当年有效！）。",
+    "mnemonic": "带锂电池出货必查 UN38.3 + MSDS + 当年海空运鉴定书；少一份仓库拒收直接甩船！",
+    "pitfall": "接带电产品单的高频翻车点：①没提前核实电池瓦时（Wh）——单块锂电池超过 **100Wh** 或纯电池出运属于严格第 9 类危险品（DG），必须走危包证和危险品订舱，运费贵 2–3 倍且审批慢 2 周！②海空运运输条件鉴定书**每年 1 月 1 日更新换证**，拿去年旧鉴定书订舱码头直接拒收！",
+    "examples": [
+      {
+        "text": "The built-in 2000mAh (7.4Wh) lithium battery comes with valid UN38.3 test summary, MSDS, and 2026 air/sea transport identification reports for smooth booking.",
+        "translation": "内置 2000mAh（7.4Wh）锂电池配有有效的 UN38.3 测试概要、MSDS 及 2026 年度海空运运输条件鉴定书，可顺畅订舱。",
+        "note": "接单前一定把电池规格（mAh / V / Wh）及 UN38.3 有效期确认清楚"
+      }
+    ],
+    "tags": ["国际认证", "UN38.3", "MSDS"]
+  },
+  {
+    "id": "tr-s1-64",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "质检与国际认证",
+    "frontTitle": "CPSIA / CPC (美国) & EN71 (欧盟) — 儿童与玩具强制安全认证",
+    "frontSubtitle": "Zero-tolerance safety rules for 0–12 yrs kids' products (lead, phthalates, small parts & tracking label)",
+    "difficulty": "高频",
+    "coreLogic": "欧美对 12 岁以下儿童用品及玩具实施全球最严监管：①**美国 CPSIA / ASTM F963 & CPC（Children's Product Certificate）**：必须由美国消费品安全委员会（CPSC）认可的实验室测试铅含量、邻苯二甲酸酯及小零件窒息风险，签发 CPC 证书，且产品和包装必须印有**永久性溯源标签（Tracking Label：含制造商、产地、日期、批号）**；②**欧盟 EN71（1/2/3 部分）**：涵盖机械物理性能（防小零件吞咽）、阻燃性及 19 种重金属迁移！",
+    "mnemonic": "儿童玩具是高压线：去美国必拿 CPSC 实验室报告 + CPC + 溯源标；去欧盟必过 EN71 + CE！",
+    "pitfall": "跨境儿童品血泪大坑：只要产品外观带卡通动物图案、鲜艳糖果色或说明书含“Kids/Baby/Children”字样，哪怕你宣称是“成人摆件”，美国海关和亚马逊依然直接按儿童产品强制索要 **CPC 证书**！拿不出来直接全批查扣销毁且资金冻结！",
+    "examples": [
+      {
+        "text": "Our kids' learning tablet complies with ASTM F963 and CPSIA, backed by a CPSC-accepted lab report, CPC certificate, and permanent tracking label on both unit and carton.",
+        "translation": "我司儿童学习平板符合 ASTM F963 与 CPSIA 标准，配有 CPSC 认可实验室报告、CPC 证书及产品外箱永久溯源标。",
+        "note": "塑料袋包装出口儿童/母婴产品，袋口周长超标还必须印多国语言窒息警告（Suffocation Warning）！"
+      }
+    ],
+    "tags": ["国际认证", "CPC儿童证", "EN71"]
+  },
+  {
+    "id": "tr-s1-65",
+    "module": "en-trade",
+    "stage": 1,
+    "depth": "basic",
+    "category": "质检与国际认证",
+    "frontTitle": "WEEE / EPR & Packaging Law — 欧盟环保回收注册与包装标识",
+    "frontSubtitle": "German LUCID/WEEE, French Triman logo & EU Battery Regulation compliance",
+    "difficulty": "高频",
+    "coreLogic": "出口欧洲（特别是德国、法国、西班牙）的强制环保延伸责任制度（**EPR — Extended Producer Responsibility**）：①**WEEE**：电子电器废弃物回收（产品须印“带叉垃圾桶”标志，在德国由进口商/卖家注册 EAR 编号）；②**德国包装法（LUCID） & 法国 Triman 标**：彩盒/塑料袋/纸箱进入法国必须按规定印制 **Triman 环保分类回收标识**；③**欧盟新电池法**：含电池产品须满足回收与标识要求。",
+    "mnemonic": "卖欧洲必看 EPR：电子印“叉垃圾桶（WEEE）”，卖法国彩盒必印 Triman 标，德国盯紧包装法！",
+    "pitfall": "欧洲电商客户最常返工的包装大坑：大货发往法国或德国，彩盒上漏印「带叉垃圾桶（WEEE）」或法国强制「Triman 垃圾分类图标」，导致客户货物在亚马逊欧洲站直接被系统禁售，只能高价雇欧洲本地仓库逐盒贴标！出欧洲定制彩盒前，主动问客户确认是否需要加印 WEEE/Triman 环保标，专业度瞬间秒杀 90% 同行！",
+    "examples": [
+      {
+        "text": "Before printing the EU retail boxes, please confirm if you'd like us to include the WEEE crossed-out wheelie bin symbol and French Triman recycling logo on the artwork.",
+        "translation": "欧盟零售彩盒开印前，请确认是否需要在设计稿中加入 WEEE 垃圾桶标志及法国 Triman 回收分类标。",
+        "note": "EPR 注册号通常由欧洲本地进口商/品牌方注册，但工厂必须帮客户把对应标识印对位置"
+      }
+    ],
+    "tags": ["国际认证", "欧盟EPR", "WEEE与Triman"]
+  }
+]
