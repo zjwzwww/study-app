@@ -27,7 +27,7 @@ export const EBBINGHAUS_STAGE_LABELS = [
 export function scheduleEbbinghaus(
   existing: EbbinghausRecord | undefined,
   itemId: string,
-  itemType: 'flashcard' | 'scenario',
+  itemType: 'flashcard' | 'scenario' | 'stage2_item',
   module: ModuleId,
   remembered: boolean,
   now = Date.now()

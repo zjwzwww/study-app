@@ -2,12 +2,17 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import {
   findFlashcardById,
   findScenarioById,
+  findStage2GroupById,
+  findStage2SubItemById,
   getModuleExStats,
   getModuleMainlineStats,
+  getStage2SubItemIds,
 } from '../data/registry';
 import { MODULE_CONFIGS } from '../types/learning';
 import type {
   EbbinghausRecord,
+  JpStage1GroupId,
+  JpViewMode,
   MasteryStatus,
   ModuleId,
   PersistedState,
@@ -59,6 +64,13 @@ interface AppContextValue {
   resetAllData: () => void;
   toggleFavorite: (itemId: string) => void;
   markFlashcard: (cardId: string, moduleId: ModuleId, status: MasteryStatus) => void;
+  recordFlashcardQuizWrong: (cardId: string, moduleId: ModuleId) => void;
+  markStage2SubItem: (
+    subItemId: string,
+    groupId: string,
+    moduleId: ModuleId,
+    status: MasteryStatus
+  ) => void;
   markPracticalCompleted: (
     itemId: string,
     moduleId: ModuleId,
@@ -76,9 +88,14 @@ interface AppContextValue {
   showToast: (text: string, tone?: ToastMessage['tone']) => void;
   jumpToItem: (moduleId: ModuleId, stageId: StageId, itemId?: string) => void;
   clearFocusedItem: () => void;
+  setLastFlashcard: (moduleId: ModuleId, cardId: string) => void;
+  setLastJpStage1Group: (group: JpStage1GroupId) => void;
+  setJpViewMode: (mode: JpViewMode) => void;
+  setLastStage2Group: (moduleId: ModuleId, groupId: string) => void;
+  setLastScenario: (bucketKey: string, scenarioId: string) => void;
 }
 
-const DAILY_GOAL = 3;
+const DAILY_GOAL = 10;
 const MAINLINE_CLEAR_BONUS_XP = 150;
 const EX_CLEAR_BONUS_XP = 100;
 
@@ -242,18 +259,118 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const jumpToItem = useCallback((moduleId: ModuleId, stageId: StageId, itemId?: string) => {
     soundEngine.playClick();
     setFocusedItemId(itemId ?? null);
-    setState((prev) => ({
-      ...prev,
-      activeModule: moduleId,
-      activeStageByModule: {
-        ...prev.activeStageByModule,
-        [moduleId]: stageId,
-      },
-    }));
+    setState((prev) => {
+      let nextJpViewMode = prev.jpViewMode;
+      if (moduleId === 'jp-teaching' && prev.jpViewMode !== 'all') {
+        const targetCard =
+          stageId === 'stage1' && itemId ? findFlashcardById(itemId) : undefined;
+        const isWrittenCard = targetCard
+          ? targetCard.category.startsWith('科一') || targetCard.category.startsWith('科二')
+          : false;
+
+        if (prev.jpViewMode === 'written') {
+          if (stageId !== 'stage1' || (targetCard && !isWrittenCard)) {
+            nextJpViewMode = 'all';
+          }
+        } else if (prev.jpViewMode === 'interview') {
+          if (stageId === 'stage1' && targetCard && isWrittenCard) {
+            nextJpViewMode = 'all';
+          }
+        }
+      }
+
+      return {
+        ...prev,
+        activeModule: moduleId,
+        jpViewMode: nextJpViewMode,
+        activeStageByModule: {
+          ...prev.activeStageByModule,
+          [moduleId]: stageId,
+        },
+      };
+    });
   }, []);
 
   const clearFocusedItem = useCallback(() => {
     setFocusedItemId(null);
+  }, []);
+
+  const setLastFlashcard = useCallback((moduleId: ModuleId, cardId: string) => {
+    setState((prev) => {
+      if (prev.lastFlashcardIdByModule[moduleId] === cardId) return prev;
+      return {
+        ...prev,
+        lastFlashcardIdByModule: {
+          ...prev.lastFlashcardIdByModule,
+          [moduleId]: cardId,
+        },
+      };
+    });
+  }, []);
+
+  const setLastJpStage1Group = useCallback((group: JpStage1GroupId) => {
+    setState((prev) => {
+      if (prev.lastJpStage1Group === group) return prev;
+      return { ...prev, lastJpStage1Group: group };
+    });
+  }, []);
+
+  const setJpViewMode = useCallback((mode: JpViewMode) => {
+    soundEngine.playClick();
+    setFocusedItemId(null);
+    setState((prev) => {
+      let nextStage = prev.activeStageByModule['jp-teaching'];
+      let nextGroup = prev.lastJpStage1Group;
+
+      if (mode === 'written') {
+        if (nextStage !== 'stage1') {
+          nextStage = 'stage1';
+        }
+        if (nextGroup === 'grammar') {
+          nextGroup = 'k1';
+        }
+      } else if (mode === 'interview') {
+        if (nextStage === 'stage1' && (nextGroup === 'k1' || nextGroup === 'k2')) {
+          nextGroup = 'grammar';
+        }
+      }
+
+      return {
+        ...prev,
+        jpViewMode: mode,
+        lastJpStage1Group: nextGroup,
+        activeStageByModule: {
+          ...prev.activeStageByModule,
+          'jp-teaching': nextStage,
+        },
+      };
+    });
+  }, []);
+
+  const setLastStage2Group = useCallback((moduleId: ModuleId, groupId: string) => {
+    setState((prev) => {
+      if (prev.lastStage2GroupIdByModule[moduleId] === groupId) return prev;
+      return {
+        ...prev,
+        lastStage2GroupIdByModule: {
+          ...prev.lastStage2GroupIdByModule,
+          [moduleId]: groupId,
+        },
+      };
+    });
+  }, []);
+
+  const setLastScenario = useCallback((bucketKey: string, scenarioId: string) => {
+    setState((prev) => {
+      if (prev.lastScenarioIdByBucket[bucketKey] === scenarioId) return prev;
+      return {
+        ...prev,
+        lastScenarioIdByBucket: {
+          ...prev.lastScenarioIdByBucket,
+          [bucketKey]: scenarioId,
+        },
+      };
+    });
   }, []);
 
   const toggleSoundMuted = useCallback(() => {
@@ -395,14 +512,116 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [applyRewardAndMilestones]
   );
 
+  const recordFlashcardQuizWrong = useCallback(
+    (cardId: string, moduleId: ModuleId) => {
+      soundEngine.playWrong();
+      setState((prev) => {
+        const nextRecord = scheduleEbbinghaus(
+          prev.ebbinghaus[cardId],
+          cardId,
+          'flashcard',
+          moduleId,
+          false
+        );
+        return {
+          ...prev,
+          flashcardMastery: {
+            ...prev.flashcardMastery,
+            [cardId]: 'fuzzy',
+          },
+          ebbinghaus: {
+            ...prev.ebbinghaus,
+            [cardId]: nextRecord,
+          },
+        };
+      });
+      scheduleToast('随堂小测答错啦，已自动加入错题/模糊与艾宾浩斯复习队列~', 'neutral');
+    },
+    [scheduleToast]
+  );
+
+  const markStage2SubItem = useCallback(
+    (subItemId: string, groupId: string, moduleId: ModuleId, status: MasteryStatus) => {
+      if (status === 'mastered') {
+        soundEngine.playCorrect();
+      } else {
+        soundEngine.playFlip();
+      }
+
+      setState((prev) => {
+        const prevStatus = prev.stage2ItemMastery[subItemId];
+        const xpGain = status === 'mastered' ? (prevStatus === 'mastered' ? 2 : 6) : 3;
+
+        const nextStage2Mastery: Record<string, MasteryStatus> = {
+          ...prev.stage2ItemMastery,
+          [subItemId]: status,
+        };
+
+        const nextRecord = scheduleEbbinghaus(
+          prev.ebbinghaus[subItemId],
+          subItemId,
+          'stage2_item',
+          moduleId,
+          status === 'mastered'
+        );
+
+        // If all items in this Stage 2 group are mastered, auto-mark the group completed
+        const groupObj = findStage2GroupById(moduleId, groupId);
+        let nextCompleted = prev.completedPracticalIds;
+        let autoGroupCompleted = false;
+        if (groupObj) {
+          const allIds = getStage2SubItemIds(groupObj);
+          const allMastered =
+            allIds.length > 0 && allIds.every((id) => nextStage2Mastery[id] === 'mastered');
+          if (allMastered && !prev.completedPracticalIds.includes(groupId)) {
+            nextCompleted = [...prev.completedPracticalIds, groupId];
+            autoGroupCompleted = true;
+          }
+        }
+
+        const draft: PersistedState = {
+          ...prev,
+          stage2ItemMastery: nextStage2Mastery,
+          completedPracticalIds: nextCompleted,
+          ebbinghaus: {
+            ...prev.ebbinghaus,
+            [subItemId]: nextRecord,
+          },
+        };
+
+        return applyRewardAndMilestones(draft, moduleId, xpGain + (autoGroupCompleted ? 10 : 0), true, {
+          text: autoGroupCompleted
+            ? `本组全部条目已掌握！小组通关 +${xpGain + 10} XP`
+            : status === 'mastered'
+            ? `单条已掌握 +${xpGain} XP`
+            : `已标模糊 +${xpGain} XP（已加入复习本）`,
+          tone: status === 'mastered' ? 'success' : 'neutral',
+        });
+      });
+    },
+    [applyRewardAndMilestones]
+  );
+
   const markPracticalCompleted = useCallback(
     (itemId: string, moduleId: ModuleId, toastLabel?: string, xpAmount = 15) => {
       soundEngine.playCorrect();
       setState((prev) => {
         const alreadyDone = prev.completedPracticalIds.includes(itemId);
         const xpGain = alreadyDone ? 5 : xpAmount;
+
+        // If this is a Stage 2 group, sync all its sub-items to mastered as well
+        const groupObj = findStage2GroupById(moduleId, itemId);
+        let nextStage2Mastery = prev.stage2ItemMastery;
+        if (groupObj) {
+          nextStage2Mastery = { ...prev.stage2ItemMastery };
+          for (const subId of getStage2SubItemIds(groupObj)) {
+            nextStage2Mastery[subId] = 'mastered';
+          }
+        }
+
         const draft: PersistedState = {
           ...prev,
+          stage2ItemMastery: nextStage2Mastery,
           completedPracticalIds: alreadyDone
             ? prev.completedPracticalIds
             : [...prev.completedPracticalIds, itemId],
@@ -511,6 +730,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               }
             : prev.flashcardMastery;
 
+        const nextStage2Mastery =
+          record.itemType === 'stage2_item'
+            ? {
+                ...prev.stage2ItemMastery,
+                [itemId]: (remembered ? 'mastered' : 'fuzzy') as MasteryStatus,
+              }
+            : prev.stage2ItemMastery;
+
         const draft: PersistedState = {
           ...prev,
           ebbinghaus: {
@@ -520,6 +747,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           wrongScenarios: nextWrong,
           solvedScenarios: nextSolved,
           flashcardMastery: nextMastery,
+          stage2ItemMastery: nextStage2Mastery,
         };
 
         return applyRewardAndMilestones(draft, record.module, remembered ? 12 : 4, true, {
@@ -558,6 +786,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const exists =
           r.itemType === 'flashcard'
             ? Boolean(findFlashcardById(r.itemId))
+            : r.itemType === 'stage2_item'
+            ? Boolean(findStage2SubItemById(r.itemId))
             : Boolean(findScenarioById(r.itemId));
         return exists && isDueForReview(r, now);
       })
@@ -592,6 +822,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       resetAllData,
       toggleFavorite,
       markFlashcard,
+      recordFlashcardQuizWrong,
+      markStage2SubItem,
       markPracticalCompleted,
       submitScenarioAnswer,
       completeReviewItem,
@@ -599,6 +831,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       showToast,
       jumpToItem,
       clearFocusedItem,
+      setLastFlashcard,
+      setLastJpStage1Group,
+      setJpViewMode,
+      setLastStage2Group,
+      setLastScenario,
     }),
     [
       state,
@@ -619,6 +856,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       resetAllData,
       toggleFavorite,
       markFlashcard,
+      recordFlashcardQuizWrong,
+      markStage2SubItem,
       markPracticalCompleted,
       submitScenarioAnswer,
       completeReviewItem,
@@ -626,6 +865,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       showToast,
       jumpToItem,
       clearFocusedItem,
+      setLastFlashcard,
+      setLastJpStage1Group,
+      setJpViewMode,
+      setLastStage2Group,
+      setLastScenario,
     ]
   );
 

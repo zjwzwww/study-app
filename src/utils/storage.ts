@@ -1,6 +1,8 @@
 import { MODULE_CONFIGS } from '../types/learning';
 import type {
   EbbinghausRecord,
+  JpStage1GroupId,
+  JpViewMode,
   MasteryStatus,
   ModuleId,
   PersistedState,
@@ -15,6 +17,8 @@ const VALID_MODULES: ModuleId[] = ['jp-teaching', 'en-trade', 'en-freight'];
 const VALID_STAGES: StageId[] = ['stage1', 'stage2', 'stage3', 'stage4'];
 const VALID_THEMES: ThemeMode[] = ['light', 'dark', 'system'];
 const VALID_MASTERY: MasteryStatus[] = ['unseen', 'fuzzy', 'mastered'];
+const VALID_JP_S1_GROUPS: JpStage1GroupId[] = ['k1', 'k2', 'grammar'];
+const VALID_JP_VIEW_MODES: JpViewMode[] = ['all', 'written', 'interview'];
 
 export interface BackupEnvelope {
   app: 'dual-track-learning-app';
@@ -51,6 +55,7 @@ export function getDefaultState(): PersistedState {
       'en-freight': 0,
     },
     flashcardMastery: {},
+    stage2ItemMastery: {},
     completedPracticalIds: [],
     favorites: [],
     wrongScenarios: [],
@@ -64,6 +69,11 @@ export function getDefaultState(): PersistedState {
     showFurigana: true,
     themeMode: 'system',
     profile: getDefaultProfile(),
+    lastFlashcardIdByModule: {},
+    lastJpStage1Group: 'k1',
+    jpViewMode: 'all',
+    lastStage2GroupIdByModule: {},
+    lastScenarioIdByBucket: {},
   };
 }
 
@@ -146,6 +156,41 @@ function sanitizeDailyActions(value: unknown): Record<string, number> {
   return result;
 }
 
+function sanitizeJpStage1Group(value: unknown): JpStage1GroupId {
+  return typeof value === 'string' && (VALID_JP_S1_GROUPS as string[]).includes(value)
+    ? (value as JpStage1GroupId)
+    : 'k1';
+}
+
+function sanitizeJpViewMode(value: unknown): JpViewMode {
+  return typeof value === 'string' && (VALID_JP_VIEW_MODES as string[]).includes(value)
+    ? (value as JpViewMode)
+    : 'all';
+}
+
+function sanitizeStringMap(value: unknown): Record<string, string> {
+  if (!value || typeof value !== 'object') return {};
+  const result: Record<string, string> = {};
+  for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+    if (typeof v === 'string' && v.length > 0) {
+      result[k] = v;
+    }
+  }
+  return result;
+}
+
+function sanitizeModuleStringMap(value: unknown): Partial<Record<ModuleId, string>> {
+  if (!value || typeof value !== 'object') return {};
+  const result: Partial<Record<ModuleId, string>> = {};
+  for (const mod of VALID_MODULES) {
+    const v = (value as Record<string, unknown>)[mod];
+    if (typeof v === 'string' && v.length > 0) {
+      result[mod] = v;
+    }
+  }
+  return result;
+}
+
 function sanitizeEbbinghaus(value: unknown): Record<string, EbbinghausRecord> {
   if (!value || typeof value !== 'object') return {};
   const result: Record<string, EbbinghausRecord> = {};
@@ -154,7 +199,9 @@ function sanitizeEbbinghaus(value: unknown): Record<string, EbbinghausRecord> {
     const rec = v as Partial<EbbinghausRecord>;
     if (
       typeof rec.itemId === 'string' &&
-      (rec.itemType === 'flashcard' || rec.itemType === 'scenario') &&
+      (rec.itemType === 'flashcard' ||
+        rec.itemType === 'scenario' ||
+        rec.itemType === 'stage2_item') &&
       typeof rec.module === 'string' &&
       (VALID_MODULES as string[]).includes(rec.module) &&
       typeof rec.stageIndex === 'number' &&
@@ -198,6 +245,7 @@ export function sanitizePersistedState(raw: unknown): PersistedState {
       'en-freight': Math.max(0, Number(parsed.xpByModule?.['en-freight']) || 0),
     },
     flashcardMastery: sanitizeFlashcardMastery(parsed.flashcardMastery),
+    stage2ItemMastery: sanitizeFlashcardMastery(parsed.stage2ItemMastery),
     completedPracticalIds: sanitizeStringArray(parsed.completedPracticalIds),
     favorites: sanitizeStringArray(parsed.favorites),
     wrongScenarios: sanitizeStringArray(parsed.wrongScenarios),
@@ -213,6 +261,11 @@ export function sanitizePersistedState(raw: unknown): PersistedState {
     showFurigana: parsed.showFurigana !== undefined ? Boolean(parsed.showFurigana) : true,
     themeMode: sanitizeTheme(parsed.themeMode),
     profile: sanitizeProfile(parsed.profile),
+    lastFlashcardIdByModule: sanitizeModuleStringMap(parsed.lastFlashcardIdByModule),
+    lastJpStage1Group: sanitizeJpStage1Group(parsed.lastJpStage1Group),
+    jpViewMode: sanitizeJpViewMode(parsed.jpViewMode),
+    lastStage2GroupIdByModule: sanitizeModuleStringMap(parsed.lastStage2GroupIdByModule),
+    lastScenarioIdByBucket: sanitizeStringMap(parsed.lastScenarioIdByBucket),
   };
 }
 

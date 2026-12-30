@@ -4,6 +4,8 @@ export type StageNumber = 1 | 2 | 3 | 4;
 export type DepthLevel = 'basic' | 'high_freq' | 'practical' | 'mastery';
 export type MasteryStatus = 'unseen' | 'fuzzy' | 'mastered';
 export type ThemeMode = 'light' | 'dark' | 'system';
+export type JpStage1GroupId = 'k1' | 'k2' | 'grammar';
+export type JpViewMode = 'all' | 'written' | 'interview';
 
 export interface UserProfile {
   nickname: string;
@@ -74,6 +76,28 @@ export interface FlashcardExample {
   note?: string;
 }
 
+export interface FlashcardQuizOption {
+  id: string;
+  label: string;
+}
+
+export interface FlashcardChoiceQuiz {
+  type: 'choice';
+  question: string;
+  options: (FlashcardQuizOption | string)[];
+  answer: string;
+  explanation: string;
+}
+
+export interface FlashcardJudgeQuiz {
+  type: 'judge';
+  question: string;
+  answer: boolean | 'true' | 'false' | '正确' | '错误';
+  explanation: string;
+}
+
+export type FlashcardQuiz = FlashcardChoiceQuiz | FlashcardJudgeQuiz;
+
 export interface FlashcardItem extends BaseLearningItem {
   category: string;
   frontTitle: string;
@@ -83,6 +107,7 @@ export interface FlashcardItem extends BaseLearningItem {
   mnemonic?: string;
   examples: FlashcardExample[];
   tags: string[];
+  quiz?: FlashcardQuiz;
 }
 
 export interface WorkflowStep {
@@ -193,7 +218,7 @@ export type Stage4Item = ScenarioItem & { kind: 'scenario' };
 
 export interface EbbinghausRecord {
   itemId: string;
-  itemType: 'flashcard' | 'scenario';
+  itemType: 'flashcard' | 'scenario' | 'stage2_item';
   module: ModuleId;
   stageIndex: number;
   nextReviewAt: number;
@@ -205,6 +230,7 @@ export interface PersistedState {
   activeStageByModule: Record<ModuleId, StageId>;
   xpByModule: Record<ModuleId, number>;
   flashcardMastery: Record<string, MasteryStatus>;
+  stage2ItemMastery: Record<string, MasteryStatus>;
   completedPracticalIds: string[]; // Stage 2 & Stage 3 interactive tool completions
   favorites: string[];
   wrongScenarios: string[];
@@ -218,6 +244,11 @@ export interface PersistedState {
   showFurigana: boolean;
   themeMode: ThemeMode;
   profile: UserProfile;
+  lastFlashcardIdByModule: Partial<Record<ModuleId, string>>;
+  lastJpStage1Group: JpStage1GroupId;
+  jpViewMode: JpViewMode;
+  lastStage2GroupIdByModule: Partial<Record<ModuleId, string>>;
+  lastScenarioIdByBucket: Record<string, string>;
 }
 
 export const MODULE_CONFIGS: Record<ModuleId, ModuleMeta> = {
@@ -235,11 +266,11 @@ export const MODULE_CONFIGS: Record<ModuleId, ModuleMeta> = {
     mnemonicLabel: '备考速记口诀',
     ranks: [
       { level: 1, title: '教资萌新', minXp: 0 },
-      { level: 2, title: '笔试稳过', minXp: 100 },
-      { level: 3, title: '教案能手', minXp: 240 },
-      { level: 4, title: '试讲达人', minXp: 420 },
-      { level: 5, title: '答辩稳控', minXp: 660 },
-      { level: 6, title: '持证高中日语名师', minXp: 1000 },
+      { level: 2, title: '笔试稳过', minXp: 300 },
+      { level: 3, title: '教案能手', minXp: 750 },
+      { level: 4, title: '试讲达人', minXp: 1400 },
+      { level: 5, title: '答辩稳控', minXp: 2200 },
+      { level: 6, title: '持证高中日语名师', minXp: 3200 },
     ],
   },
   'en-trade': {
@@ -256,11 +287,11 @@ export const MODULE_CONFIGS: Record<ModuleId, ModuleMeta> = {
     mnemonicLabel: '实战速记口诀',
     ranks: [
       { level: 1, title: '外贸新人', minXp: 0 },
-      { level: 2, title: '跟单能手', minXp: 100 },
-      { level: 3, title: '业务专员', minXp: 240 },
-      { level: 4, title: '资深业务', minXp: 420 },
-      { level: 5, title: '谈判专家', minXp: 660 },
-      { level: 6, title: '大客户经理', minXp: 1000 },
+      { level: 2, title: '跟单能手', minXp: 300 },
+      { level: 3, title: '业务专员', minXp: 750 },
+      { level: 4, title: '资深业务', minXp: 1400 },
+      { level: 5, title: '谈判专家', minXp: 2200 },
+      { level: 6, title: '大客户经理', minXp: 3200 },
     ],
   },
   'en-freight': {
@@ -277,11 +308,11 @@ export const MODULE_CONFIGS: Record<ModuleId, ModuleMeta> = {
     mnemonicLabel: '核单速记口诀',
     ranks: [
       { level: 1, title: '货代小白', minXp: 0 },
-      { level: 2, title: '单证助理', minXp: 100 },
-      { level: 3, title: '订舱专员', minXp: 240 },
-      { level: 4, title: '资深操作', minXp: 420 },
-      { level: 5, title: '异常专家', minXp: 660 },
-      { level: 6, title: '资深OP', minXp: 1000 },
+      { level: 2, title: '单证助理', minXp: 300 },
+      { level: 3, title: '订舱专员', minXp: 750 },
+      { level: 4, title: '资深操作', minXp: 1400 },
+      { level: 5, title: '异常专家', minXp: 2200 },
+      { level: 6, title: '资深OP', minXp: 3200 },
     ],
   },
 };

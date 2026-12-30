@@ -1,23 +1,58 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Bookmark,
   Check,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Eye,
   EyeOff,
   HelpCircle,
   Lightbulb,
+  List,
   RotateCw,
+  X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { MODULE_DATASETS } from '../data/registry';
 import { MODULE_CONFIGS } from '../types/learning';
+import type { FlashcardItem, JpStage1GroupId } from '../types/learning';
 import { soundEngine } from '../utils/sound';
 import { DepthBadge, PitfallBox } from './DepthBadge';
+import { FlashcardQuizBox } from './FlashcardQuizBox';
 import { FuriganaText } from './FuriganaText';
 
 type FilterMode = 'all' | 'fuzzy' | 'favorites';
+
+const JP_STAGE1_GROUPS: {
+  id: JpStage1GroupId;
+  label: string;
+  match: (card: FlashcardItem) => boolean;
+}[] = [
+  {
+    id: 'k1',
+    label: '科一 · 综合素质',
+    match: (c) => c.category.startsWith('科一'),
+  },
+  {
+    id: 'k2',
+    label: '科二 · 教育知识',
+    match: (c) => c.category.startsWith('科二'),
+  },
+  {
+    id: 'grammar',
+    label: '高中日语语法',
+    match: (c) => !c.category.startsWith('科一') && !c.category.startsWith('科二'),
+  },
+];
+
+function getJpGroupForCard(card: FlashcardItem): JpStage1GroupId {
+  for (const grp of JP_STAGE1_GROUPS) {
+    if (grp.match(card)) return grp.id;
+  }
+  return 'k1';
+}
 
 export const Stage1Flashcards: React.FC = () => {
   const {
@@ -25,52 +60,141 @@ export const Stage1Flashcards: React.FC = () => {
     focusedItemId,
     clearFocusedItem,
     markFlashcard,
+    recordFlashcardQuizWrong,
     toggleFavorite,
     toggleFurigana,
+    setLastFlashcard,
+    setLastJpStage1Group,
   } = useApp();
   const moduleId = state.activeModule;
   const meta = MODULE_CONFIGS[moduleId];
-  const allCards = MODULE_DATASETS[moduleId].stage1;
+  const allModuleCards = MODULE_DATASETS[moduleId].stage1;
+
+  const jpViewMode = moduleId === 'jp-teaching' ? state.jpViewMode ?? 'all' : 'all';
+
+  const visibleJpGroups = useMemo(() => {
+    if (jpViewMode === 'written') {
+      return JP_STAGE1_GROUPS.filter((g) => g.id === 'k1' || g.id === 'k2');
+    }
+    if (jpViewMode === 'interview') {
+      return JP_STAGE1_GROUPS.filter((g) => g.id === 'grammar');
+    }
+    return JP_STAGE1_GROUPS;
+  }, [jpViewMode]);
+
+  const savedJpGroup: JpStage1GroupId = state.lastJpStage1Group ?? 'k1';
+  const activeJpGroup: JpStage1GroupId = visibleJpGroups.some((g) => g.id === savedJpGroup)
+    ? savedJpGroup
+    : visibleJpGroups[0]?.id ?? 'k1';
+
+  const groupCards = useMemo(() => {
+    if (moduleId !== 'jp-teaching') return allModuleCards;
+    const grp =
+      visibleJpGroups.find((g) => g.id === activeJpGroup) ??
+      visibleJpGroups[0] ??
+      JP_STAGE1_GROUPS[0];
+    return allModuleCards.filter(grp.match);
+  }, [moduleId, allModuleCards, visibleJpGroups, activeJpGroup]);
 
   const [filter, setFilter] = useState<FilterMode>('all');
-  const [index, setIndex] = useState(0);
-  const [flipped, setFlipped] = useState(false);
+  const [directoryOpen, setDirectoryOpen] = useState(false);
 
   const cards = useMemo(() => {
     if (filter === 'fuzzy') {
-      return allCards.filter((c) => state.flashcardMastery[c.id] === 'fuzzy');
+      return groupCards.filter((c) => state.flashcardMastery[c.id] === 'fuzzy');
     }
     if (filter === 'favorites') {
-      return allCards.filter((c) => state.favorites.includes(c.id));
+      return groupCards.filter((c) => state.favorites.includes(c.id));
     }
-    return allCards;
-  }, [allCards, filter, state.flashcardMastery, state.favorites]);
+    return groupCards;
+  }, [groupCards, filter, state.flashcardMastery, state.favorites]);
 
+  const resolveResumeIndex = (list: FlashcardItem[]): number => {
+    const savedId = state.lastFlashcardIdByModule[moduleId];
+    if (!savedId) return 0;
+    const idx = list.findIndex((c) => c.id === savedId);
+    return idx >= 0 ? idx : 0;
+  };
+
+  const [index, setIndex] = useState<number>(() => resolveResumeIndex(cards));
+  const [flipped, setFlipped] = useState(false);
+
+  // Restore last viewed card when switching module or jp-teaching group
   useEffect(() => {
-    setIndex(0);
+    if (focusedItemId) return;
+    setFilter('all');
     setFlipped(false);
-  }, [moduleId, filter]);
+    setIndex(resolveResumeIndex(groupCards));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [moduleId, activeJpGroup]);
 
+  // Reset index to 0 when toggling filter mode (fuzzy / favorites / all)
+  const handleChangeFilter = (nextFilter: FilterMode) => {
+    soundEngine.playClick();
+    setFilter(nextFilter);
+    setFlipped(false);
+    if (nextFilter === 'all') {
+      setIndex(resolveResumeIndex(groupCards));
+    } else {
+      setIndex(0);
+    }
+  };
+
+  // Handle explicit jump from Global Search or ReviewDrawer
   useEffect(() => {
     if (!focusedItemId) return;
-    const matchIdx = allCards.findIndex((c) => c.id === focusedItemId);
-    if (matchIdx >= 0) {
+    const targetCard = allModuleCards.find((c) => c.id === focusedItemId);
+    if (!targetCard) return;
+
+    if (moduleId === 'jp-teaching') {
+      const targetGroup = getJpGroupForCard(targetCard);
+      if (targetGroup !== activeJpGroup) {
+        setLastJpStage1Group(targetGroup);
+      }
+      const targetList = allModuleCards.filter(
+        (JP_STAGE1_GROUPS.find((g) => g.id === targetGroup) ?? JP_STAGE1_GROUPS[0]).match
+      );
+      const matchIdx = targetList.findIndex((c) => c.id === focusedItemId);
       setFilter('all');
-      setIndex(matchIdx);
+      setIndex(matchIdx >= 0 ? matchIdx : 0);
       setFlipped(false);
+      setLastFlashcard(moduleId, focusedItemId);
+      clearFocusedItem();
+    } else {
+      const matchIdx = allModuleCards.findIndex((c) => c.id === focusedItemId);
+      setFilter('all');
+      setIndex(matchIdx >= 0 ? matchIdx : 0);
+      setFlipped(false);
+      setLastFlashcard(moduleId, focusedItemId);
       clearFocusedItem();
     }
-  }, [focusedItemId, allCards, clearFocusedItem]);
+  }, [
+    focusedItemId,
+    allModuleCards,
+    moduleId,
+    activeJpGroup,
+    setLastJpStage1Group,
+    setLastFlashcard,
+    clearFocusedItem,
+  ]);
 
   const safeIndex = Math.min(index, Math.max(0, cards.length - 1));
   const current = cards[safeIndex];
 
-  const masteredCount = allCards.filter(
+  // Persist current card for resume-where-left-off
+  useEffect(() => {
+    if (current && filter === 'all') {
+      setLastFlashcard(moduleId, current.id);
+    }
+  }, [current, filter, moduleId, setLastFlashcard]);
+
+  const masteredCount = groupCards.filter(
     (c) => state.flashcardMastery[c.id] === 'mastered'
   ).length;
-  const fuzzyCount = allCards.filter(
+  const fuzzyCount = groupCards.filter(
     (c) => state.flashcardMastery[c.id] === 'fuzzy'
   ).length;
+  const favCount = groupCards.filter((c) => state.favorites.includes(c.id)).length;
 
   const handleFlip = () => {
     soundEngine.playFlip();
@@ -86,26 +210,56 @@ export const Stage1Flashcards: React.FC = () => {
 
   return (
     <div className="space-y-4 animate-fade-up">
-      {/* Top Filter + Progress + Furigana Toggle */}
+      {/* JP-Teaching Stage 1: Group Pill Bar (filtered purely by jpViewMode) */}
+      {moduleId === 'jp-teaching' && (
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-0.5">
+          {visibleJpGroups.map((grp) => {
+            const grpList = allModuleCards.filter(grp.match);
+            const grpMastered = grpList.filter(
+              (c) => state.flashcardMastery[c.id] === 'mastered'
+            ).length;
+            const isActive = activeJpGroup === grp.id;
+            const isDone = grpList.length > 0 && grpMastered >= grpList.length;
+
+            return (
+              <button
+                key={grp.id}
+                type="button"
+                onClick={() => {
+                  soundEngine.playClick();
+                  setLastJpStage1Group(grp.id);
+                }}
+                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition active:scale-[0.98] cursor-pointer ${
+                  isActive
+                    ? `${meta.accentBorder} ${meta.accentSoftBg} ${meta.accentText}`
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                <span>{grp.label}</span>
+                <span className="text-[11px] opacity-80">
+                  ({grpMastered}/{grpList.length})
+                </span>
+                {isDone && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Top Filter + Directory Button + Progress + Furigana Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {(
             [
-              { id: 'all', label: `全部 (${allCards.length})` },
+              { id: 'all', label: `全部 (${groupCards.length})` },
               { id: 'fuzzy', label: `模糊 (${fuzzyCount})` },
-              {
-                id: 'favorites',
-                label: `收藏 (${allCards.filter((c) => state.favorites.includes(c.id)).length})`,
-              },
+              { id: 'favorites', label: `收藏 (${favCount})` },
             ] as { id: FilterMode; label: string }[]
           ).map((item) => (
             <button
               key={item.id}
               type="button"
-              onClick={() => {
-                soundEngine.playClick();
-                setFilter(item.id);
-              }}
+              onClick={() => handleChangeFilter(item.id)}
               className={`rounded-full px-3 py-1 text-xs font-semibold transition cursor-pointer ${
                 filter === item.id
                   ? 'bg-slate-900 text-white'
@@ -119,8 +273,23 @@ export const Stage1Flashcards: React.FC = () => {
 
         <div className="flex items-center gap-2">
           <span className="text-xs font-medium text-slate-500">
-            已掌握 <strong className="text-slate-900">{masteredCount}</strong>/{allCards.length}
+            已掌握 <strong className="text-slate-900">{masteredCount}</strong>/{groupCards.length}
           </span>
+
+          {/* Directory Drawer Trigger (Accessible on both Mobile & Desktop) */}
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.playClick();
+              setDirectoryOpen(true);
+            }}
+            className="flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 cursor-pointer"
+            title="打开闪卡目录快速跳题"
+          >
+            <List className="h-3.5 w-3.5" />
+            <span>目录</span>
+          </button>
+
           {moduleId === 'jp-teaching' && (
             <button
               type="button"
@@ -150,7 +319,7 @@ export const Stage1Flashcards: React.FC = () => {
           </p>
           <button
             type="button"
-            onClick={() => setFilter('all')}
+            onClick={() => handleChangeFilter('all')}
             className="mt-4 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
           >
             查看全部闪卡
@@ -309,6 +478,18 @@ export const Stage1Flashcards: React.FC = () => {
                       </div>
                     ))}
                   </div>
+
+                  {/* Optional Collapsible Inline Quick Quiz (only shown when card has `quiz`) */}
+                  {current.quiz && (
+                    <FlashcardQuizBox
+                      key={current.id}
+                      cardId={current.id}
+                      moduleId={moduleId}
+                      quiz={current.quiz}
+                      showFurigana={moduleId === 'jp-teaching' && state.showFurigana}
+                      onWrongAnswer={() => recordFlashcardQuizWrong(current.id, moduleId)}
+                    />
+                  )}
                 </div>
               )}
             </div>
@@ -409,6 +590,9 @@ export const Stage1Flashcards: React.FC = () => {
                     >
                       <div className="min-w-0">
                         <p className="truncate text-xs font-bold text-slate-900">
+                          <span className="mr-1 font-mono text-[10px] text-slate-400">
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
                           <FuriganaText text={card.frontTitle} showFurigana={false} />
                         </p>
                         <p className="mt-0.5 truncate text-[11px] text-slate-500">
@@ -434,6 +618,84 @@ export const Stage1Flashcards: React.FC = () => {
           </aside>
         </div>
       )}
+
+      {/* Mobile & Desktop Quick Directory Drawer (portaled to body to avoid transform containing-block traps) */}
+      {directoryOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 backdrop-blur-[2px] md:items-center md:p-4"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setDirectoryOpen(false);
+            }}
+          >
+            <div className="flex max-h-[82vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-[#F4F6F9] shadow-2xl animate-fade-up md:rounded-3xl">
+              <div className="flex items-center justify-between border-b border-slate-200/80 bg-white px-5 py-3.5">
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900">
+                    闪卡目录（共 {cards.length} 张）
+                  </h3>
+                  <p className="text-[11px] text-slate-500">点击任意条目立即跳转学习</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDirectoryOpen(false)}
+                  className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200 cursor-pointer"
+                  aria-label="关闭目录"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="flex-1 space-y-1.5 overflow-y-auto p-3.5 pb-safe">
+                {cards.map((card, i) => {
+                  const status = state.flashcardMastery[card.id] ?? 'unseen';
+                  const isCurrent = i === safeIndex;
+                  return (
+                    <button
+                      key={card.id}
+                      type="button"
+                      onClick={() => {
+                        soundEngine.playClick();
+                        setIndex(i);
+                        setFlipped(false);
+                        setDirectoryOpen(false);
+                      }}
+                      className={`flex w-full items-start justify-between gap-2 rounded-2xl border p-3 text-left transition cursor-pointer ${
+                        isCurrent
+                          ? `${meta.accentBorder} ${meta.accentSoftBg}`
+                          : 'border-slate-200/80 bg-white hover:bg-slate-50'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-bold text-slate-900">
+                          <span className="mr-1.5 font-mono text-[11px] text-slate-400">
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
+                          <FuriganaText text={card.frontTitle} showFurigana={false} />
+                        </p>
+                        <p className="mt-0.5 truncate text-[11px] text-slate-500">
+                          {card.category} · {card.difficulty}
+                        </p>
+                      </div>
+                      <span
+                        className={`mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                          status === 'mastered'
+                            ? 'bg-emerald-100 text-emerald-700'
+                            : status === 'fuzzy'
+                            ? 'bg-amber-100 text-amber-700'
+                            : 'bg-slate-100 text-slate-500'
+                        }`}
+                      >
+                        {status === 'mastered' ? '已掌握' : status === 'fuzzy' ? '模糊' : '未学'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };

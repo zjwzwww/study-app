@@ -4,6 +4,7 @@ import {
   ChevronRight,
   Clock,
   Flame,
+  Search,
   Sparkles,
   Trophy,
 } from 'lucide-react';
@@ -21,6 +22,7 @@ import { Stage4ExMastery } from './components/Stage4ExMastery';
 import { ReviewDrawer } from './components/ReviewDrawer';
 import { GrowthModal } from './components/GrowthModal';
 import { SettingsModal } from './components/SettingsModal';
+import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { ToastBanner } from './components/ToastBanner';
 
 const LearningShell: React.FC = () => {
@@ -28,9 +30,14 @@ const LearningShell: React.FC = () => {
   const [reviewOpen, setReviewOpen] = useState(false);
   const [growthOpen, setGrowthOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const activeModule = state.activeModule;
-  const activeStage = state.activeStageByModule[activeModule];
+  const rawActiveStage = state.activeStageByModule[activeModule];
+  const activeStage =
+    activeModule === 'jp-teaching' && state.jpViewMode === 'written'
+      ? 'stage1'
+      : rawActiveStage;
   const meta = MODULE_CONFIGS[activeModule];
   const activeXp = state.xpByModule[activeModule] ?? 0;
   const rank = getRankInfo(activeModule, activeXp);
@@ -193,6 +200,23 @@ const LearningShell: React.FC = () => {
           </div>
         </section>
 
+        {/* Compact Global Search Trigger */}
+        <button
+          type="button"
+          onClick={() => setSearchOpen(true)}
+          className="mb-3.5 flex w-full items-center justify-between gap-2 rounded-2xl border border-slate-200/80 bg-white px-4 py-2.5 text-left text-xs text-slate-400 shadow-2xs transition hover:border-slate-300 active:scale-[0.995] cursor-pointer"
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            <Search className="h-4 w-4 shrink-0 text-slate-400" />
+            <span className="truncate">
+              全局搜索知识点、术语、话术与情景题（如 科一 / 授受 / FOB / VGM）...
+            </span>
+          </span>
+          <span className="shrink-0 rounded-lg bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">
+            全站秒查
+          </span>
+        </button>
+
         {/* 3 Mainline Stages + Independent EX Mastery Bar */}
         <div className="mb-5">
           <StageTabs />
@@ -212,6 +236,7 @@ const LearningShell: React.FC = () => {
       <ReviewDrawer open={reviewOpen} onClose={() => setReviewOpen(false)} />
       <GrowthModal open={growthOpen} onClose={() => setGrowthOpen(false)} />
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
 };

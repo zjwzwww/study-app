@@ -13,9 +13,11 @@ import { useApp } from '../context/AppContext';
 import {
   ALL_FLASHCARDS,
   ALL_SCENARIOS,
+  ALL_STAGE2_SUBITEMS,
   MODULE_DATASETS,
   findFlashcardById,
   findScenarioById,
+  findStage2SubItemById,
 } from '../data/registry';
 import { MODULE_CONFIGS } from '../types/learning';
 import type { ModuleId, ScriptEntry, StageId } from '../types/learning';
@@ -64,21 +66,25 @@ export const ReviewDrawer: React.FC<ReviewDrawerProps> = ({ open, onClose }) => 
   const fuzzyFlashcards = ALL_FLASHCARDS.filter(
     (c) => state.flashcardMastery[c.id] === 'fuzzy'
   );
+  const fuzzyStage2Items = ALL_STAGE2_SUBITEMS.filter(
+    (s) => state.stage2ItemMastery[s.id] === 'fuzzy'
+  );
   const wrongScenarioItems = ALL_SCENARIOS.filter((s) =>
     state.wrongScenarios.includes(s.id)
   );
-  const totalWrong = fuzzyFlashcards.length + wrongScenarioItems.length;
+  const totalWrong =
+    fuzzyFlashcards.length + fuzzyStage2Items.length + wrongScenarioItems.length;
 
   const favFlashcards = ALL_FLASHCARDS.filter((c) => state.favorites.includes(c.id));
   const favScripts = allScripts.filter((s) => state.favorites.includes(s.id));
   const favScenarios = ALL_SCENARIOS.filter((s) => state.favorites.includes(s.id));
   const totalFavs = favFlashcards.length + favScripts.length + favScenarios.length;
 
-  const validScheduledCount = Object.values(state.ebbinghaus).filter((r) =>
-    r.itemType === 'flashcard'
-      ? Boolean(findFlashcardById(r.itemId))
-      : Boolean(findScenarioById(r.itemId))
-  ).length;
+  const validScheduledCount = Object.values(state.ebbinghaus).filter((r) => {
+    if (r.itemType === 'flashcard') return Boolean(findFlashcardById(r.itemId));
+    if (r.itemType === 'stage2_item') return Boolean(findStage2SubItemById(r.itemId));
+    return Boolean(findScenarioById(r.itemId));
+  }).length;
 
   const toggleExpand = (id: string) => {
     soundEngine.playClick();
@@ -189,7 +195,7 @@ export const ReviewDrawer: React.FC<ReviewDrawerProps> = ({ open, onClose }) => 
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
                   <p className="text-sm font-bold text-slate-700">当前没有到期的复习项啦</p>
                   <p className="mt-1 text-xs text-slate-400">
-                    在 Stage 1 标记「模糊 / 已掌握」或在 Stage 3 / EX 做题后，会自动生成复习排期。
+                    在 Stage 1 / Stage 2 标记「模糊 / 已掌握」或在 Stage 3 / EX 做题后，会自动生成复习排期。
                   </p>
                 </div>
               ) : (
@@ -198,10 +204,21 @@ export const ReviewDrawer: React.FC<ReviewDrawerProps> = ({ open, onClose }) => 
                   const isOpen = expandedIds.includes(rec.itemId);
                   const card =
                     rec.itemType === 'flashcard' ? findFlashcardById(rec.itemId) : undefined;
+                  const stage2Sub =
+                    rec.itemType === 'stage2_item'
+                      ? findStage2SubItemById(rec.itemId)
+                      : undefined;
                   const scenario =
                     rec.itemType === 'scenario' ? findScenarioById(rec.itemId) : undefined;
 
-                  if (!card && !scenario) return null;
+                  if (!card && !stage2Sub && !scenario) return null;
+
+                  const showFuri = rec.module === 'jp-teaching' && state.showFurigana;
+                  const displayTitle = card
+                    ? card.frontTitle
+                    : stage2Sub
+                    ? stage2Sub.title
+                    : scenario!.title;
 
                   return (
                     <div
@@ -217,6 +234,8 @@ export const ReviewDrawer: React.FC<ReviewDrawerProps> = ({ open, onClose }) => 
                         <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
                           {card
                             ? 'Stage 1 闪卡'
+                            : stage2Sub
+                            ? `Stage 2 · ${stage2Sub.groupBadge}`
                             : scenario?.stage === 4
                             ? 'EX 精进案例'
                             : 'Stage 3 实战'}
@@ -227,10 +246,7 @@ export const ReviewDrawer: React.FC<ReviewDrawerProps> = ({ open, onClose }) => 
                       </div>
 
                       <p className="mt-2 text-sm font-bold text-slate-900">
-                        <FuriganaText
-                          text={card ? card.frontTitle : scenario!.title}
-                          showFurigana={rec.module === 'jp-teaching' && state.showFurigana}
-                        />
+                        <FuriganaText text={displayTitle} showFurigana={showFuri} />
                       </p>
 
                       {isOpen ? (
@@ -245,6 +261,21 @@ export const ReviewDrawer: React.FC<ReviewDrawerProps> = ({ open, onClose }) => 
                               )}
                               <p className="font-semibold text-amber-800">
                                 避雷：{card.pitfall}
+                              </p>
+                            </>
+                          ) : stage2Sub ? (
+                            <>
+                              <p className="font-semibold text-slate-900">
+                                <FuriganaText
+                                  text={stage2Sub.content}
+                                  showFurigana={showFuri}
+                                />
+                              </p>
+                              {stage2Sub.subContent && (
+                                <p className="text-slate-600">{stage2Sub.subContent}</p>
+                              )}
+                              <p className="font-semibold text-amber-800">
+                                要点：{stage2Sub.tip}
                               </p>
                             </>
                           ) : (
@@ -263,7 +294,7 @@ export const ReviewDrawer: React.FC<ReviewDrawerProps> = ({ open, onClose }) => 
                           className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer"
                         >
                           <Eye className="h-3.5 w-3.5" />
-                          查看解析与避雷提示
+                          查看解析与要点提示
                         </button>
                       )}
 
@@ -299,7 +330,7 @@ export const ReviewDrawer: React.FC<ReviewDrawerProps> = ({ open, onClose }) => 
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
                   <p className="text-sm font-bold text-slate-700">错题本干干净净 ✨</p>
                   <p className="mt-1 text-xs text-slate-400">
-                    Stage 1 标记为「模糊」的闪卡，和 Stage 3 / EX 答错的案例都会自动归集到这里。
+                    Stage 1 / Stage 2 标记为「模糊」的知识点，和 Stage 3 / EX 答错的案例都会自动归集到这里。
                   </p>
                 </div>
               ) : (
@@ -375,6 +406,41 @@ export const ReviewDrawer: React.FC<ReviewDrawerProps> = ({ open, onClose }) => 
                           />
                         </p>
                         <p className="mt-1 text-xs text-slate-500">{card.coreLogic}</p>
+                      </div>
+                    );
+                  })}
+
+                  {fuzzyStage2Items.map((sub) => {
+                    const meta = MODULE_CONFIGS[sub.module];
+                    const showFuri = sub.module === 'jp-teaching' && state.showFurigana;
+                    return (
+                      <div
+                        key={sub.id}
+                        className="rounded-2xl border border-slate-200/80 bg-white p-4"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${meta.accentSoftBg} ${meta.accentText}`}
+                          >
+                            {meta.shortName} · Stage 2 模糊 · {sub.groupBadge}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              jumpToItem(sub.module, 'stage2', `${sub.groupId}::${sub.id}`);
+                              onClose();
+                            }}
+                            className="text-xs font-semibold text-slate-600 underline hover:text-slate-900 cursor-pointer"
+                          >
+                            去巩固 →
+                          </button>
+                        </div>
+                        <p className="mt-2 text-sm font-bold text-slate-900">
+                          <FuriganaText text={sub.title} showFurigana={showFuri} />
+                        </p>
+                        <p className="mt-1 line-clamp-2 text-xs text-slate-500">
+                          <FuriganaText text={sub.content} showFurigana={showFuri} />
+                        </p>
                       </div>
                     );
                   })}

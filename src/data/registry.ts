@@ -79,6 +79,222 @@ export function findScenarioById(id: string): ScenarioItem | undefined {
   return ALL_SCENARIOS.find((s) => s.id === id);
 }
 
+export interface Stage2SubItemLookup {
+  id: string;
+  module: ModuleId;
+  groupId: string;
+  groupBadge: string;
+  kind: 'script' | 'workflow_step';
+  title: string;
+  content: string;
+  subContent: string;
+  tip: string;
+}
+
+export function getStage2SubItemIds(item: Stage2Item): string[] {
+  if (item.kind === 'script') {
+    return item.scripts.map((s) => s.id);
+  }
+  return item.steps.map((st) => `${item.id}#step-${st.stepNo}`);
+}
+
+export const ALL_STAGE2_SUBITEMS: Stage2SubItemLookup[] = (() => {
+  const list: Stage2SubItemLookup[] = [];
+  (['jp-teaching', 'en-trade', 'en-freight'] as ModuleId[]).forEach((mod) => {
+    for (const group of MODULE_DATASETS[mod].stage2) {
+      if (group.kind === 'script') {
+        for (const sc of group.scripts) {
+          list.push({
+            id: sc.id,
+            module: mod,
+            groupId: group.id,
+            groupBadge: group.badge,
+            kind: 'script',
+            title: sc.situation,
+            content: sc.expression,
+            subContent: sc.translation,
+            tip: sc.usageTip,
+          });
+        }
+      } else if (group.kind === 'workflow') {
+        for (const st of group.steps) {
+          list.push({
+            id: `${group.id}#step-${st.stepNo}`,
+            module: mod,
+            groupId: group.id,
+            groupBadge: group.badge,
+            kind: 'workflow_step',
+            title: `${String(st.stepNo).padStart(2, '0')} · ${st.title}`,
+            content: st.keyAction,
+            subContent: st.subtitle,
+            tip: st.tip,
+          });
+        }
+      }
+    }
+  });
+  return list;
+})();
+
+export function findStage2SubItemById(id: string): Stage2SubItemLookup | undefined {
+  return ALL_STAGE2_SUBITEMS.find((s) => s.id === id);
+}
+
+export function findStage2GroupById(moduleId: ModuleId, groupId: string): Stage2Item | undefined {
+  return MODULE_DATASETS[moduleId].stage2.find((g) => g.id === groupId);
+}
+
+export interface SearchIndexItem {
+  id: string;
+  module: ModuleId;
+  stageId: StageId;
+  stageLabel: string;
+  category: string;
+  title: string;
+  snippet: string;
+  searchBlob: string;
+  focusId: string;
+}
+
+export const GLOBAL_SEARCH_INDEX: SearchIndexItem[] = (() => {
+  const list: SearchIndexItem[] = [];
+  (['jp-teaching', 'en-trade', 'en-freight'] as ModuleId[]).forEach((mod) => {
+    const ds = MODULE_DATASETS[mod];
+
+    // Stage 1 Flashcards
+    for (const c of ds.stage1) {
+      list.push({
+        id: `search-s1-${c.id}`,
+        module: mod,
+        stageId: 'stage1',
+        stageLabel: 'Stage 1 闪卡',
+        category: c.category,
+        title: c.frontTitle,
+        snippet: c.frontSubtitle || c.coreLogic,
+        searchBlob: [
+          c.frontTitle,
+          c.frontSubtitle ?? '',
+          c.category,
+          c.coreLogic,
+          c.mnemonic ?? '',
+          c.pitfall,
+          ...c.tags,
+        ]
+          .join(' ')
+          .toLowerCase(),
+        focusId: c.id,
+      });
+    }
+
+    // Stage 2 Scripts & Workflow Steps
+    for (const g of ds.stage2) {
+      if (g.kind === 'script') {
+        for (const sc of g.scripts) {
+          list.push({
+            id: `search-s2-${sc.id}`,
+            module: mod,
+            stageId: 'stage2',
+            stageLabel: 'Stage 2 高频',
+            category: g.badge,
+            title: sc.situation,
+            snippet: sc.expression,
+            searchBlob: [g.title, g.badge, sc.situation, sc.expression, sc.translation, sc.usageTip]
+              .join(' ')
+              .toLowerCase(),
+            focusId: `${g.id}::${sc.id}`,
+          });
+        }
+      } else if (g.kind === 'workflow') {
+        for (const st of g.steps) {
+          const stepId = `${g.id}#step-${st.stepNo}`;
+          list.push({
+            id: `search-s2-${stepId}`,
+            module: mod,
+            stageId: 'stage2',
+            stageLabel: 'Stage 2 SOP',
+            category: g.badge,
+            title: st.title,
+            snippet: st.keyAction,
+            searchBlob: [g.title, g.badge, st.title, st.subtitle, st.keyAction, st.keyTerm ?? '', st.tip]
+              .join(' ')
+              .toLowerCase(),
+            focusId: `${g.id}::${stepId}`,
+          });
+        }
+      }
+    }
+
+    // Stage 3 Mock Cards & Scenarios
+    for (const item of ds.stage3) {
+      if (item.kind === 'scenario') {
+        list.push({
+          id: `search-s3-${item.id}`,
+          module: mod,
+          stageId: 'stage3',
+          stageLabel: 'Stage 3 实战',
+          category: item.category,
+          title: item.title,
+          snippet: item.pitfall,
+          searchBlob: [
+            item.category,
+            item.title,
+            item.background,
+            item.promptQuote,
+            item.explanation,
+            item.pitfall,
+            item.modelResponse,
+          ]
+            .join(' ')
+            .toLowerCase(),
+          focusId: item.id,
+        });
+      } else if (item.kind === 'mock_deck') {
+        for (const mc of item.mockCards) {
+          list.push({
+            id: `search-s3-mock-${mc.id}`,
+            module: mod,
+            stageId: 'stage3',
+            stageLabel: 'Stage 3 试讲',
+            category: mc.lessonType,
+            title: mc.topic,
+            snippet: mc.targetGrammar,
+            searchBlob: [mc.topic, mc.level, mc.lessonType, mc.targetGrammar, ...mc.checkpoints]
+              .join(' ')
+              .toLowerCase(),
+            focusId: `${item.id}::${mc.id}`,
+          });
+        }
+      }
+    }
+
+    // Stage 4 EX Mastery
+    for (const ex of ds.stage4) {
+      list.push({
+        id: `search-s4-${ex.id}`,
+        module: mod,
+        stageId: 'stage4',
+        stageLabel: 'Stage 4 EX',
+        category: ex.category,
+        title: ex.title,
+        snippet: ex.pitfall,
+        searchBlob: [
+          ex.category,
+          ex.title,
+          ex.background,
+          ex.promptQuote,
+          ex.explanation,
+          ex.pitfall,
+          ex.modelResponse,
+        ]
+          .join(' ')
+          .toLowerCase(),
+        focusId: ex.id,
+      });
+    }
+  });
+  return list;
+})();
+
 export function getStageProgress(
   moduleId: ModuleId,
   stageId: StageId,

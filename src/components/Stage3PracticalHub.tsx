@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Check,
   CheckCircle2,
   CheckSquare,
   Copy,
+  List,
   MessageSquareQuote,
   Pause,
   Play,
@@ -12,6 +14,7 @@ import {
   Shuffle,
   Square,
   Timer,
+  X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { MODULE_DATASETS } from '../data/registry';
@@ -37,11 +40,32 @@ type Stage3SubTab =
       scenarios: (ScenarioItem & { kind: 'scenario' })[];
     };
 
+function resolveTabIdForFocus(
+  focusId: string | null,
+  subTabs: Stage3SubTab[]
+): string | null {
+  if (!focusId) return null;
+  if (focusId.includes('::')) {
+    const [targetTabId] = focusId.split('::');
+    if (subTabs.some((t) => t.id === targetTabId)) return targetTabId;
+  }
+  if (
+    subTabs.some(
+      (t) => t.kind === 'scenarios' && t.scenarios.some((sc) => sc.id === focusId)
+    )
+  ) {
+    return 'scenarios';
+  }
+  return null;
+}
+
 export const Stage3PracticalHub: React.FC = () => {
-  const { state, focusedItemId, markPracticalCompleted } = useApp();
+  const { state, focusedItemId, clearFocusedItem, markPracticalCompleted, setLastScenario } =
+    useApp();
   const moduleId = state.activeModule;
   const meta = MODULE_CONFIGS[moduleId];
   const rawItems = MODULE_DATASETS[moduleId].stage3;
+  const subTabBucketKey = `${moduleId}:stage3_subtab`;
 
   const subTabs = useMemo<Stage3SubTab[]>(() => {
     const tabs: Stage3SubTab[] = [];
@@ -72,25 +96,23 @@ export const Stage3PracticalHub: React.FC = () => {
   }, [rawItems, moduleId]);
 
   const [activeTabId, setActiveTabId] = useState<string>(() => {
-    if (
-      focusedItemId &&
-      subTabs.some(
-        (t) => t.kind === 'scenarios' && t.scenarios.some((sc) => sc.id === focusedItemId)
-      )
-    ) {
-      return 'scenarios';
-    }
+    const fromFocus = resolveTabIdForFocus(focusedItemId, subTabs);
+    if (fromFocus) return fromFocus;
+    const savedTab = state.lastScenarioIdByBucket[subTabBucketKey];
+    if (savedTab && subTabs.some((t) => t.id === savedTab)) return savedTab;
     return subTabs[0]?.id ?? '';
   });
 
   useEffect(() => {
-    if (
-      focusedItemId &&
-      subTabs.some(
-        (t) => t.kind === 'scenarios' && t.scenarios.some((sc) => sc.id === focusedItemId)
-      )
-    ) {
-      setActiveTabId('scenarios');
+    const resolved = resolveTabIdForFocus(focusedItemId, subTabs);
+    if (resolved) {
+      setActiveTabId(resolved);
+      setLastScenario(subTabBucketKey, resolved);
+      return;
+    }
+    const savedTab = state.lastScenarioIdByBucket[subTabBucketKey];
+    if (savedTab && subTabs.some((t) => t.id === savedTab)) {
+      setActiveTabId(savedTab);
       return;
     }
     setActiveTabId(subTabs[0]?.id ?? '');
@@ -99,20 +121,21 @@ export const Stage3PracticalHub: React.FC = () => {
   }, [moduleId, subTabs]);
 
   useEffect(() => {
-    if (
-      focusedItemId &&
-      subTabs.some(
-        (t) => t.kind === 'scenarios' && t.scenarios.some((sc) => sc.id === focusedItemId)
-      )
-    ) {
-      setActiveTabId('scenarios');
+    const resolved = resolveTabIdForFocus(focusedItemId, subTabs);
+    if (resolved) {
+      setActiveTabId(resolved);
+      setLastScenario(subTabBucketKey, resolved);
     }
-  }, [focusedItemId, subTabs]);
+  }, [focusedItemId, subTabs, subTabBucketKey, setLastScenario]);
 
   const activeTab = subTabs.find((t) => t.id === activeTabId) ?? subTabs[0];
   if (!activeTab) return null;
 
   const showFuri = moduleId === 'jp-teaching' && state.showFurigana;
+  const focusedMockCardId =
+    focusedItemId && focusedItemId.startsWith(`${activeTab.id}::`)
+      ? focusedItemId.split('::')[1] ?? null
+      : null;
 
   return (
     <div className="space-y-4 animate-fade-up">
@@ -136,6 +159,7 @@ export const Stage3PracticalHub: React.FC = () => {
               onClick={() => {
                 soundEngine.playClick();
                 setActiveTabId(tab.id);
+                setLastScenario(subTabBucketKey, tab.id);
               }}
               className={`flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition cursor-pointer sm:gap-1.5 sm:px-3.5 sm:py-2 ${
                 isActive
@@ -158,6 +182,8 @@ export const Stage3PracticalHub: React.FC = () => {
           item={activeTab.item}
           showFurigana={showFuri}
           isCompleted={state.completedPracticalIds.includes(activeTab.item.id)}
+          focusedMockCardId={focusedMockCardId}
+          onClearFocus={clearFocusedItem}
           onMarkCompleted={() =>
             markPracticalCompleted(
               activeTab.item.id,
@@ -198,16 +224,48 @@ const MockTeachingDeckView: React.FC<{
   item: MockDeckPracticalItem;
   showFurigana: boolean;
   isCompleted: boolean;
+  focusedMockCardId: string | null;
+  onClearFocus: () => void;
   onMarkCompleted: () => void;
-}> = ({ item, showFurigana, isCompleted, onMarkCompleted }) => {
+}> = ({
+  item,
+  showFurigana,
+  isCompleted,
+  focusedMockCardId,
+  onClearFocus,
+  onMarkCompleted,
+}) => {
+  const { state, setLastScenario } = useApp();
   const meta = MODULE_CONFIGS[item.module];
   const cards = item.mockCards;
+  const deckBucketKey = `${item.module}:mock_deck:${item.id}`;
 
-  const [mockIdx, setMockIdx] = useState(0);
+  const [mockIdx, setMockIdx] = useState<number>(() => {
+    const savedId = state.lastScenarioIdByBucket[deckBucketKey];
+    if (savedId) {
+      const idx = cards.findIndex((c) => c.id === savedId);
+      if (idx >= 0) return idx;
+    }
+    return 0;
+  });
   const [durationMin, setDurationMin] = useState<5 | 10>(item.defaultMinutes ?? 10);
   const [secondsLeft, setSecondsLeft] = useState((item.defaultMinutes ?? 10) * 60);
   const [running, setRunning] = useState(false);
   const [checkedPoints, setCheckedPoints] = useState<number[]>([]);
+  const [directoryOpen, setDirectoryOpen] = useState(false);
+
+  useEffect(() => {
+    if (!focusedMockCardId) return;
+    const matchIdx = cards.findIndex((c) => c.id === focusedMockCardId);
+    if (matchIdx >= 0) {
+      setMockIdx(matchIdx);
+      setLastScenario(deckBucketKey, cards[matchIdx].id);
+      setRunning(false);
+      setSecondsLeft(durationMin * 60);
+      setCheckedPoints([]);
+      onClearFocus();
+    }
+  }, [focusedMockCardId, cards, deckBucketKey, durationMin, setLastScenario, onClearFocus]);
 
   useEffect(() => {
     if (!running) return;
@@ -234,14 +292,19 @@ const MockTeachingDeckView: React.FC<{
     setSecondsLeft(mins * 60);
   };
 
-  const handleDrawRandom = () => {
-    if (cards.length <= 1) return;
-    soundEngine.playFlip();
-    const next = (mockIdx + 1) % cards.length;
-    setMockIdx(next);
+  const selectMockIndex = (next: number) => {
+    const safe = Math.max(0, Math.min(next, cards.length - 1));
+    setMockIdx(safe);
+    setLastScenario(deckBucketKey, cards[safe].id);
     setRunning(false);
     setSecondsLeft(durationMin * 60);
     setCheckedPoints([]);
+  };
+
+  const handleDrawRandom = () => {
+    if (cards.length <= 1) return;
+    soundEngine.playFlip();
+    selectMockIndex((mockIdx + 1) % cards.length);
   };
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
@@ -297,7 +360,7 @@ const MockTeachingDeckView: React.FC<{
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             {/* 5 min / 10 min Switch */}
             {item.allowDurationSwitch && (
               <div className="flex items-center rounded-full border border-slate-200 bg-white p-0.5">
@@ -317,6 +380,18 @@ const MockTeachingDeckView: React.FC<{
                 ))}
               </div>
             )}
+
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
+                setDirectoryOpen(true);
+              }}
+              className="flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition hover:bg-slate-50 cursor-pointer"
+            >
+              <List className="h-3.5 w-3.5" />
+              目录
+            </button>
 
             <button
               type="button"
@@ -418,6 +493,76 @@ const MockTeachingDeckView: React.FC<{
           )}
         </div>
       </div>
+
+      {/* Mock Deck Directory Modal (portaled to body to prevent transform containing-block clipping) */}
+      {directoryOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/45 backdrop-blur-[2px] md:items-center md:p-4"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setDirectoryOpen(false);
+            }}
+          >
+            <div className="flex max-h-[82vh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl bg-[#F6F7F9] shadow-2xl animate-fade-up md:rounded-3xl">
+              <div className="flex items-center justify-between border-b border-slate-200/80 bg-white px-5 py-3.5">
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900">10 分钟全日语试讲抽题目录</h3>
+                  <p className="text-[11px] text-slate-500">共 {cards.length} 套真题抽题纸 · 点击直达</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDirectoryOpen(false)}
+                  className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200 cursor-pointer"
+                  aria-label="关闭目录"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="flex-1 space-y-2 overflow-y-auto p-3.5 pb-safe">
+                {cards.map((card, i) => {
+                  const isCurrent = i === mockIdx;
+                  return (
+                    <button
+                      key={card.id}
+                      type="button"
+                      onClick={() => {
+                        soundEngine.playClick();
+                        selectMockIndex(i);
+                        setDirectoryOpen(false);
+                      }}
+                      className={`w-full rounded-2xl border p-3 text-left transition cursor-pointer ${
+                        isCurrent
+                          ? `${meta.accentBorder} ${meta.accentSoftBg}`
+                          : 'border-slate-200/80 bg-white hover:bg-slate-50'
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[11px] font-bold text-slate-400">
+                          #{String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
+                          {card.lessonType}
+                        </span>
+                        <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">
+                          {card.level}
+                        </span>
+                        {isCurrent && (
+                          <span className="rounded-md bg-slate-900 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                            当前
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1 text-xs font-bold text-slate-900">
+                        <FuriganaText text={card.topic} showFurigana={showFurigana} />
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };
