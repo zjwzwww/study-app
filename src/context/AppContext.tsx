@@ -310,8 +310,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const setLastJpStage1Group = useCallback((group: JpStage1GroupId) => {
     setState((prev) => {
-      if (prev.lastJpStage1Group === group) return prev;
-      return { ...prev, lastJpStage1Group: group };
+      const nextBuckets =
+        group === 'k1' || group === 'k2'
+          ? { ...prev.lastScenarioIdByBucket, jp_written_last_group: group }
+          : prev.lastScenarioIdByBucket;
+      if (
+        prev.lastJpStage1Group === group &&
+        nextBuckets === prev.lastScenarioIdByBucket
+      ) {
+        return prev;
+      }
+      return {
+        ...prev,
+        lastJpStage1Group: group,
+        lastScenarioIdByBucket: nextBuckets,
+      };
     });
   }, []);
 
@@ -321,15 +334,35 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setState((prev) => {
       let nextStage = prev.activeStageByModule['jp-teaching'];
       let nextGroup = prev.lastJpStage1Group;
+      let nextBuckets = prev.lastScenarioIdByBucket;
+
+      // Remember last written group (k1 or k2) & last interview stage before switching away
+      if (prev.lastJpStage1Group === 'k1' || prev.lastJpStage1Group === 'k2') {
+        nextBuckets = { ...nextBuckets, jp_written_last_group: prev.lastJpStage1Group };
+      }
+      if (prev.jpViewMode === 'interview') {
+        nextBuckets = { ...nextBuckets, jp_interview_last_stage: nextStage };
+      }
 
       if (mode === 'written') {
         if (nextStage !== 'stage1') {
           nextStage = 'stage1';
         }
         if (nextGroup === 'grammar') {
-          nextGroup = 'k1';
+          const savedWritten = nextBuckets['jp_written_last_group'];
+          nextGroup = savedWritten === 'k2' ? 'k2' : 'k1';
         }
       } else if (mode === 'interview') {
+        const savedInterviewStage = nextBuckets['jp_interview_last_stage'];
+        if (
+          prev.jpViewMode === 'written' &&
+          (savedInterviewStage === 'stage1' ||
+            savedInterviewStage === 'stage2' ||
+            savedInterviewStage === 'stage3' ||
+            savedInterviewStage === 'stage4')
+        ) {
+          nextStage = savedInterviewStage;
+        }
         if (nextStage === 'stage1' && (nextGroup === 'k1' || nextGroup === 'k2')) {
           nextGroup = 'grammar';
         }
@@ -339,6 +372,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ...prev,
         jpViewMode: mode,
         lastJpStage1Group: nextGroup,
+        lastScenarioIdByBucket: nextBuckets,
         activeStageByModule: {
           ...prev.activeStageByModule,
           'jp-teaching': nextStage,

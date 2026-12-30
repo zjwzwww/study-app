@@ -65,6 +65,7 @@ export const Stage1Flashcards: React.FC = () => {
     toggleFurigana,
     setLastFlashcard,
     setLastJpStage1Group,
+    setLastScenario,
   } = useApp();
   const moduleId = state.activeModule;
   const meta = MODULE_CONFIGS[moduleId];
@@ -87,6 +88,16 @@ export const Stage1Flashcards: React.FC = () => {
     ? savedJpGroup
     : visibleJpGroups[0]?.id ?? 'k1';
 
+  const groupScopeKey =
+    moduleId === 'jp-teaching' ? `${moduleId}:${activeJpGroup}` : `${moduleId}:default`;
+  const filterBucketKey = `s1_filter:${groupScopeKey}`;
+
+  const rawSavedFilter = state.lastScenarioIdByBucket[filterBucketKey];
+  const filter: FilterMode =
+    rawSavedFilter === 'fuzzy' || rawSavedFilter === 'favorites' ? rawSavedFilter : 'all';
+
+  const cardBucketKey = `s1_card:${groupScopeKey}:${filter}`;
+
   const groupCards = useMemo(() => {
     if (moduleId !== 'jp-teaching') return allModuleCards;
     const grp =
@@ -96,8 +107,9 @@ export const Stage1Flashcards: React.FC = () => {
     return allModuleCards.filter(grp.match);
   }, [moduleId, allModuleCards, visibleJpGroups, activeJpGroup]);
 
-  const [filter, setFilter] = useState<FilterMode>('all');
   const [directoryOpen, setDirectoryOpen] = useState(false);
+  const [flipped, setFlipped] = useState(false);
+  const [fallbackIndex, setFallbackIndex] = useState(0);
 
   const cards = useMemo(() => {
     if (filter === 'fuzzy') {
@@ -109,35 +121,50 @@ export const Stage1Flashcards: React.FC = () => {
     return groupCards;
   }, [groupCards, filter, state.flashcardMastery, state.favorites]);
 
-  const resolveResumeIndex = (list: FlashcardItem[]): number => {
-    const savedId = state.lastFlashcardIdByModule[moduleId];
-    if (!savedId) return 0;
-    const idx = list.findIndex((c) => c.id === savedId);
-    return idx >= 0 ? idx : 0;
+  // Reset flip state cleanly when switching group/module/filter without overwriting saved buckets
+  useEffect(() => {
+    setFlipped(false);
+    setFallbackIndex(0);
+  }, [groupScopeKey, filter]);
+
+  // Derive active index directly from persisted per-(group, filter) bucket — zero cross-group overwrite!
+  const savedCardIdForBucket =
+    state.lastScenarioIdByBucket[cardBucketKey] ??
+    (filter === 'all' ? state.lastFlashcardIdByModule[moduleId] : undefined);
+
+  const resolvedSavedIdx = savedCardIdForBucket
+    ? cards.findIndex((c) => c.id === savedCardIdForBucket)
+    : -1;
+
+  const safeIndex =
+    cards.length === 0
+      ? 0
+      : resolvedSavedIdx >= 0
+      ? resolvedSavedIdx
+      : Math.min(fallbackIndex, cards.length - 1);
+
+  const current = cards[safeIndex];
+
+  const selectCardAt = (targetIdx: number) => {
+    if (cards.length === 0) return;
+    const clamped = ((targetIdx % cards.length) + cards.length) % cards.length;
+    const targetCard = cards[clamped];
+    setFallbackIndex(clamped);
+    setFlipped(false);
+    if (targetCard) {
+      setLastScenario(cardBucketKey, targetCard.id);
+      if (filter === 'all') {
+        setLastFlashcard(moduleId, targetCard.id);
+      }
+    }
   };
 
-  const [index, setIndex] = useState<number>(() => resolveResumeIndex(cards));
-  const [flipped, setFlipped] = useState(false);
-
-  // Restore last viewed card when switching module or jp-teaching group
-  useEffect(() => {
-    if (focusedItemId) return;
-    setFilter('all');
-    setFlipped(false);
-    setIndex(resolveResumeIndex(groupCards));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [moduleId, activeJpGroup]);
-
-  // Reset index to 0 when toggling filter mode (fuzzy / favorites / all)
+  // Switch filter mode (all / fuzzy / favorites) with independent persisted resume per filter!
   const handleChangeFilter = (nextFilter: FilterMode) => {
     soundEngine.playClick();
-    setFilter(nextFilter);
     setFlipped(false);
-    if (nextFilter === 'all') {
-      setIndex(resolveResumeIndex(groupCards));
-    } else {
-      setIndex(0);
-    }
+    setFallbackIndex(0);
+    setLastScenario(filterBucketKey, nextFilter);
   };
 
   // Handle explicit jump from Global Search or ReviewDrawer
@@ -148,24 +175,21 @@ export const Stage1Flashcards: React.FC = () => {
 
     if (moduleId === 'jp-teaching') {
       const targetGroup = getJpGroupForCard(targetCard);
+      const targetScope = `${moduleId}:${targetGroup}`;
       if (targetGroup !== activeJpGroup) {
         setLastJpStage1Group(targetGroup);
       }
-      const targetList = allModuleCards.filter(
-        (JP_STAGE1_GROUPS.find((g) => g.id === targetGroup) ?? JP_STAGE1_GROUPS[0]).match
-      );
-      const matchIdx = targetList.findIndex((c) => c.id === focusedItemId);
-      setFilter('all');
-      setIndex(matchIdx >= 0 ? matchIdx : 0);
-      setFlipped(false);
+      setLastScenario(`s1_filter:${targetScope}`, 'all');
+      setLastScenario(`s1_card:${targetScope}:all`, focusedItemId);
       setLastFlashcard(moduleId, focusedItemId);
+      setFlipped(false);
       clearFocusedItem();
     } else {
-      const matchIdx = allModuleCards.findIndex((c) => c.id === focusedItemId);
-      setFilter('all');
-      setIndex(matchIdx >= 0 ? matchIdx : 0);
-      setFlipped(false);
+      const targetScope = `${moduleId}:default`;
+      setLastScenario(`s1_filter:${targetScope}`, 'all');
+      setLastScenario(`s1_card:${targetScope}:all`, focusedItemId);
       setLastFlashcard(moduleId, focusedItemId);
+      setFlipped(false);
       clearFocusedItem();
     }
   }, [
@@ -174,19 +198,10 @@ export const Stage1Flashcards: React.FC = () => {
     moduleId,
     activeJpGroup,
     setLastJpStage1Group,
+    setLastScenario,
     setLastFlashcard,
     clearFocusedItem,
   ]);
-
-  const safeIndex = Math.min(index, Math.max(0, cards.length - 1));
-  const current = cards[safeIndex];
-
-  // Persist current card for resume-where-left-off
-  useEffect(() => {
-    if (current && filter === 'all') {
-      setLastFlashcard(moduleId, current.id);
-    }
-  }, [current, filter, moduleId, setLastFlashcard]);
 
   const masteredCount = groupCards.filter(
     (c) => state.flashcardMastery[c.id] === 'mastered'
@@ -204,8 +219,7 @@ export const Stage1Flashcards: React.FC = () => {
   const handleGo = (nextIdx: number) => {
     if (cards.length <= 1) return;
     soundEngine.playClick();
-    setFlipped(false);
-    setIndex((nextIdx + cards.length) % cards.length);
+    selectCardAt(nextIdx);
   };
 
   return (
@@ -549,8 +563,15 @@ export const Stage1Flashcards: React.FC = () => {
                   onClick={() => {
                     markFlashcard(current.id, moduleId, 'mastered');
                     setFlipped(false);
-                    if (filter !== 'fuzzy' && cards.length > 1) {
-                      setIndex((safeIndex + 1) % cards.length);
+                    if (filter === 'fuzzy') {
+                      const remaining = cards.filter((c) => c.id !== current.id);
+                      if (remaining.length > 0) {
+                        const nextRemainingIdx = Math.min(safeIndex, remaining.length - 1);
+                        setFallbackIndex(nextRemainingIdx);
+                        setLastScenario(cardBucketKey, remaining[nextRemainingIdx].id);
+                      }
+                    } else if (cards.length > 1) {
+                      selectCardAt(safeIndex + 1);
                     }
                   }}
                   className="flex h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-2xl bg-emerald-600 px-3 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-700 cursor-pointer sm:h-11 sm:gap-1.5 sm:px-4"
@@ -579,8 +600,7 @@ export const Stage1Flashcards: React.FC = () => {
                       type="button"
                       onClick={() => {
                         soundEngine.playClick();
-                        setIndex(i);
-                        setFlipped(false);
+                        selectCardAt(i);
                       }}
                       className={`flex w-full items-start justify-between gap-2 rounded-xl border p-3 text-left transition cursor-pointer ${
                         isCurrent
@@ -656,8 +676,7 @@ export const Stage1Flashcards: React.FC = () => {
                       type="button"
                       onClick={() => {
                         soundEngine.playClick();
-                        setIndex(i);
-                        setFlipped(false);
+                        selectCardAt(i);
                         setDirectoryOpen(false);
                       }}
                       className={`flex w-full items-start justify-between gap-2 rounded-2xl border p-3 text-left transition cursor-pointer ${
